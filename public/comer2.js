@@ -298,7 +298,7 @@ function recordarIA(){try{localStorage.setItem("vital-ia",JSON.stringify({modo:F
 function abrirIA(pkg){const c=IAP(),t=promptPlato();recordarIA();
   if(!c){try{copiarPP(t)}catch(e){}toast("Texto copiado: pegalo en tu IA junto con la foto");return}
   (pkg?c.abrir({pkg,texto:t}):c.elegir({texto:t,titulo:"¿Con qué IA lo abrís?"})).then(r=>{if(r&&r.modo==="copiado")setTimeout(()=>toast("Pegá el texto en la IA (ya está copiado) y sumale la foto"),400)},()=>{try{copiarPP(t)}catch(e){}toast("No pude abrir la IA: el texto quedó copiado")})}
-function recibirDeIA(t){t=String(t||"").trim();if(!t)return;
+function recibirDeIA(t){t=String(t||"").trim();if(!t)return;if(window.tecRecibir&&window.tecRecibir(t))return;
   {const L=t.split(/\r?\n/),tab=L.filter(l=>l.includes("|"));if(tab.length>=2)t=tab.join("\n")} // solo la tabla: sin el «Acá tenés…» ni las marcas ``` de la IA
   const poner=()=>{const el=$("#c2-ftxt")||$("#rimp");if(!el)return false;el.value=t;
     if(el.id==="c2-ftxt"&&Object.keys(importarReceta(t).i).length){const b=$('[data-act="c2-fcalc"]');if(b){toast("Tabla recibida de la IA ✓");b.click();return true}}

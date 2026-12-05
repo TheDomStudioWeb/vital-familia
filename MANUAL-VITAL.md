@@ -364,3 +364,28 @@ Se analizó **Gravl** (entrenador personal con IA, USD 14,99 por mes, solo fuerz
 - "¿Qué es el mapa del cuerpo?" → Es el dibujo de Hoy que muestra en colores qué músculos están listos para entrenar y cuáles necesitan descanso. Tocás un músculo y te dice qué lo cansó y cuándo vuelve al 100 %.
 - "¿Cuenta el fútbol?" → Sí. Todo lo que registrás (fútbol, gimnasio, running, pole…) cansa los músculos que usa ese deporte.
 - "¿Cómo sabe cuánto peso levantar?" → Por lo que marcás al final de cada ejercicio: si fue fácil, sube; si fue justo, suma repeticiones; si fue difícil, baja. Al guardar te muestra el plan para la próxima vez.
+
+## Entrenador: lugar, resumen, técnica con IA y fuerza por músculo (05/12, segunda tanda de Gravl)
+
+**Dónde entrenás (casa, plaza o gimnasio).** En Entrenar → Armar rutina y arriba de cada rutina armada hay tres botones: 🏠 Casa, 🌳 Plaza y 🏋️ Gimnasio. Al tocarlos, la rutina se arma de nuevo con lo que hay en ese lugar:
+- Casa: el equipo que la persona marcó en su perfil.
+- Plaza: barra y bancos (el banco cuenta como silla); lo demás, con el propio peso.
+- Gimnasio: mancuernas, bandas, barra y banco.
+Vital recuerda el último lugar elegido. El botón ⇄ (cambiar ejercicio) también respeta el lugar.
+
+**Resumen de la sesión.** Al guardar un entrenamiento, antes de "Tu próxima vez", Vital lo cuenta en palabras: minutos comparados con la rutina anterior, récords personales (más kilos, más repeticiones o más segundos que nunca en un ejercicio), si el esfuerzo fue justo y cuántos minutos faltan para la meta de la semana, más la racha. El botón **📣 Compartir con la familia** abre el menú de compartir de Android (WhatsApp, por ejemplo) con un mensaje corto: "💪 Daniel entrenó 25 min con Vital y marcó un récord (Remo con mancuerna: 8 kg)…".
+
+**Revisión de técnica con IA.** En la ficha de cualquier ejercicio de fuerza (botón i) está **🎥 Revisar mi técnica con IA**. Funciona igual que la foto del plato:
+1. La persona graba un video de 10 a 20 segundos, de costado y con el cuerpo entero.
+2. Toca su IA (Claude, Gemini, ChatGPT, Copilot): se abre con el pedido ya escrito (cómo se hace el ejercicio y qué tiene que cuidar). Le suma el video y lo envía.
+3. En la respuesta toca Compartir → Vital y la revisión se guarda sola en ese ejercicio, con una nota de 1 a 10.
+En la web, se copia el pedido y se pega la respuesta a mano. Vital guarda las últimas 3 revisiones de cada ejercicio y avisa si la nota mejoró. Es una segunda opinión: si algo duele, hay que parar y consultar.
+
+**Fuerza por músculo.** En Evolución, la tarjeta "Tu fuerza por músculo" da un puntaje de 0 a 100 por músculo y un nivel (Inicial, En camino, Fuerte, Muy fuerte), con lo que subió en el mes. Sale de los ejercicios de fuerza hechos en Vital: suma la dificultad de la variante y cuánto rinde la persona en ella (repeticiones, segundos o kilos). Lo registrado por fuera (gimnasio propio, deportes) suma minutos y recuperación, pero no entra en este puntaje. El puntaje también aparece en la ficha de cada músculo del mapa del cuerpo.
+
+**Arreglo:** al guardar una rutina armada desde Entrenar, la ventana "Guardado" con lo aprendido se cerraba sola al volver a Hoy. Ya no.
+
+### Frases para Claudio (entrenador)
+- "¿Puedo entrenar en la plaza?" → Sí: arriba de la rutina tocá 🌳 Plaza y Vital la arma con barras, bancos y tu propio peso.
+- "¿Cómo reviso si hago bien un ejercicio?" → Entrá al ejercicio (botón i), tocá Revisar mi técnica, grabate de costado y mandale el video a tu IA. La respuesta vuelve a Vital con una nota.
+- "¿Qué es el puntaje de fuerza?" → Un número de 0 a 100 por músculo que sube cuando hacés variantes más difíciles o sumás repeticiones o kilos. Lo ves en Evolución.

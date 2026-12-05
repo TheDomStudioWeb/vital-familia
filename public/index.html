@@ -207,6 +207,7 @@ details summary::-webkit-details-marker{display:none}
 <script src="comer2.js"></script>
 <script src="comer3.js"></script>
 <script src="cuerpo.js"></script>
+<script src="coach.js"></script>
 <script>
 "use strict";
 /* >>> Para activar la nube familiar, pegá acá la configuración de tu proyecto Firebase (Configuración del proyecto → Tus apps → Web). Con null, Vital funciona en modo local. <<< */
@@ -397,7 +398,7 @@ function buildSession(pid,opt={}){
   const p=S.profiles.find(x=>x.id===pid);const rd=readiness(pid);let mode=opt.mode||(rd?rd.mode:"constante");
   const minutes=opt.minutes||p.minutes||20;const focus=opt.focus||"completo";
   const a=age(p);const lvlCap=clamp(p.level-(mode==="suave"?1:0),1,3)-(a>=70&&p.level>1?1:0);
-  const eq=new Set(["ninguno",...p.equipment]);const lim=new Set(p.limits);
+  const eq=new Set(["ninguno",...(window.equipoLugar?equipoLugar(p):p.equipment)]);const lim=new Set(p.limits);
   const today=L(pid).days[TODAY()];const pain=today&&today.checkin&&today.checkin.pain?today.checkin.painZone:null;
   if(pain)lim.add(pain);
   const M=ensureModel(p);
@@ -462,7 +463,7 @@ function buildSession(pid,opt={}){
   const cool=pick(EX.filter(e=>e.c==="estir"&&ok(e)),coolN,used);
   blocks.push({n:"Vuelta a la calma",items:cool.map(e=>({id:e.id,sets:1,secs:e.u==="seg"?(e.p==="resp"?60:40):0,reps:e.u==="reps"?10:0,rest:5}))});
   const est=Math.round(blocks.reduce((a,b)=>a+b.items.reduce((x,it)=>x+it.sets*((it.secs||it.reps*3.2)+it.rest),0),0)/60);
-  return {mode,minutes:est,focus,blocks,created:Date.now()};
+  return {mode,minutes:est,focus,blocks,created:Date.now(),gen:true,opt:{minutes:opt.minutes||null}};
 }
 const avg=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
 function lastPerf(pid){const out={};const days=L(pid).days;Object.keys(days).sort().forEach(k=>days[k].workouts.forEach(w=>(w.ex||[]).forEach(x=>{out[x.id]=x})));return out}
@@ -559,6 +560,7 @@ function vEntrenar(){
   ${(p.sports||[]).length?`<div class="row wrap" style="gap:6px;margin-top:10px">${p.sports.filter(k=>DEP[k]).map(k=>`<button class="chip" data-act="acomp" data-v="${k}">${DEP[k][1]} Complemento para ${esc(DEP[k][0].split(" ")[0].toLowerCase())}</button>`).join("")}</div>`:""}</section>
   <section class="glass org1">
     <h2>Armar rutina</h2>
+    ${window.lugarOpts?lugarOpts():""}
     <label class="f">Enfoque</label>
     <div class="opts">${[["completo","Cuerpo completo"],["superior","Tren superior"],["inferior","Tren inferior"],["cardio","Cardio"],["movilidad","Movilidad"]].map(([k,n])=>`<button class="opt ${focusSel===k?"on":""}" data-act="focus" data-v="${k}">${n}</button>`).join("")}</div>
     <label class="f">Duración</label>
@@ -740,6 +742,7 @@ function vEvolucion(){const p=P();const M=ensureModel(p);const s=STAGES[p.stage-
     <div class="grid2"><div class="stat"><span class="xs mute">Esta semana</span><b>${w0.days}/${s.days} días</b></div><div class="stat"><span class="xs mute">Semana pasada</span><b>${w1.days}/${s.days} días</b></div></div>
     ${p.stage<6?`<p class="xs faint" style="margin-top:10px">Para pasar a «${STAGES[p.stage].n}»: ${s.days} días activos por semana, dos semanas seguidas, con un esfuerzo promedio de 7,5 o menos. Lo revisa solo cada lunes.</p>`:`<p class="xs faint" style="margin-top:10px">Etapa máxima. Ahora el objetivo es sostenerla.</p>`}</section>
   <section class="glass org2"><h2>Minutos por semana</h2><div class="bars">${weeks.map(w=>`<div class="bc ${w.m>=(p.weeklyGoal||150)?"hit":""}"><span>${w.m||""}</span><i style="height:${Math.max(3,w.m/mx*80)}px"></i>${Number(w.k.slice(8))}/${Number(w.k.slice(5,7))}</div>`).join("")}</div><p class="xs faint" style="margin-top:8px">En verde: semanas que llegaron a la meta de ${p.weeklyGoal||150} min.</p></section>
+  ${window.fuerzaCard?fuerzaCard(p):""}
   ${typeof resumenDeportes==="function"?resumenDeportes(p):""}
   <section class="glass org3"><div class="row between"><h2 style="margin:0">Chequeos</h2><button class="btn small ghost" data-act="tests">Medir</button></div>${tests||`<p class="sm mute" style="margin-top:10px">Todavía no hiciste el chequeo. Son 3 pruebas cortas que muestran tu punto de partida.</p>`}</section>
   <section class="glass org1"><h2>Lo que Vital aprendió de vos</h2>
@@ -940,16 +943,18 @@ function openEx(id){const e=EXM[id];const p=P();const lim=e.a.filter(x=>p.limits
   <p class="note green" style="margin-top:10px">💡 ${esc(e.t)}</p>
   ${lim.length?`<p class="note" style="margin-top:8px">⚠ Este ejercicio carga: ${lim.map(x=>LIMITS[x]).join(", ")}. Vital no lo incluye en tus rutinas.${e.r?" Probá la versión más fácil.":""}</p>`:""}
   ${e.r||e.g?`<h3 style="margin-top:14px">Variantes</h3>${e.r?exRow(EXM[e.r],"Más fácil"):""}${e.g?exRow(EXM[e.g],"Más difícil"):""}`:""}
+  ${e.c==="fuerza"&&window.tecUltima?(()=>{const u=tecUltima(p,e.id);return `<button class="btn ghost block" style="margin-top:12px" data-act="tec" data-v="${e.id}">🎥 Revisar mi técnica con IA${u&&u.nota!=null?" · última nota "+u.nota+"/10":""}</button>`})():""}
   <button class="btn block" style="margin-top:12px" data-act="trysingle" data-v="${e.id}">Probarlo ahora</button>`);if(anim)mountMuneco("#ex-mn",id)}
 
 /* Vista previa de la rutina */
 function openSession(sess,title){lastSession=sess;sess.title=title||sess.title||"Entrenamiento de hoy";const md=MODES[sess.mode];RET_SES=true;
   const p0=P();if(p0){p0.sesHoy={k:TODAY(),s:sess,done:false};save()}
   sheet(`<h1>${esc(sess.title)}</h1><div class="row wrap" style="gap:6px;margin:6px 0 4px"><span class="pill" style="color:${md.c}">${md.n}</span><span class="pill">≈ ${sess.minutes} min</span><span class="pill">${sess.blocks.reduce((a,b)=>a+b.items.length,0)} ejercicios</span></div>
+  ${sess.gen&&window.lugarChips?lugarChips():""}
   <button class="btn block" style="margin:10px 0 4px" data-act="start">▶ Empezar rutina</button><p class="xs faint" style="margin:0 0 6px">Los ejercicios van uno atrás del otro, con los descansos y la voz guía. Tocá <b>i</b> para ver cómo se hace cada uno o <b>⇄</b> para cambiarlo.</p>
   ${sess.blocks.map((b,bi)=>`<div class="blockt">${b.n}</div>${b.items.map((it,ii)=>{const e=EXM[it.id];return `<div class="ex"><span class="ico">${e.i}</span><span class="t"><b>${esc(e.n)}</b><span>${rx(it)}${it.rest>10?" · descanso "+it.rest+" s":""}</span>${it.hint?`<span style="color:var(--lime);display:block">${esc(it.hint)}</span>`:""}</span><button class="iconbtn" title="Cambiar" data-act="swap" data-v="${bi}:${ii}">⇄</button><button class="iconbtn" data-act="exinfo" data-v="${e.id}">i</button></div>`}).join("")}`).join("")}
   <div class="row" style="margin-top:16px;position:sticky;bottom:-2px;padding:12px 0 4px;background:linear-gradient(transparent,var(--sheet-bg,rgba(8,30,36,.96)) 35%)"><button class="btn ghost" data-act="regen">↻ Otra</button><button class="btn" style="flex:1" data-act="start">▶ Empezar rutina</button></div>`)}
-function swapItem(bi,ii){const s=lastSession;const it=s.blocks[bi].items[ii];const e=EXM[it.id];const p=P();const eq=new Set(["ninguno",...p.equipment]);
+function swapItem(bi,ii){const s=lastSession;const it=s.blocks[bi].items[ii];const e=EXM[it.id];const p=P();const eq=new Set(["ninguno",...(s.gen&&window.equipoLugar?equipoLugar(p):p.equipment)]);
   const used=new Set(s.blocks.flatMap(b=>b.items.map(x=>x.id)));
   const alt=EX.filter(x=>x.c===e.c&&(e.c!=="fuerza"||x.p===e.p)&&!used.has(x.id)&&eq.has(x.e)&&!x.a.some(a=>p.limits.includes(a))&&x.l<=p.level);
   if(!alt.length){toast("No hay otra alternativa compatible");return}
@@ -1009,8 +1014,8 @@ function savePlayer(){const p=P();const d=D(p.id);const mus={};
   const ret=!!PL.s.ret;if(!ret&&p.sesHoy&&p.sesHoy.s&&lastSession===PL.s)p.sesHoy.done=true;
   save();PL=null;$("#layer").innerHTML="";
   if(ret&&lastSession){render();toast("Anotado · seguís con tu rutina");openSession(lastSession,lastSession.title);return}
-  location.hash="#hoy";render();
-  sheet(`<h1>Guardado 💪</h1><p class="mute sm">${d.workouts[d.workouts.length-1].min} min · esfuerzo ${d.workouts[d.workouts.length-1].rpe}/10</p>${(()=>{const pv=typeof proximaVez==="function"?proximaVez(antes,done):"";const otras=pv?notes.filter(n=>!/: (la próxima|bajo a)/.test(n)):notes;return pv+(otras.length?`<h3 style="margin-top:12px">Lo que aprendí hoy</h3>${otras.map(n=>`<p class="sm">• ${esc(n)}</p>`).join("")}`:"")+(!pv&&!otras.length?`<p class="sm">Todo según lo previsto: la próxima rutina mantiene la medida.</p>`:"")})()}<button class="btn block" style="margin-top:12px" data-act="close">Genial</button>`)}
+  if(location.hash!=="#hoy")history.replaceState(null,"","#hoy");render();
+  sheet(`<h1>Guardado 💪</h1><p class="mute sm">${d.workouts[d.workouts.length-1].min} min · esfuerzo ${d.workouts[d.workouts.length-1].rpe}/10</p>${window.resumenSesion?resumenSesion(p,d.workouts[d.workouts.length-1],antes):""}${(()=>{const pv=typeof proximaVez==="function"?proximaVez(antes,done):"";const otras=pv?notes.filter(n=>!/: (la próxima|bajo a)/.test(n)):notes;return pv+(otras.length?`<h3 style="margin-top:12px">Lo que aprendí hoy</h3>${otras.map(n=>`<p class="sm">• ${esc(n)}</p>`).join("")}`:"")+(!pv&&!otras.length?`<p class="sm">Todo según lo previsto: la próxima rutina mantiene la medida.</p>`:"")})()}<button class="btn block" style="margin-top:12px" data-act="close">Genial</button>`)}
 
 /* ---------- Eventos ---------- */
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
@@ -1019,6 +1024,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
   if(p&&window.comerAct&&window.comerAct(a,v))return;
   if(window.actAct&&window.actAct(a,v))return;
   if(window.cuerpoAct&&window.cuerpoAct(a,v))return;
+  if(window.coachAct&&window.coachAct(a,v))return;
   switch(a){
   case "scrim":case "close":closeSheet();break;
   case "switch":if(CLOUD.on){sheet(`<h2>${p.emoji} ${esc(p.name)}</h2><p class="sm mute">${esc(CLOUD.user.email||"")}</p><button class="ex" data-act="goperfil"><span class="ico">⚙️</span><span class="t"><b>Perfil y ajustes</b><span>Datos, voz, modo liviano, cuenta</span></span>›</button><button class="ex" data-act="logout"><span class="ico">🚪</span><span class="t"><b>Cerrar sesión</b><span>Para que entre otra persona en este teléfono</span></span>›</button>`);break}
