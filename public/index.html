@@ -206,6 +206,7 @@ details summary::-webkit-details-marker{display:none}
 <script src="actividad.js"></script>
 <script src="comer2.js"></script>
 <script src="comer3.js"></script>
+<script src="cuerpo.js"></script>
 <script>
 "use strict";
 /* >>> Para activar la nube familiar, pegá acá la configuración de tu proyecto Firebase (Configuración del proyecto → Tus apps → Web). Con null, Vital funciona en modo local. <<< */
@@ -446,7 +447,8 @@ function buildSession(pid,opt={}){
       else if(me&&me.secs&&e.u==="seg"){secs=clamp(me.secs+adj*5,15,180);hint="Aprendido: tu medida justa es "+secs+" s"}
       if(M.unlock[e.id]&&(!me||!me.n))hint="🔓 ¡Nuevo! Lo desbloqueaste por tu progreso.";
       if(M.down[e.id]===undefined&&cands.some(c=>M.down[c.id]&&c.r===e.id))hint="Versión más amable: la anterior te costó mucho.";
-      strength.push({id:e.id,sets,reps:e.u==="reps"?reps:0,secs:e.u==="seg"?secs:0,rest:rx.rest,hint})}
+      const kg=e.e==="mancuernas"&&me&&me.kg?me.kg:null;if(kg&&!M.unlock[e.id])hint=(hint?hint+" · ":"")+"Peso sugerido: "+kg+" kg";
+      strength.push({id:e.id,sets,reps:e.u==="reps"?reps:0,secs:e.u==="seg"?secs:0,rest:rx.rest,hint,kg})}
     if(strength.length)blocks.push({n:G==="peso"||G==="resistencia"?"Circuito de fuerza":"Bloque de fuerza",items:strength});
     // equilibrio para 60+ o movilidad
     if(a>=60||G==="movilidad"||focus==="movilidad"){const eqx=pick(EX.filter(e=>(e.c==="equi"||(focus==="movilidad"&&e.c==="mov"))&&ok(e)),focus==="movilidad"?4:2,used);
@@ -473,7 +475,7 @@ function spark(vals,color="#5eead4",w=300,h=70){if(vals.length<2)return `<div cl
   const mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||1;const pts=vals.map((v,i)=>[i/(vals.length-1)*(w-8)+4,h-6-(v-mn)/rg*(h-14)]);
   let d="M"+pts[0].join(",");for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];const cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
   const id="s"+uid();return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w-4},${h} L4,${h} Z" fill="url(#${id})" stroke="none"/><path d="${d}" stroke="${color}"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="4" fill="${color}"/></svg>`}
-function rx(it){const e=EXM[it.id];if(e.u==="reps")return `${it.sets>1?it.sets+" × ":""}${it.reps} reps`;const s=it.secs>=120?Math.round(it.secs/60)+" min":it.secs+" seg";return `${it.sets>1?it.sets+" × ":""}${s}`}
+function rx(it){const e=EXM[it.id];if(e.u==="reps")return `${it.sets>1?it.sets+" × ":""}${it.reps} reps${it.kg?" · "+it.kg+" kg":""}`;const s=it.secs>=120?Math.round(it.secs/60)+" min":it.secs+" seg";return `${it.sets>1?it.sets+" × ":""}${s}`}
 
 /* ---------- Vistas ---------- */
 let current="hoy", lastSession=null, RET_SES=false;
@@ -542,8 +544,7 @@ function vHoy(){
     <div class="row between sm"><span>Minutos activos (meta OMS ${wg})</span><b>${wk}/${wg}</b></div>
     <div class="bar" style="margin-top:6px"><i style="width:${clamp(wk/wg*100,2,100)}%"></i></div>
   </section>
-  <section class="glass org2"><h2>Recuperación muscular</h2><div class="mus">${Object.entries(MUS).map(([k,n])=>`<div class="m">${ring(rec[k]/100,rec[k]>=80?"#4ade80":rec[k]>=50?"#fcd34d":"#fb7185",56,6,`<b class="xs">${rec[k]}%</b>`)}<div>${n}</div></div>`).join("")}</div>
-  <p class="xs faint" style="margin-top:10px">Se calcula con tus entrenamientos y su esfuerzo. El generador prioriza los músculos más descansados.</p></section>`;
+  ${typeof mapaCuerpo==="function"?mapaCuerpo(p):""}`;
 }
 
 let focusSel="completo", minSel=null;
@@ -709,7 +710,8 @@ function learn(p,pl){const M=ensureModel(p);const notes=[];
   Object.values(pl.done).forEach(r=>{const e=EXM[r.id];const f=pl.fb[r.id]||(pl.rpe<=4?1:pl.rpe>=8?3:2);
     const me=M.ex[r.id]||(M.ex[r.id]={n:0,easy:0,hard:0});me.n++;me.last=TODAY();
     if(["fuerza","cardio","equi"].includes(e.c)){
-      if(e.u==="reps"){const base=r.reps||r.target;if(!me.first)me.first=base;let nx=base;if(r.allDone&&f===1)nx=base+2;else if(r.allDone&&f===2)nx=base+1;else nx=Math.max(4,Math.min(base,r.reps||base)-1);me.reps=clamp(nx,4,30);if(nx>base)notes.push(`${e.n}: la próxima van ${me.reps} reps.`);else if(nx<base)notes.push(`${e.n}: bajo a ${me.reps} reps para que salga bien.`)}
+      if(e.u==="reps"&&r.kg&&window.kgAprender&&(()=>{const b=r.reps||r.target;if(!me.first)me.first=b;return kgAprender(me,r,f,b)})()){notes.push(`${e.n}: la próxima, ${me.kg} kg × ${me.reps} reps.`)}
+      else if(e.u==="reps"){const base=r.reps||r.target;if(!me.first)me.first=base;let nx=base;if(r.kg)me.kg=r.kg;if(r.allDone&&f===1)nx=base+2;else if(r.allDone&&f===2)nx=base+1;else nx=Math.max(4,Math.min(base,r.reps||base)-1);me.reps=clamp(nx,4,30);if(nx>base)notes.push(`${e.n}: la próxima van ${me.reps} reps.`);else if(nx<base)notes.push(`${e.n}: bajo a ${me.reps} reps para que salga bien.`)}
       else{const base=r.secs||r.target;if(!me.first)me.first=base;me.secs=clamp(base+(f===1?10:f===2?5:-5),15,180);if(f===3)notes.push(`${e.n}: bajo a ${me.secs} s.`)}}
     if(f===1){me.easy++;me.hard=0}else if(f===3){me.hard++;me.easy=0}
     M.pref[r.id]=clamp((M.pref[r.id]||0)+(f===3?-.3:.2),-3,3);
@@ -741,7 +743,7 @@ function vEvolucion(){const p=P();const M=ensureModel(p);const s=STAGES[p.stage-
   ${typeof resumenDeportes==="function"?resumenDeportes(p):""}
   <section class="glass org3"><div class="row between"><h2 style="margin:0">Chequeos</h2><button class="btn small ghost" data-act="tests">Medir</button></div>${tests||`<p class="sm mute" style="margin-top:10px">Todavía no hiciste el chequeo. Son 3 pruebas cortas que muestran tu punto de partida.</p>`}</section>
   <section class="glass org1"><h2>Lo que Vital aprendió de vos</h2>
-    ${exs.length?exs.map(([id,v])=>`<div class="row between sm" style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span>${EXM[id].i} ${esc(EXM[id].n)}</span><span>${v.reps?(v.first&&v.reps!==v.first?`<span class="faint">${v.first} → </span>`:"")+"<b>"+v.reps+"</b> reps":"<b>"+v.secs+"</b> s"}</span></div>`).join(""):`<p class="sm mute">Después de tus primeros entrenamientos acá vas a ver tu medida justa en cada ejercicio y cómo crece.</p>`}
+    ${exs.length?exs.map(([id,v])=>`<div class="row between sm" style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span>${EXM[id].i} ${esc(EXM[id].n)}</span><span>${v.reps?(v.first&&v.reps!==v.first?`<span class="faint">${v.first} → </span>`:"")+"<b>"+v.reps+"</b> reps"+(v.kg?" · "+(v.kgFirst&&v.kgFirst!==v.kg?`<span class="faint">${v.kgFirst} → </span>`:"")+"<b>"+v.kg+"</b> kg":""):"<b>"+v.secs+"</b> s"}</span></div>`).join(""):`<p class="sm mute">Después de tus primeros entrenamientos acá vas a ver tu medida justa en cada ejercicio y cómo crece.</p>`}
     ${when?`<p class="sm" style="margin-top:10px">🕒 Solés entrenar <b>${when}</b>.</p>`:""}
     ${fav.length?`<p class="sm">❤️ Te van bien: ${fav.map(esc).join(", ")}.</p>`:""}
     ${avoid.length?`<p class="sm">↩︎ Aparecen menos: ${avoid.map(esc).join(", ")}.</p>`:""}
@@ -981,14 +983,14 @@ function enterStep(){clearInterval(PL.timer);const st=PL.steps[PL.i];if(!st){fin
   drawPlayer();if(PL.run)tick()}
 function tick(){clearInterval(PL.timer);PL.timer=setInterval(()=>{if(!PL.run)return;PL.t--;if(PL.t<=3&&PL.t>0)beep(660,.08);const el=$("#pl-time");if(el)el.textContent=fmt(PL.t);if(PL.t<=0){beep(990,.25);const st=PL.steps[PL.i];if(st&&st.kind==="work"&&st.set===st.it.sets&&["fuerza","cardio","equi"].includes(EXM[st.it.id].c)){PL.run=false;clearInterval(PL.timer);say("¿Cómo te resultó?");drawPlayer()}else nextStep()}},1000)}
 const fmt=s=>s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):String(Math.max(0,s));
-function nextStep(){const st=PL.steps[PL.i];if(st&&st.kind==="work"){const e=EXM[st.it.id];const rec=PL.done[st.it.id]||(PL.done[st.it.id]={id:st.it.id,sets:0,reps:0,secs:0,target:st.it.reps||st.it.secs,allDone:true,total:st.it.sets});rec.sets++;if(e.u==="reps"){rec.reps=Math.max(rec.reps,PL.reps);if(PL.reps<st.it.reps)rec.allDone=false}else rec.secs=st.it.secs}PL.i++;enterStep()}
+function nextStep(){const st=PL.steps[PL.i];if(st&&st.kind==="work"){const e=EXM[st.it.id];const rec=PL.done[st.it.id]||(PL.done[st.it.id]={id:st.it.id,sets:0,reps:0,secs:0,target:st.it.reps||st.it.secs,allDone:true,total:st.it.sets});rec.sets++;if(e.u==="reps"){rec.reps=Math.max(rec.reps,PL.reps);if(PL.reps<st.it.reps)rec.allDone=false}else rec.secs=st.it.secs;if(PL.kg&&PL.kg[st.it.id])rec.kg=PL.kg[st.it.id]}PL.i++;enterStep()}
 function drawPlayer(){const st=PL.steps[PL.i];const tot=PL.steps.length;const pct=PL.i/tot*100;let body="";
   if(st.kind==="rest"){const n=st.next?EXM[st.next.id]:null;body=`<div class="mute">Descanso</div><div class="time" id="pl-time">${fmt(PL.t)}</div>${n?`<div class="sm mute">Sigue</div><div class="row" style="justify-content:center"><span style="font-size:30px">${n.i}</span><b>${esc(n.n)}</b></div>`:""}<div class="row" style="margin-top:14px"><button class="btn ghost small" data-act="pl-add">+15 s</button><button class="btn small" data-act="pl-next">Saltar descanso</button></div>`}
   else{const e=EXM[st.it.id];const ask=st.set===st.it.sets&&["fuerza","cardio","equi"].includes(e.c);
     const fbx=`<p class="sm mute" style="margin:8px 0 0">¿Cómo te resultó?</p><div class="fb"><button data-act="pl-fb" data-v="1"><span>😌</span>Fácil</button><button data-act="pl-fb" data-v="2"><span>👍</span>Justo</button><button data-act="pl-fb" data-v="3"><span>😓</span>Difícil</button></div>`;
     body=`<div class="blockt" style="margin:0">${esc(st.block)}${st.it.sets>1?" · serie "+st.set+"/"+st.it.sets:""}</div>${munecoOn(e.id)?`<div class="mn" id="pl-mn"></div>`:`<div class="bigico">${e.i}</div>`}<h1 style="margin-top:6px">${esc(e.n)}</h1>
     ${e.u==="seg"?`<div class="time" id="pl-time">${fmt(PL.t)}</div><div class="row" style="justify-content:center"><button class="btn ${PL.run?"ghost":""}" data-act="pl-toggle">${PL.run?"⏸ Pausa":"▶ Arrancar"}</button>${ask?"":`<button class="btn ghost" data-act="pl-next">Listo ✓</button>`}</div>${ask?fbx:""}`
-    :`<div class="sm mute">Repeticiones hechas (meta ${st.it.reps})</div><div class="counter"><button class="iconbtn" data-act="pl-minus">−</button><b>${PL.reps}</b><button class="iconbtn" data-act="pl-plus">+</button></div>${ask?fbx:`<button class="btn" data-act="pl-next" style="margin-top:6px">Serie hecha ✓</button>`}`}
+    :`${typeof kgCtl==="function"?kgCtl(st.it):""}<div class="sm mute">Repeticiones hechas (meta ${st.it.reps})</div><div class="counter"><button class="iconbtn" data-act="pl-minus">−</button><b>${PL.reps}</b><button class="iconbtn" data-act="pl-plus">+</button></div>${ask?fbx:`<button class="btn" data-act="pl-next" style="margin-top:6px">Serie hecha ✓</button>`}`}
     <button class="link" data-act="pl-skip">Saltar este ejercicio</button>
     <details open style="margin-top:6px"><summary class="sm mute">Cómo se hace ▾</summary><ol class="steps">${e.h.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="xs" style="color:var(--lime)">💡 ${esc(e.t)}</p></details>`}
   if(MUN&&MUN.canvas.parentNode)MUN.canvas.parentNode.removeChild(MUN.canvas);
@@ -1003,12 +1005,12 @@ function finishPlayer(){clearInterval(PL.timer);killMuneco();try{PL.wake&&PL.wak
 function savePlayer(){const p=P();const d=D(p.id);const mus={};
   Object.values(PL.done).forEach(r=>{EXM[r.id].m.forEach(m=>{if(EXM[r.id].c==="fuerza"||EXM[r.id].c==="cardio")mus[m]=(mus[m]||0)+r.sets})});
   d.workouts.push({id:uid(),ts:Date.now(),name:PL.s.title||"Entrenamiento",mode:PL.s.mode,min:PL.min,rpe:PL.rpe,mus,ex:Object.values(PL.done)});
-  const notes=learn(p,PL);if(PL.s.title==="En familia")award(p,"familia");checkBadges(p);
+  const antes=JSON.parse(JSON.stringify(ensureModel(p).ex));const done=PL.done;const notes=learn(p,PL);if(PL.s.title==="En familia")award(p,"familia");checkBadges(p);
   const ret=!!PL.s.ret;if(!ret&&p.sesHoy&&p.sesHoy.s&&lastSession===PL.s)p.sesHoy.done=true;
   save();PL=null;$("#layer").innerHTML="";
   if(ret&&lastSession){render();toast("Anotado · seguís con tu rutina");openSession(lastSession,lastSession.title);return}
   location.hash="#hoy";render();
-  sheet(`<h1>Guardado 💪</h1><p class="mute sm">${d.workouts[d.workouts.length-1].min} min · esfuerzo ${d.workouts[d.workouts.length-1].rpe}/10</p>${notes.length?`<h3 style="margin-top:12px">Lo que aprendí hoy</h3>${notes.map(n=>`<p class="sm">• ${esc(n)}</p>`).join("")}`:`<p class="sm">Todo según lo previsto: la próxima rutina mantiene la medida.</p>`}<button class="btn block" style="margin-top:12px" data-act="close">Genial</button>`)}
+  sheet(`<h1>Guardado 💪</h1><p class="mute sm">${d.workouts[d.workouts.length-1].min} min · esfuerzo ${d.workouts[d.workouts.length-1].rpe}/10</p>${(()=>{const pv=typeof proximaVez==="function"?proximaVez(antes,done):"";const otras=pv?notes.filter(n=>!/: (la próxima|bajo a)/.test(n)):notes;return pv+(otras.length?`<h3 style="margin-top:12px">Lo que aprendí hoy</h3>${otras.map(n=>`<p class="sm">• ${esc(n)}</p>`).join("")}`:"")+(!pv&&!otras.length?`<p class="sm">Todo según lo previsto: la próxima rutina mantiene la medida.</p>`:"")})()}<button class="btn block" style="margin-top:12px" data-act="close">Genial</button>`)}
 
 /* ---------- Eventos ---------- */
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
@@ -1016,6 +1018,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
   const p=S.profiles.length?P():null;
   if(p&&window.comerAct&&window.comerAct(a,v))return;
   if(window.actAct&&window.actAct(a,v))return;
+  if(window.cuerpoAct&&window.cuerpoAct(a,v))return;
   switch(a){
   case "scrim":case "close":closeSheet();break;
   case "switch":if(CLOUD.on){sheet(`<h2>${p.emoji} ${esc(p.name)}</h2><p class="sm mute">${esc(CLOUD.user.email||"")}</p><button class="ex" data-act="goperfil"><span class="ico">⚙️</span><span class="t"><b>Perfil y ajustes</b><span>Datos, voz, modo liviano, cuenta</span></span>›</button><button class="ex" data-act="logout"><span class="ico">🚪</span><span class="t"><b>Cerrar sesión</b><span>Para que entre otra persona en este teléfono</span></span>›</button>`);break}

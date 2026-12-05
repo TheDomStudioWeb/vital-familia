@@ -12,7 +12,7 @@ Vital une dos cosas que en otras apps se cobran por separado:
 ## Pantallas (barra inferior)
 | Pestaña | Para qué sirve |
 |---|---|
-| **Hoy** | Saludo, puntaje de preparación (0–100) con su explicación, anillos del día (movimiento, pasos, agua), rutina sugerida, semana con racha y minutos (meta OMS 150), recuperación de cada músculo. |
+| **Hoy** | Saludo, puntaje de preparación (0–100) con su explicación, anillos del día (movimiento, pasos, agua), rutina sugerida, semana con racha y minutos (meta OMS 150) y el **mapa del cuerpo** con la recuperación de cada músculo. |
 | **Entrenar** | Armar rutina por enfoque (cuerpo completo, tren superior, inferior, cardio, movilidad) y duración (10 a 45 min). Rutinas rápidas: Pausa activa, Equilibrio, En familia, Antes de dormir. Biblioteca de 58 ejercicios. Historial. |
 | **Salud** | Registro y tendencia de peso (con IMC), presión, pulso en reposo, glucosa en ayunas, cintura y sueño. Cada valor trae una interpretación simple. «Lo que dicen tus datos»: relaciones encontradas (ej.: preparación con o sin 7 h de sueño). |
 | **Familia** | Un perfil por integrante, reto familiar semanal (minutos de todos suman a un anillo común), cambiar de perfil. |
@@ -340,3 +340,27 @@ Inspirado en lo que hacen apps como adidas Running, pero simple.
 ## Manual de uso para clientes (PDF, 21/11)
 - Está en la app: Perfil y ajustes → Manual de uso. Es el archivo public/manual-vital.pdf (49 páginas).
 - Actualizado con: prueba gratis de 14 días y planes (capítulo 14), foto del plato, código de barras, ayuno intermitente, formas de comer (vegetariana, vegana y otras), alergias, idioma y país, botón «Empezar rutina» y la tarjeta «Tu rutina de hoy», cobertura familiar del plan y preguntas nuevas (login en iPhone, pegar, prueba vencida).
+
+## Mapa del cuerpo y "Tu próxima vez" (05/12, ideas tomadas de Gravl)
+
+Se analizó **Gravl** (entrenador personal con IA, USD 14,99 por mes, solo fuerza y gimnasio). De ahí salieron dos mejoras:
+
+**1. Mapa del cuerpo (pantalla Hoy).** Reemplaza los anillos de "Recuperación muscular".
+- Silueta de frente y de espalda. Cada músculo se pinta en **verde** (listo, 80 % o más), **amarillo** (casi listo, de 50 a 79 %) o **rojo** (descansando, menos de 50 %).
+- Debajo dice qué músculos están listos hoy y cuándo vuelve al 100 % el más cansado ("Piernas: al 100 % el martes a la mañana").
+- Al tocar un músculo (en el dibujo o en los botones con el porcentaje) se abre su ficha: porcentaje, cuándo vuelve al 100 %, un consejo, **qué lo cansó** (rutinas de Vital y actividades registradas, como fútbol o gimnasio, con minutos y esfuerzo) y tres ejercicios que lo trabajan.
+- La cuenta es la misma de siempre: cada músculo tarda entre 36 y 76 horas en recuperarse según el esfuerzo y la duración. La rutina del día sigue priorizando los músculos listos.
+
+**2. Peso en kg y "Tu próxima vez".**
+- En los ejercicios con mancuernas (sentadilla goblet, peso muerto rumano, press de hombros, remo) el reproductor muestra **Peso por mancuerna** con − y +. La primera vez pregunta "¿Con cuánto peso?" y propone uno liviano según el nivel (2, 4 o 6 kg).
+- Con el botón Fácil / Justo / Difícil del final del ejercicio, Vital decide la próxima vez:
+  - **Fácil** (y completó las reps): sube el peso un escalón y mantiene las reps.
+  - **Justo**: suma una repetición; al pasar de 15 reps sube el peso y vuelve a 10.
+  - **Difícil**: baja una repetición; si quedaría en menos de 6, baja el peso y vuelve a 8.
+- Al guardar el entrenamiento aparece **Tu próxima vez**: cada ejercicio con su cambio (▲ sube, ▼ baja, = se mantiene), por ejemplo "10 → 11 reps" o "7 → 8 kg".
+- La rutina siguiente ya trae el peso sugerido ("12 reps · 8 kg"), y en Evolución, "Lo que Vital aprendió de vos" muestra también los kilos (de dónde arrancó y dónde está).
+
+### Frases para Claudio (mapa del cuerpo)
+- "¿Qué es el mapa del cuerpo?" → Es el dibujo de Hoy que muestra en colores qué músculos están listos para entrenar y cuáles necesitan descanso. Tocás un músculo y te dice qué lo cansó y cuándo vuelve al 100 %.
+- "¿Cuenta el fútbol?" → Sí. Todo lo que registrás (fútbol, gimnasio, running, pole…) cansa los músculos que usa ese deporte.
+- "¿Cómo sabe cuánto peso levantar?" → Por lo que marcás al final de cada ejercicio: si fue fácil, sube; si fue justo, suma repeticiones; si fue difícil, baja. Al guardar te muestra el plan para la próxima vez.
