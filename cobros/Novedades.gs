@@ -12,6 +12,11 @@
    Gmail gratis permite unos 100 destinatarios por día: si hay más,
    corré enviarNovedades() de nuevo al día siguiente y sigue donde quedó.
 
+   El mail sale de la cuenta que ejecuta la función (la que está logueada
+   en el editor), no de la dueña del script. Para mandarlo desde The DOM:
+   compartí este script con thedomstudioweb@gmail.com como Editor, dale a
+   esa cuenta acceso al proyecto de Firebase y ejecutá desde ella.
+
    Propiedades del script (opcionales):
      NOV_BAJA   mails que pidieron no recibir más, separados por coma
      NOV_PRUEBA mail para la prueba (si no, el de tu cuenta)
@@ -21,8 +26,17 @@ const NOV_EDICION = '2026-12';   // cambiala en cada mail nuevo
 const NOV_ASUNTO = 'Vital ahora entrena como un profe personal 💪';
 const NOV_REMITENTE = 'Vital · The DOM Studio Web';
 const NOV_RESPONDER = 'thedomstudioweb@gmail.com';
+// El mail sale de la cuenta que toca «Ejecutar». Si no es esta, no manda nada.
+const NOV_CUENTA = 'thedomstudioweb@gmail.com';
+
+function cuentaNovedades() {
+  const yo = String(Session.getEffectiveUser().getEmail() || '').toLowerCase();
+  if (NOV_CUENTA && yo !== NOV_CUENTA) throw new Error('Estás ejecutando con ' + (yo || 'otra cuenta') + '. Entrá al script con ' + NOV_CUENTA + ' y ejecutalo de nuevo (así el mail sale de The DOM).');
+  return yo;
+}
 
 function probarNovedades() {
+  cuentaNovedades();
   const yo = prop('NOV_PRUEBA', Session.getEffectiveUser().getEmail());
   mandarNovedad(yo, 'Daniel');
   console.log('Prueba enviada a ' + yo + '. Quedan ' + MailApp.getRemainingDailyQuota() + ' envíos hoy.');
@@ -30,11 +44,13 @@ function probarNovedades() {
 
 function contarNovedades() {
   const d = destinatariosNovedades();
+  console.log('El mail saldría desde: ' + Session.getEffectiveUser().getEmail() + (String(Session.getEffectiveUser().getEmail()).toLowerCase() === NOV_CUENTA ? ' ✓' : ' ✗ (tiene que ser ' + NOV_CUENTA + ')'));
   console.log('Usuarios con mail: ' + d.todos.length + ' · ya recibieron: ' + d.yaEnviados + ' · dados de baja: ' + d.bajas + ' · faltan: ' + d.pendientes.length);
   d.pendientes.forEach(x => console.log('  ' + x.email + (x.nombre ? ' (' + x.nombre + ')' : '')));
 }
 
 function enviarNovedades() {
+  cuentaNovedades();
   const d = destinatariosNovedades();
   const props = PropertiesService.getScriptProperties();
   const clave = 'nov_' + NOV_EDICION;
