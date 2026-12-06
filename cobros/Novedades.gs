@@ -2,7 +2,7 @@
    VITAL · Mail de novedades a todos los usuarios
    Lee los mails de la colección «licencias» de Firestore (cada persona
    que entró a Vital con su cuenta de Google) y les manda el mail
-   Novedades.html desde la cuenta dueña de este script.
+   NovedadesMail.html desde la cuenta dueña de este script.
 
    Uso:
      1. probarNovedades()  → te lo manda solo a vos, para revisarlo.
@@ -70,7 +70,7 @@ function enviarNovedades() {
 
 /* ---------- Internos ---------- */
 function mandarNovedad(email, nombre) {
-  const t = HtmlService.createTemplateFromFile('Novedades');
+  const t = HtmlService.createTemplateFromFile('NovedadesMail');
   t.nombre = primerNombre(nombre);
   MailApp.sendEmail({
     to: email, subject: NOV_ASUNTO, name: NOV_REMITENTE, replyTo: NOV_RESPONDER,
