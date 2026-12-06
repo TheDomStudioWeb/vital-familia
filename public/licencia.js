@@ -127,6 +127,7 @@ function dibAdmin(){const q=ADM.q.toLowerCase();const L=ADM.lista.filter(x=>!q||
   const porFam=x=>!!x.cubre&&!propioPago(x);
   const cuenta=k=>ADM.lista.filter(x=>k==="familia"?porFam(x):x.plan===k&&!porFam(x)&&(k!=="prueba"||vigente(x))).length;
   sheet(`<h2>🛠 Licencias</h2>
+  <button class="btn ghost block" style="margin:4px 0 12px" data-lic="nov">📣 Mail de novedades</button>
   <div class="grid3" style="text-align:center"><div class="stat"><span class="xs mute">Pagas activas</span><b>${ADM.lista.filter(x=>vigente(x)&&(x.plan==="mensual"||x.plan==="anual")).length}</b></div><div class="stat"><span class="xs mute">En prueba</span><b>${cuenta("prueba")}</b></div><div class="stat"><span class="xs mute">Cortesía</span><b>${cuenta("cortesia")}</b></div></div>
   <p class="xs mute" style="text-align:center;margin-top:6px">Cubiertos por su familia: <b>${cuenta("familia")}</b></p>
   <input class="in" id="adm-q" placeholder="Buscar por mail o nombre" value="${esc(ADM.q)}" autocomplete="off" style="margin-top:12px">
@@ -146,6 +147,33 @@ async function admAccion(v){const [acc,id]=v.split("|");const x=ADM.lista.find(y
   try{await CLOUD.db.collection("licencias").doc(id).update(upd);Object.assign(x,upd);toast("Guardado ✓");dibAdmin()}catch(e){toast("No se pudo: "+(e.code||e.message))}}
 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lic]");if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.lic,v=b.dataset.v;
-  if(a==="pagar")pagar(v);else if(a==="verificar")verificar(false);else if(a==="unirme")unirme();else if(a==="admin")abrirAdmin();else if(a==="adm")admAccion(v);
+  if(a==="pagar")pagar(v);else if(a==="verificar")verificar(false);else if(a==="unirme")unirme();else if(a==="admin")abrirAdmin();else if(a==="adm")admAccion(v);else if(a==="nov")abrirNovedadesAdm();else if(a==="nov-pedir")pedirNovedades(v);
   else if(a==="planes")sheet(vPlanes(false))},true);
+/* ---------- Mail de novedades (desde el panel de administrador) ----------
+   El botón deja un pedido en Firestore (novedades/pedido). El Apps Script de The DOM
+   lo revisa cada 15 minutos, manda el mail desde thedomstudioweb@gmail.com y deja
+   el resultado en novedades/estado. El contenido sale de novedades/actual.json. */
+const fechaHora=t=>{const m=ms(t);return m?new Date(m).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):""};
+async function abrirNovedadesAdm(){if(!LIC.admin)return;sheet(`<h2>📣 Mail de novedades</h2><p class="xs mute">Cargando…</p>`);
+  let ed=null,est=null,ped=null;const base=(typeof NATIVE!=="undefined"&&NATIVE?APP_URL:"")+"novedades/";
+  try{ed=await (await fetch(base+"actual.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
+  try{const db=CLOUD.db;const [a,b]=await Promise.all([db.collection("novedades").doc("estado").get(),db.collection("novedades").doc("pedido").get()]);est=a.exists?a.data():null;ped=b.exists?b.data():null}catch(e){}
+  if(!ed){sheet(`<h2>📣 Mail de novedades</h2><p class="note">No pude leer la edición actual (novedades/actual.json). ¿Se hizo firebase deploy?</p><button class="btn ghost block" data-lic="admin">← Volver</button>`);return}
+  const mismo=est&&est.edicion===ed.edicion;const pend=ped&&ped.estado==="pendiente";
+  sheet(`<button class="btn ghost small" style="margin-bottom:10px" data-lic="admin">← Licencias</button><h2>📣 Mail de novedades</h2>
+  <div class="glass" style="padding:14px;border-radius:18px"><div class="row between"><span class="xs mute">Edición ${esc(ed.edicion)}</span><span class="pill" style="${ed.listo?"background:rgba(94,234,212,.2)":"background:rgba(252,211,77,.2)"}">${ed.listo?"Lista":"En preparación"}</span></div>
+    <b style="display:block;margin-top:6px">${esc(ed.asunto)}</b>
+    ${(ed.items||[]).map((it,i)=>`<div class="row" style="gap:10px;margin-top:10px">${it.img?`<img src="${base}${esc(it.img)}" alt="" style="width:44px;height:60px;object-fit:cover;border-radius:8px">`:""}<span class="sm">${i+1}. ${esc(it.titulo)}</span></div>`).join("")}</div>
+  <p class="sm" style="margin-top:12px">${mismo?`📬 La recibieron <b>${est.enviados||0}</b> de <b>${est.total||0}</b> usuarios${est.actualizado?" · "+fechaHora(est.actualizado):"."}`:"📭 Esta edición todavía no se mandó."}</p>
+  ${pend?`<p class="note">⏳ Hay un pedido en curso (${ped.accion==="prueba"?"prueba a "+esc(ped.email||""):"envío a todos"}). Sale desde thedomstudioweb@gmail.com en los próximos 15 minutos.</p>`:ped&&ped.resultado?`<p class="xs mute">Último pedido: ${esc(ped.resultado)}${ped.hecho?" · "+fechaHora(ped.hecho):""}</p>`:""}
+  <button class="btn ghost block" style="margin-top:10px" data-lic="nov-pedir" data-v="prueba" ${pend?"disabled":""}>📧 Mandarme una prueba</button>
+  <button class="btn block" style="margin-top:10px" data-lic="nov-pedir" data-v="enviar" ${pend?"disabled":""}>📣 Enviar a todos</button>
+  <p class="xs faint" style="margin-top:10px">Nadie lo recibe dos veces. Si no tocás nada, una edición marcada como lista sale sola después de las 20 h.</p>`)}
+async function pedirNovedades(acc){if(!LIC.admin)return;let ed=null;const base=(typeof NATIVE!=="undefined"&&NATIVE?APP_URL:"")+"novedades/";
+  try{ed=await (await fetch(base+"actual.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
+  if(!ed){toast("No pude leer la edición actual");return}
+  if(acc==="enviar"&&!confirm("¿Mandar «"+ed.asunto+"» a todos los usuarios?"))return;
+  try{await CLOUD.db.collection("novedades").doc("pedido").set({accion:acc==="enviar"?"enviar":"prueba",edicion:ed.edicion,email:(CLOUD.user&&CLOUD.user.email)||"",uid:CLOUD.user.uid,estado:"pendiente",pedido:firebase.firestore.FieldValue.serverTimestamp()});
+    toast(acc==="enviar"?"Listo: sale en los próximos 15 minutos":"Listo: la prueba te llega en los próximos 15 minutos");abrirNovedadesAdm()}
+  catch(e){toast("No se pudo guardar el pedido: "+(e.code||e.message||""))}}
 })();

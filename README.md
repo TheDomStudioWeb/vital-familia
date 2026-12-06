@@ -21,6 +21,6 @@ Lo manda el Apps Script **Vital cobros** (`cobros/Novedades.gs` + `cobros/Noveda
    - `asunto`, `previa` (texto que se ve en la bandeja), `titulo`, `intro` (va después de «Hola Nombre,»).
    - `items`: lista de `{img, titulo, texto}`. Las imágenes van en `public/novedades/<edicion>/` e `img` es la ruta relativa (por ejemplo, `2026-12-12/mapa.jpg`). `texto` admite `<b>`.
 3. `firebase deploy`.
-4. Ese mismo día a las 20 h, `revisarNovedades()` la manda una sola vez a cada usuario. Para mandarla antes: `enviarNovedades()`. Para verla primero: `probarNovedades()`.
+4. Para mandarla: en Vital, Perfil → Panel de administrador → **📣 Mail de novedades** → «Mandarme una prueba» o «Enviar a todos». El botón deja un pedido en Firestore (`novedades/pedido`) y el script lo cumple en menos de 15 minutos. Si nadie toca nada, una edición con `"listo": true` sale sola después de las 20 h.
 
-El activador diario se instala una sola vez con `instalarNovedadesDiarias()`, ejecutado desde la cuenta de The DOM.
+`revisarNovedades()` corre cada 15 minutos desde la cuenta de The DOM (se instala una sola vez con `instalarNovedadesDiarias()`). Deja el resultado en `novedades/estado` y en `novedades/pedido`, que es lo que muestra el panel. Las reglas de Firestore solo dejan leer y escribir `novedades` al administrador.

@@ -52,6 +52,11 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Mail de novedades: el administrador pide el envío y el script de The DOM lo hace
+    match /novedades/{doc} {
+      allow read, write: if esAdmin();
+    }
+
     // Datos privados de cada persona: solo su dueño
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid && cubierto();

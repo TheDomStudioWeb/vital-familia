@@ -389,3 +389,13 @@ En la web, se copia el pedido y se pega la respuesta a mano. Vital guarda las ú
 - "¿Puedo entrenar en la plaza?" → Sí: arriba de la rutina tocá 🌳 Plaza y Vital la arma con barras, bancos y tu propio peso.
 - "¿Cómo reviso si hago bien un ejercicio?" → Entrá al ejercicio (botón i), tocá Revisar mi técnica, grabate de costado y mandale el video a tu IA. La respuesta vuelve a Vital con una nota.
 - "¿Qué es el puntaje de fuerza?" → Un número de 0 a 100 por músculo que sube cuando hacés variantes más difíciles o sumás repeticiones o kilos. Lo ves en Evolución.
+
+## Mail de novedades (solo administrador)
+
+En **Perfil → Panel de administrador → 📣 Mail de novedades** Daniel ve la edición actual del mail (asunto y novedades con sus imágenes), a cuántos usuarios les llegó y el resultado del último pedido.
+- **Mandarme una prueba:** le llega solo a él.
+- **Enviar a todos:** pide confirmación y lo manda a todos los usuarios de Vital.
+El mail sale desde thedomstudioweb@gmail.com en los próximos 15 minutos. Nadie recibe la misma edición dos veces. Si no se toca nada, una edición marcada como lista sale sola después de las 20 h.
+
+### Frases para Claudio
+- "¿Cómo aviso a los usuarios de las novedades?" → En Perfil, Panel de administrador, Mail de novedades: primero mandate una prueba y después tocá Enviar a todos.

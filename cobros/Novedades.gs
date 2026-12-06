@@ -11,16 +11,18 @@
    - Cuando terminamos, Claude arma actual.json con una edición NUEVA
      (otro «edicion», por ejemplo 2026-12-12) y "listo": true, y se hace
      firebase deploy.
-   - Todos los días a las 20 h, revisarNovedades() mira ese archivo:
-     si hay una edición lista que todavía no se mandó, la manda una sola vez.
-     Si no hay nada nuevo, no hace nada. Así sale un solo mail por tanda,
+   - revisarNovedades() corre cada 15 minutos y hace dos cosas:
+     1. Si Daniel tocó un botón en Vital (Perfil → Panel de administrador →
+        Mail de novedades), cumple el pedido: prueba o envío a todos.
+     2. Después de las 20 h, si hay una edición lista que no se mandó, la manda.
+     Nadie recibe la misma edición dos veces. Así sale un solo mail por tanda,
      aunque ese día se hayan hecho cuatro cambios.
 
    El mail sale de la cuenta que ejecuta (o que instaló el activador).
    Tiene que ser thedomstudioweb@gmail.com: si no, no manda nada.
 
    Funciones:
-     instalarNovedadesDiarias() → una sola vez, con la cuenta de The DOM.
+     instalarNovedadesDiarias() → una sola vez, con la cuenta de The DOM (activa la revisión cada 15 min).
      probarNovedades()          → manda la edición actual solo a vos.
      contarNovedades()          → a cuántos les llegaría la edición actual.
      enviarNovedades()          → la manda ya, sin esperar a las 20 h.
@@ -34,7 +36,7 @@ const NOV_URL = 'https://vital-familia.web.app/novedades/';
 const NOV_REMITENTE = 'Vital · The DOM Studio Web';
 const NOV_RESPONDER = 'thedomstudioweb@gmail.com';
 const NOV_CUENTA = 'thedomstudioweb@gmail.com';
-const NOV_HORA = 20;   // hora del envío automático (Argentina)
+const NOV_HORA = 20;   // desde esta hora sale sola una edición lista (Argentina)
 
 function cuentaNovedades() {
   const yo = String(Session.getEffectiveUser().getEmail() || '').toLowerCase();
@@ -46,17 +48,39 @@ function cuentaNovedades() {
 function instalarNovedadesDiarias() {
   cuentaNovedades();
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'revisarNovedades').forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('revisarNovedades').timeBased().everyDays(1).atHour(NOV_HORA).create();
-  console.log('Listo: todos los días cerca de las ' + NOV_HORA + ' h se revisa si hay novedades nuevas para mandar.');
+  ScriptApp.newTrigger('revisarNovedades').timeBased().everyMinutes(15).create();
+  console.log('Listo: cada 15 minutos se revisan los pedidos del panel de Vital, y después de las ' + NOV_HORA + ' h sale sola la edición lista.');
 }
 
 function revisarNovedades() {
   cuentaNovedades();
   const ed = edicionActual();
-  if (!ed.listo) { console.log('La edición ' + ed.edicion + ' todavía no está lista. No se manda nada.'); return; }
-  const d = destinatariosNovedades(ed.edicion);
-  if (!d.pendientes.length) { console.log('Edición ' + ed.edicion + ': ya la recibieron todos. Nada nuevo para mandar.'); return; }
-  enviarEdicion(ed, d);
+  // 1. Pedido desde el panel de administrador de Vital
+  const ped = fsLeer('novedades/pedido');
+  if (ped && ped.estado === 'pendiente') {
+    let resultado;
+    try {
+      if (ped.accion === 'prueba') {
+        mandarNovedad(ed, ped.email || prop('NOV_PRUEBA', Session.getEffectiveUser().getEmail()), 'Daniel');
+        resultado = 'prueba de ' + ed.edicion + ' enviada a ' + (ped.email || 'vos');
+      } else {
+        const r = enviarEdicion(ed, destinatariosNovedades(ed.edicion));
+        resultado = 'envío de ' + ed.edicion + ': ' + r.ok + ' ahora, ' + r.total + ' en total' + (r.faltan ? ' (faltan ' + r.faltan + ' por el cupo diario; siguen mañana)' : '');
+      }
+    } catch (e) { resultado = 'error: ' + String(e && e.message || e).slice(0, 200); }
+    fsEscribir('novedades/pedido', { estado: 'hecho', resultado: resultado, hecho: new Date() });
+    console.log('Pedido del panel: ' + resultado);
+  }
+  // 2. Envío automático de la edición lista, después de las 20 h
+  const hora = Number(Utilities.formatDate(new Date(), 'America/Argentina/Mendoza', 'H'));
+  if (ed.listo && hora >= NOV_HORA) {
+    const d = destinatariosNovedades(ed.edicion);
+    if (d.pendientes.length) enviarEdicion(ed, d);
+    else if ((fsLeer('novedades/estado') || {}).edicion !== ed.edicion) {
+      // Ya la recibieron todos (por ejemplo, se mandó a mano): que el panel lo muestre
+      fsEscribir('novedades/estado', { edicion: ed.edicion, enviados: d.yaEnviados, total: d.todos.length - d.bajas, actualizado: new Date() });
+    }
+  }
 }
 
 /* ---------- A mano ---------- */
@@ -77,7 +101,7 @@ function contarNovedades() {
   console.log('Usuarios con mail: ' + d.todos.length + ' · ya la recibieron: ' + d.yaEnviados + ' · dados de baja: ' + d.bajas + ' · faltan: ' + d.pendientes.length);
   d.pendientes.forEach(x => console.log('  ' + x.email + (x.nombre ? ' (' + x.nombre + ')' : '')));
   const t = ScriptApp.getProjectTriggers().filter(x => x.getHandlerFunction() === 'revisarNovedades').length;
-  console.log(t ? 'Envío automático: activado (' + NOV_HORA + ' h).' : 'Envío automático: no instalado. Ejecutá instalarNovedadesDiarias().');
+  console.log(t ? 'Revisión automática: activada (cada 15 min; la edición lista sale sola después de las ' + NOV_HORA + ' h).' : 'Revisión automática: no instalada. Ejecutá instalarNovedadesDiarias().');
 }
 
 function enviarNovedades() {
@@ -102,7 +126,10 @@ function enviarEdicion(ed, d) {
       Utilities.sleep(400);
     } catch (e) { error++; console.error('No se pudo mandar a ' + x.email + ': ' + e); }
   }
-  console.log('Edición ' + ed.edicion + ': enviados ahora ' + ok + ' · con error ' + error + ' · total ' + enviados.length + ' de ' + (d.todos.length - d.bajas));
+  const total = d.todos.length - d.bajas;
+  console.log('Edición ' + ed.edicion + ': enviados ahora ' + ok + ' · con error ' + error + ' · total ' + enviados.length + ' de ' + total);
+  try { fsEscribir('novedades/estado', { edicion: ed.edicion, enviados: enviados.length, total: total, actualizado: new Date() }); } catch (e) { console.warn('No pude guardar el estado: ' + e); }
+  return { ok: ok, total: enviados.length, faltan: Math.max(0, total - enviados.length) };
 }
 
 function edicionActual() {
@@ -155,4 +182,25 @@ function destinatariosNovedades(edicion) {
   } while (token);
   const pendientes = todos.filter(x => bajas.indexOf(x.email) < 0 && enviados.indexOf(x.email) < 0);
   return { todos: todos, pendientes: pendientes, yaEnviados: todos.filter(x => enviados.indexOf(x.email) >= 0).length, bajas: todos.filter(x => bajas.indexOf(x.email) >= 0).length };
+}
+
+/* ---------- Firestore (lectura y escritura simples) ---------- */
+function fsUrl(ruta) { return 'https://firestore.googleapis.com/v1/projects/' + prop('PROYECTO', 'vital-familia') + '/databases/(default)/documents/' + ruta; }
+function fsLeer(ruta) {
+  const r = UrlFetchApp.fetch(fsUrl(ruta), { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+  if (r.getResponseCode() === 404) return null;
+  if (r.getResponseCode() !== 200) throw new Error('Firestore respondió ' + r.getResponseCode() + ' al leer ' + ruta);
+  const f = JSON.parse(r.getContentText()).fields || {}, o = {};
+  Object.keys(f).forEach(k => { const v = f[k]; o[k] = v.stringValue != null ? v.stringValue : v.integerValue != null ? Number(v.integerValue) : v.booleanValue != null ? v.booleanValue : v.timestampValue || null; });
+  return o;
+}
+function fsEscribir(ruta, datos) {
+  const fields = {}, mask = [];
+  Object.keys(datos).forEach(k => {
+    const v = datos[k]; mask.push('updateMask.fieldPaths=' + encodeURIComponent(k));
+    fields[k] = v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'number' ? { integerValue: String(Math.round(v)) } : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v) };
+  });
+  const r = UrlFetchApp.fetch(fsUrl(ruta) + '?' + mask.join('&'), { method: 'patch', contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, payload: JSON.stringify({ fields: fields }), muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error('Firestore respondió ' + r.getResponseCode() + ' al escribir ' + ruta);
 }
