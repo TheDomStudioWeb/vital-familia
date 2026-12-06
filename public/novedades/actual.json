@@ -1,0 +1,40 @@
+{
+ "edicion": "2026-12",
+ "listo": true,
+ "asunto": "Vital ahora entrena como un profe personal 💪",
+ "previa": "Mapa del cuerpo, peso en kilos, revisión de técnica con IA y más. Actualizá la app para verlo.",
+ "titulo": "Vital ahora entrena como un profe personal",
+ "intro": "sumamos seis novedades a la app. Todas vienen incluidas en tu plan, sin costo extra.",
+ "items": [
+  {
+   "img": "2026-12/mapa.jpg",
+   "titulo": "Mapa del cuerpo",
+   "texto": "En <b>Hoy</b> ves tu cuerpo de frente y de espalda: <b style='color:#16a34a'>verde</b> es listo para entrenar, <b style='color:#ca8a04'>amarillo</b> casi listo y <b style='color:#e11d48'>rojo</b> descansando. Tocá un músculo y te dice qué lo cansó y cuándo vuelve al 100 %. ¿Jugaste al fútbol? También cuenta."
+  },
+  {
+   "img": "2026-12/peso.jpg",
+   "titulo": "Peso en kilos y tu próxima vez",
+   "texto": "En los ejercicios con mancuernas anotás cuántos kilos usaste. Según cómo te fue (<b>Fácil, Justo o Difícil</b>), Vital te dice con cuánto seguir: sube de a poco, como haría un profe."
+  },
+  {
+   "img": "2026-12/lugar.jpg",
+   "titulo": "Casa, plaza o gimnasio",
+   "texto": "Arriba de cada rutina elegís dónde estás y se vuelve a armar con lo que tenés a mano: lo de tu casa, las barras y bancos de la plaza o las mancuernas del gimnasio."
+  },
+  {
+   "img": "2026-12/guardado.jpg",
+   "titulo": "Tu sesión en palabras",
+   "texto": "Al guardar, Vital te cuenta cómo te fue: minutos, <b>récords personales</b> y cuánto te falta para la meta de la semana. Con un toque lo compartís en el grupo de WhatsApp de la familia."
+  },
+  {
+   "img": "2026-12/tecnica.jpg",
+   "titulo": "¿Lo estás haciendo bien?",
+   "texto": "Grabate de costado unos segundos y mandale el video a la IA de tu teléfono (Claude, Gemini o ChatGPT) con el pedido ya escrito. La respuesta vuelve a Vital con lo que tenés que corregir y una nota del 1 al 10."
+  },
+  {
+   "img": "2026-12/fuerza.jpg",
+   "titulo": "Tu fuerza por músculo",
+   "texto": "En <b>Evolución</b>, cada músculo tiene un puntaje de 0 a 100 y un nivel, de Inicial a Muy fuerte. Ves cuánto subiste en el mes."
+  }
+ ]
+}
