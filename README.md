@@ -24,3 +24,7 @@ Lo manda el Apps Script **Vital cobros** (`cobros/Novedades.gs` + `cobros/Noveda
 4. Para mandarla: en Vital, Perfil → Panel de administrador → **📣 Mail de novedades** → «Mandarme una prueba» o «Enviar a todos». El botón deja un pedido en Firestore (`novedades/pedido`) y el script lo cumple en menos de 15 minutos. Si nadie toca nada, una edición con `"listo": true` sale sola después de las 20 h.
 
 `revisarNovedades()` corre cada 15 minutos desde la cuenta de The DOM (se instala una sola vez con `instalarNovedadesDiarias()`). Deja el resultado en `novedades/estado` y en `novedades/pedido`, que es lo que muestra el panel. Las reglas de Firestore solo dejan leer y escribir `novedades` al administrador.
+
+## Publicación automática de la web
+
+`.github/workflows/web.yml` publica Firebase Hosting y las reglas de Firestore en cada push a `main` que toque `public/`, `firestore.rules` o `firebase.json`. Usa el secreto `FIREBASE_SERVICE_ACCOUNT` (clave JSON de la cuenta de servicio `github-deploy`, con los roles Administrador de Firebase y Consumidor de Service Usage). Sin el secreto, el flujo no hace nada y sigue sirviendo `firebase deploy` a mano.
