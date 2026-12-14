@@ -56,3 +56,7 @@ Los que ya tienen suscripción mensual siguen con el monto viejo hasta que lo ac
 ## Si algo falla
 - Apps Script → **Ejecuciones**: muestra cada aviso de Mercado Pago y los errores.
 - Un pago que no se activó: en el panel de administrador, **+1 mes** o **+1 año** a mano.
+
+## Control del monto (14/12/2026)
+El cobrador solo activa un plan si el pago fue en pesos y por el precio del plan (`PRECIO_MENSUAL` o `PRECIO_ANUAL`, con 1 % de margen). Un pago por menos no activa nada y queda anotado en las propiedades del script como `revisar_<número de pago>` para mirarlo a mano. **Si subís un precio**, cambialo en las propiedades del script recién cuando ya no queden cobros pendientes con el precio anterior.
+

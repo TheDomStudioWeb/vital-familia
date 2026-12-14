@@ -97,6 +97,14 @@ function aplicarPago(pago, preId) {
   const m = ref.match(/^([A-Za-z0-9]{20,40})\|(mensual|anual)$/);
   if (!m) return false;
   const uid = m[1], plan = m[2];
+  // Solo activa si se pagó el precio del plan, en pesos (un pago por menos queda anotado para revisar y no activa nada)
+  const precio = Number(prop(plan === 'anual' ? 'PRECIO_ANUAL' : 'PRECIO_MENSUAL', plan === 'anual' ? 100000 : 10000));
+  const pagado = Number(pago.transaction_amount || 0) + Number(pago.coupon_amount || 0);
+  if (pago.currency_id !== 'ARS' || !(pagado >= precio * 0.99)) {
+    console.warn('Pago ' + pago.id + ' por ' + pago.currency_id + ' ' + pagado + ' no alcanza el plan ' + plan + ' (' + precio + '): no se activa');
+    props.setProperty('revisar_' + pago.id, uid + '|' + plan + '|' + pago.currency_id + ' ' + pagado);
+    return false;
+  }
   const lic = leerLicencia(uid);
   const actual = lic && lic.vence ? Date.parse(lic.vence) : 0;
   const base = Math.max(Date.now(), actual);
