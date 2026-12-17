@@ -1,6 +1,6 @@
 /* =========================================================
    VITAL · Licencias
-   - Cada cuenta nueva arranca con 14 días de prueba.
+   - Cada cuenta nueva arranca con 30 días de prueba.
    - Planes por familia: mensual o anual (Mercado Pago).
    - Un plan pago (o de cortesía) cubre a la familia del que paga
      (hasta 6 miembros; la cortesía no tiene tope).
@@ -12,7 +12,7 @@
 "use strict";
 (function(){
 const PRECIOS={mensual:10000,anual:100000};
-const PRUEBA_DIAS=14;
+const PRUEBA_DIAS=30;
 const WAPP="5492613431216";
 const URL_COBROS=window.VITAL_COBROS_URL||"";   // URL del Apps Script (config.js)
 const LIC={doc:null,bloq:false,admin:false,familia:false,cargado:false};window.LIC=LIC;
