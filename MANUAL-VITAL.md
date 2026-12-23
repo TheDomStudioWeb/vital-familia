@@ -52,13 +52,34 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 
 ## Cómo decide (para explicarlo)
 - **Preparación:** sueño 35 %, energía 25 %, estrés 20 %, molestia muscular 20 %, menos la carga de los últimos 2 días. Si el pulso en reposo de hoy supera en 7 lpm el promedio, resta. Con dolor queda en 52 como máximo; enfermo, 22 como máximo.
-- **Modos:** 75+ Para empujar · 55–74 Constante · 35–54 Suave · menos de 35 Recuperar (solo movilidad, equilibrio y caminata).
-- **Seguridad:** si el PAR-Q tiene algún «sí» o marcó corazón/presión, nunca pasa de «Constante» y se recomienda consultar al médico.
+- **Modos:** 75+ Para empujar · 55–74 Completa · 35–54 Suave · menos de 35 Recuperar (solo movilidad, equilibrio y caminata).
+- **Energía de hoy:** la preparación propone un modo y después solo puede bajar, nunca subir: energía menor a 20 → Recuperar; menor a 45 → Suave; menor a 75 → Completa como máximo. También baja si el cuerpo en promedio está por debajo del 45 % de recuperación (Suave) y no pasa de Completa si el último entrenamiento de los últimos 3 días fue de esfuerzo 8 o más, si la mitad de los ejercicios se marcó Difícil o si el pulso en reposo está alto.
+- **Tope de salud:** enfermo → Recuperar; dolor → Suave; embarazo o lactancia, presión alta, corazón o PAR-Q → Completa. La persona puede cambiar la intensidad sugerida, pero nunca por encima de este tope.
+- **Duración según el modo:** Suave usa cerca del 70 % de los minutos elegidos (mínimo 10), Recuperar hasta 15 y Para empujar suma 5.
+- **Seguridad:** si el PAR-Q tiene algún «sí» o marcó corazón/presión, nunca pasa de «Completa» y se recomienda consultar al médico.
 - **Zonas a cuidar (corregido el 23/12/2026):** el embarazo cargado como condición de salud y el dolor marcado en el check-in de hoy se respetan en todos lados: rutinas armadas, botón ⇄, rutinas rápidas, complementos y programas. Si la rutina guardada del día trae algo que ahora hay que cuidar, se arma de nuevo.
 - **Rutina:** entrada en calor → fuerza (prioriza músculos más recuperados) → equilibrio (60+ años o movilidad) → cardio → vuelta a la calma. Filtra por equipo, nivel, edad y zonas a cuidar. El dolor marcado en el check-in suma esa zona a las evitadas.
 - **Objetivos:** fuerza (3×8, descanso largo), bajar de peso (circuito, descanso corto), resistencia (3×15), salud general (2×12).
 - **Progresión:** si la vez anterior completó todas las series, suma una repetición; si le sobra, propone la variante más difícil.
 - **Recuperación muscular:** cada músculo vuelve al 100 % en 36 a 76 horas según el esfuerzo y la duración.
+
+## Energía de hoy y Mi tablero
+**Check-in en 4 pasos:** energía (barra de 0 a 100 con mensaje), sueño, cuerpo (estrés, molestia, dolor, malestar) y la sugerencia del día con sus motivos. Reemplaza las caritas de energía; los días viejos se leen solos (1 a 5 equivale a 0, 25, 50, 75 y 100).
+**La cordillera:** cada cerro es una de las últimas 12 semanas, más alto cuantos más minutos. La nieve marca la semana que llegó a la meta. El sol sube con la energía del día.
+**Mi tablero** (Evolución → Mi tablero; la pantalla de siempre está en «Mi camino»):
+- **Año:** días activos, entrenamientos, minutos y kilómetros. Día activo = un entrenamiento o 20 minutos en movimiento.
+- **Semana:** energía arriba y minutos abajo; se puede ir hacia atrás.
+- **Mapa del año:** un cuadrito por semana, con color según la energía promedio. Vacío = sin check-in.
+- **Rueda de equilibrio (últimos 7 días):** movimiento, alimentación, descanso, energía y calma. Salvo movimiento, cada pétalo necesita 3 días con datos; si no, dice «sin datos».
+- **Resumen del mes:** imagen para compartir con días activos, minutos y kilómetros. Nunca lleva energía, sueño, peso ni datos de salud.
+**Privacidad:** todo queda en los datos privados de cada persona. La familia ve lo mismo que antes: solo actividad.
+
+**Preguntas frecuentes**
+- *¿Por qué con mucha energía no me deja «Para empujar»?* Porque hay un dolor, malestar o una condición de salud cargada. En la sugerencia figura el motivo.
+- *¿Por qué dice «sin datos»?* Faltan días cargados. Vital no completa ni estima lo que no sabe.
+- *¿Puedo cambiar la intensidad después?* Sí, en Hoy → «Cambiar la intensidad».
+
+**Dirección de arte usada:** concepto, la cordillera propia; estructura, tarjetas orgánicas grandes de a una; gesto, la luz que recorre la cresta al completar algo.
 
 ## Referencias de valores
 - Presión: normal <120/80 · elevada 120–129 · alta etapa 1 130–139 u 80–89 · etapa 2 ≥140 o ≥90 · crisis >180 o >120 → consulta inmediata.
@@ -72,7 +93,7 @@ En el detalle de cada ejercicio y en el entrenamiento guiado, un maniquí 3D mue
 ## Condiciones de salud (privadas)
 En el alta: diabetes, uso de insulina, celiaquía, presión alta.
 - **Diabetes:** antes de cada entrenamiento pide medir la glucosa (queda registrada). Menos de 70 mg/dL → no entrenar y tratar la baja. Entre 70 y 99 con insulina → comer una colación con hidratos antes. Más de 250 → seguir la indicación médica; si hay cetonas o malestar, no entrenar. Al terminar recuerda volver a medir.
-- **Presión alta:** la intensidad máxima queda en «Constante».
+- **Presión alta:** la intensidad máxima queda en «Completa».
 - **Celiaquía:** se guarda para el módulo de alimentación (sin TACC).
 Siempre aclara que orienta y no reemplaza la indicación médica.
 

@@ -208,6 +208,7 @@ details summary::-webkit-details-marker{display:none}
 <script src="comer3.js"></script>
 <script src="cuerpo.js"></script>
 <script src="coach.js"></script>
+<script src="tablero.js"></script>
 <script>
 "use strict";
 /* >>> Para activar la nube familiar, pegá acá la configuración de tu proyecto Firebase (Configuración del proyecto → Tus apps → Web). Con null, Vital funciona en modo local. <<< */
@@ -311,7 +312,7 @@ EX.forEach(e=>{e.a=e.a.map(x=>x==="muñeca"?"muneca":x)});
  Object.entries(J).forEach(([k,ids])=>ids.forEach(id=>{const e=EX.find(x=>x.id===id);if(e&&!e.a.includes(k))e.a.push(k)}))}
 const MODES = {
   empujar:{n:"Para empujar",c:"#4ade80",d:"Estás recuperado. Buen día para subir la intensidad."},
-  constante:{n:"Constante",c:"#5eead4",d:"Día normal: entrenamiento completo a ritmo cómodo."},
+  constante:{n:X3("Completa","Completa","Full"),c:"#5eead4",d:"Día normal: entrenamiento completo a ritmo cómodo."},
   suave:{n:"Suave",c:"#fcd34d",d:"Tu cuerpo pide bajar un cambio: menos volumen, más técnica."},
   recuperar:{n:"Recuperar",c:"#c4b5fd",d:"Hoy toca recuperar: movilidad, respiración y caminata."}
 };
@@ -376,12 +377,12 @@ function readiness(pid,k){
   if(pen>8)why.push("Entrenaste fuerte los últimos días.");
   // FC en reposo vs su promedio
   const hr=L(pid).metrics.filter(m=>m.t==="fc");if(hr.length>=4){const last=hr[hr.length-1];if(last.k===(k||TODAY())){const base=hr.slice(-15,-1).reduce((a,m)=>a+m.v,0)/Math.max(1,hr.slice(-15,-1).length);if(last.v>base+7){score-=10;why.push("Pulso en reposo "+Math.round(last.v-base)+" lpm más alto que tu promedio.")}}}
-  if(c.pain){score=Math.min(score,52);why.push("Marcaste dolor: hoy se evitan ejercicios que lo carguen.")}
-  if(c.sick){score=Math.min(score,22);why.push("Te sentís enfermo: descanso y movilidad suave.")}
+  if(c.pain)score=Math.min(score,52);
+  if(c.sick)score=Math.min(score,22);
   score=Math.round(clamp(score,0,100));
-  let mode=score>=75?"empujar":score>=55?"constante":score>=35?"suave":"recuperar";
-  if(p&&(p.parqFlag||p.limits.includes("cardio"))&&mode==="empujar"){mode="constante";why.push("Por tu cuestionario de salud, la intensidad máxima queda en «Constante».")}
-  return {score,mode,why};
+  // La energía, los músculos, el último esfuerzo y la salud solo pueden bajar el modo, nunca subirlo (tablero.js)
+  const aj=ajusteDia(p,c,k||TODAY(),score>=75?"empujar":score>=55?"constante":score>=35?"suave":"recuperar");
+  return {score,mode:aj.mode,sug:aj.sug,techo:aj.techo,why:why.concat(aj.why)};
 }
 
 /* ---------- Zonas y condiciones a cuidar hoy ----------
@@ -401,8 +402,8 @@ function recovery(pid){
 
 /* ---------- Motor: generador de rutinas ---------- */
 function buildSession(pid,opt={}){
-  const p=S.profiles.find(x=>x.id===pid);const rd=readiness(pid);let mode=opt.mode||(rd?rd.mode:"constante");
-  const minutes=opt.minutes||p.minutes||20;const focus=opt.focus||"completo";
+  const p=S.profiles.find(x=>x.id===pid);const rd=readiness(pid);const mode=modoTope(p,opt.mode||(rd?rd.mode:"constante"));
+  const minutes=opt.minutes||minModo(p,mode);const focus=opt.focus||"completo";
   const a=age(p);const lvlCap=clamp(p.level-(mode==="suave"?1:0),1,3)-(a>=70&&p.level>1?1:0);
   const eq=new Set(["ninguno",...(window.equipoLugar?equipoLugar(p):p.equipment)]);const lim=cuidar(p);
   const M=ensureModel(p);
@@ -494,7 +495,7 @@ function render(){
   const p=P();S.activeId=p.id;
   $("#who").innerHTML=`<span class="av" style="background:${p.color}33">${p.emoji}</span><b>${esc(p.name)}</b><span class="faint">▾</span>`;
   const v=(location.hash||"#hoy").slice(1);current=["hoy","entrenar","comer","evolucion","salud","familia","perfil"].includes(v)?v:"hoy";
-  const html={hoy:vHoy,entrenar:vEntrenar,comer:typeof vComer==="function"?vComer:vHoy,evolucion:vEvolucion,salud:vSalud,familia:vFamilia,perfil:vPerfil}[current]();
+  const html={hoy:vHoy,entrenar:vEntrenar,comer:typeof vComer==="function"?vComer:vHoy,evolucion:()=>vTablero(vEvolucion),salud:vSalud,familia:vFamilia,perfil:vPerfil}[current]();
   $("#view").innerHTML=html;moveNotch();animateRings();
 }
 function moveNotch(){const a=document.querySelector(`nav.tab a[data-v="${current}"]`);document.querySelectorAll("nav.tab a").forEach(x=>x.classList.toggle("on",x===a));if(!a)return;const r=a.getBoundingClientRect(),n=$("#tab").getBoundingClientRect();$("#notch").style.left=(r.left-n.left+r.width/2-17)+"px";$("#beam").style.left=(r.left-n.left+r.width/2-32)+"px"}
@@ -516,14 +517,7 @@ function vHoy(){
   ${NATIVE&&UPD.nuevo?`<section class="glass org3" style="border-color:var(--lime)"><div class="row" style="gap:12px"><span style="font-size:30px">⬆️</span><div style="flex:1"><b>Hay una versión nueva de Vital</b><p class="xs mute" style="margin:2px 0 0">Versión ${UPD.nuevo} (tenés la ${window.VITAL_BUILD}). Se instala encima: no perdés nada.</p></div></div><a class="btn small block" style="margin-top:10px;text-decoration:none" href="${APK_URL}">Descargar actualización</a></section>`:""}
   ${ANDROID_WEB&&!S.settings.noApkBanner?`<section class="glass org3" style="border-color:var(--mint)"><div class="row" style="gap:12px"><span style="font-size:30px">📲</span><div style="flex:1"><b>Instalá la app de Vital</b><p class="xs mute" style="margin:2px 0 0">Lee tu reloj y tus pasos solo. Mismos datos, misma cuenta.</p></div></div><div class="row" style="margin-top:10px"><button class="btn small ghost" data-act="noapk">Ahora no</button><a class="btn small" style="flex:1;text-decoration:none" href="${APK_URL}">Descargar la app</a></div></section>`:""}
   <section><h1>${greet()}, ${esc(p.name)}</h1><p class="mute">${new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}</p></section>
-  <section class="glass org1">
-    ${rd?`<div class="row" style="gap:16px">
-      ${ring(rd.score/100,md.c,132,13,`<div class="big">${rd.score}</div><div class="xs mute">preparación</div>`)}
-      <div style="flex:1"><span class="pill" style="background:${md.c}33;color:${md.c}">${md.n}</span><p class="sm" style="margin-top:8px">${md.d}</p>
-      <button class="btn small ghost" data-act="checkin">Rehacer check-in</button></div></div>
-      ${rd.why.length?`<details style="margin-top:12px"><summary class="sm">¿Por qué este puntaje? ▾</summary><ul class="steps">${rd.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`:""}`
-    :`<h2>¿Cómo amaneciste?</h2><p class="mute sm">Respondé 6 preguntas (30 segundos) y Vital calcula tu preparación y adapta el entrenamiento de hoy.</p><button class="btn block" data-act="checkin">Hacer check-in del día</button>`}
-  </section>
+  ${energiaHoy(p,d,rd)}
   ${learnCards(p)}
   ${typeof tarjetaPropia==="function"?tarjetaPropia(p):""}
   <section class="glass org2">
@@ -540,14 +534,15 @@ function vHoy(){
     ${(d.ext||[]).length?`<div class="note green" style="margin-top:10px">⌚ Tu reloj registró: ${d.ext.map(x=>x.min+" min de "+esc(x.name)).join(", ")}.<div class="row wrap" style="gap:6px;margin-top:8px">${d.ext.map(x=>`<button class="chip" data-act="aext" data-v="${esc(x.id)}">Completar ${esc(x.name)}</button>`).join("")}</div><span class="xs mute">Completar = decir qué deporte fue y con qué intensidad.</span></div>`:""}
     ${d.workouts.length?`<p class="note green" style="margin-top:10px">✓ Ya entrenaste hoy: ${d.workouts.map(w=>w.min+" min ("+esc(w.name)+")").join(", ")}. ¡Bien ahí!</p>`:""}
     <p class="mute sm" style="margin-top:8px">${rd?"Rutina armada según tu preparación, tus músculos recuperados, tu objetivo («"+GOALS[p.goal]+"») y lo que tenés en casa.":"Hacé el check-in para que la rutina se adapte a cómo estás hoy."}</p>
-    <button class="btn block" data-act="suggest">✨ Ver mi entrenamiento de ${p.minutes} min</button>
+    <button class="btn block" data-act="suggest">✨ Ver mi entrenamiento de ${rd?minModo(p,rd.mode):p.minutes} min</button>${botonIntensidad(rd)}
   </section>
   <section class="glass org1">
     <div class="row between"><h2 style="margin:0">Semana</h2><span class="sm mute">🔥 Racha: <b style="color:var(--ink)">${streak(p.id)}</b> días</span></div>
-    <a href="#evolucion" class="row between sm" style="text-decoration:none;color:inherit;margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06)"><span>⛰️ Etapa ${p.stage} · <b>${STAGES[p.stage-1].n}</b></span><span class="mute">${weekStats(p.id,startOfWeek(TODAY())).days}/${STAGES[p.stage-1].days} días ›</span></a>
+    <a href="#evolucion" data-act="ver-camino" class="row between sm" style="text-decoration:none;color:inherit;margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06)"><span>⛰️ Etapa ${p.stage} · <b>${STAGES[p.stage-1].n}</b></span><span class="mute">${weekStats(p.id,startOfWeek(TODAY())).days}/${STAGES[p.stage-1].days} días ›</span></a>
     <div class="week" style="margin:12px 0">${week}</div>
     <div class="row between sm"><span>Minutos activos (meta OMS ${wg})</span><b>${wk}/${wg}</b></div>
     <div class="bar" style="margin-top:6px"><i style="width:${clamp(wk/wg*100,2,100)}%"></i></div>
+    ${linkTablero()}
   </section>
   ${typeof mapaCuerpo==="function"?mapaCuerpo(p):""}`;
 }
@@ -668,7 +663,7 @@ function vPerfil(){const p=P();
   <section class="glass org1"><div class="fam"><span class="av" style="width:56px;height:56px;font-size:30px;background:${p.color}33">${p.emoji}</span><div style="flex:1"><h2 style="margin:0">${esc(p.name)}</h2><div class="sm mute">${age(p)} años · ${p.height||"?"} cm · ${GOALS[p.goal]}</div></div><button class="btn small ghost" data-act="editprofile">Editar</button></div>
   <div class="grid2" style="margin-top:12px"><div class="stat"><span class="xs mute">Nivel</span><b>${["","Inicial","Intermedio","Avanzado"][p.level]}</b></div><div class="stat"><span class="xs mute">Rutina</span><b>${p.minutes} min</b></div></div>
   <p class="sm" style="margin-top:10px"><span class="mute">En casa:</span> ${p.equipment.length?p.equipment.map(x=>EQUIP[x]).join(", "):"solo peso corporal"}<br>${(p.sports||[]).length?`<span class="mute">Actividades:</span> ${p.sports.filter(k=>DEP[k]).map(k=>DEP[k][1]+" "+DEP[k][0]+(k!=="otro"&&window.nivTxtP?" ("+nivTxtP(p,k)+")":"")).join(", ")} <button class="chip" data-act="nivsheet">Niveles</button><br>`:""}<span class="mute">Cuidar:</span> ${p.limits.length?p.limits.map(x=>LIMITS[x]).join(", "):"nada en especial"}${(p.cond||[]).length?`<br><span class="mute">Condiciones:</span> ${p.cond.map(x=>COND[x]).join(", ")}`:""}${(p.alerg||[]).length&&window.ALERG?`<br><span class="mute">Alergias e intolerancias:</span> ${p.alerg.map(x=>ALERG[x]).join(", ")}`:""}${p.dieta&&window.DIETAS?`<br><span class="mute">Alimentación:</span> ${(window.DIETA_ICO||{})[p.dieta]||""}${DIETAS[p.dieta]}`:""}</p>
-  ${p.parqFlag?`<p class="note">Marcaste alguna respuesta del cuestionario de salud. Antes de entrenar intenso, consultá a tu médico. La intensidad máxima queda en «Constante».</p>`:""}</section>
+  ${p.parqFlag?`<p class="note">Marcaste alguna respuesta del cuestionario de salud. Antes de entrenar intenso, consultá a tu médico. La intensidad máxima queda en «Completa».</p>`:""}</section>
   ${NATIVE?`<section class="glass org1"><h2>⌚ Reloj y Health Connect</h2>${S.settings.hc?`<p class="sm">Conectado. Vital lee pasos, pulso, oxígeno, sueño, peso, presión, glucosa y actividades de tu reloj.${HCLAST?`<br><span class="xs faint">Última lectura: ${new Date(HCLAST).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}</span>`:""}</p>${(()=>{const d=L(P().id).days[TODAY()]||{},hr=d.hr,ox=d.spo2,hm=t=>new Date(t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
     return hr||ox?`<div class="grid2" style="margin:10px 0">${hr?`<div class="glass" style="padding:12px"><div class="xs faint">❤️ PULSO</div><div style="font-size:24px;font-weight:700">${hr.last} <span class="xs">lpm</span></div><div class="xs faint">a las ${hm(hr.ts)} · hoy ${hr.min}–${hr.max}</div></div>`:""}${ox?`<div class="glass" style="padding:12px"><div class="xs faint">🫁 OXÍGENO</div><div style="font-size:24px;font-weight:700">${ox.v}<span class="xs">%</span></div><div class="xs faint">a las ${hm(ox.ts)}</div></div>`:""}</div>`:`<p class="xs faint" style="margin:8px 0">Todavía no llegó pulso ni oxígeno del reloj hoy.</p>`})()}
     <div class="grid2"><button class="btn small" data-act="hcsync">Sincronizar ahora</button><button class="btn small ghost" data-act="hcsettings">Permisos</button></div>`:`<p class="sm mute">Conectá Health Connect para que Vital lea solo los datos de tu reloj o del teléfono.</p><button class="btn block" data-act="hcconnect">Conectar</button>`}
@@ -926,17 +921,7 @@ function readOnbInputs(){const d=draft;const g=id=>{const e=$(id);return e?e.val
 
 /* Check-in */
 let ck=null;
-function openCheckin(){const dd=D(P().id);const ex=dd.checkin;ck=ex?{...ex}:{sleepH:dd.sleepHc?Math.round(dd.sleepHc*2)/2:7,sleepQ:3,energy:3,stress:2,sore:2,pain:false,painZone:"",sick:false};ck._hc=!ex&&!!dd.sleepHc;drawCk()}
-function scale(k,em,lo,hi){return `<div class="scale">${em.map((e,i)=>`<button class="${ck[k]===i+1?"on":""}" data-act="ck" data-v="${k}:${i+1}">${e}</button>`).join("")}</div><div class="lbls"><span>${lo}</span><span>${hi}</span></div>`}
-function drawCk(){sheet(`<h1>Check-in del día</h1><p class="mute sm">30 segundos. Con esto Vital decide cuánto exigirte hoy.</p>
-  <label class="f">¿Cuántas horas dormiste? <b style="color:var(--ink)" id="ck-h">${ck.sleepH} h</b>${ck._hc?' <span style="color:var(--mint)">⌚ según tu reloj</span>':""}</label><input type="range" min="3" max="11" step="0.5" value="${ck.sleepH}" id="ck-sleep">
-  <label class="f">¿Cómo dormiste?</label>${scale("sleepQ",["😫","😕","😐","🙂","😴"],"Muy mal","Excelente")}
-  <label class="f">Energía</label>${scale("energy",["🪫","😮‍💨","😐","💪","⚡"],"Sin pilas","A full")}
-  <label class="f">Estrés</label>${scale("stress",["😌","🙂","😐","😣","🤯"],"Tranquilo","Desbordado")}
-  <label class="f">Molestia muscular</label>${scale("sore",["✨","🙂","😐","😖","🥴"],"Nada","Mucha")}
-  <label class="f">¿Algo más?</label><div class="opts"><button class="opt ${ck.pain?"on":""}" data-act="ckpain">🤕 Tengo un dolor</button><button class="opt ${ck.sick?"on":""}" data-act="cksick">🤒 Me siento enfermo</button></div>
-  ${ck.pain?`<label class="f">¿Dónde?</label><div class="opts">${Object.entries(LIMITS).filter(([k])=>!["cardio","embarazo"].includes(k)).map(([k,n])=>`<button class="opt ${ck.painZone===k?"on":""}" data-act="ckzone" data-v="${k}">${n}</button>`).join("")}</div><p class="xs faint" style="margin-top:6px">Un dolor fuerte, que no cede o que aparece con el esfuerzo merece consulta médica.</p>`:""}
-  <button class="btn block" style="margin-top:18px" data-act="cksave">Ver mi preparación</button>`)}
+function openCheckin(){abrirCk(0)}
 
 /* Detalle de ejercicio */
 function openEx(id){const e=EXM[id];const p=P();const cui=cuidar(p);const lim=e.a.filter(x=>cui.has(x));
@@ -954,6 +939,7 @@ function openEx(id){const e=EXM[id];const p=P();const cui=cuidar(p);const lim=e.
 function openSession(sess,title){lastSession=sess;sess.title=title||sess.title||"Entrenamiento de hoy";const md=MODES[sess.mode];RET_SES=true;
   const p0=P();if(p0){p0.sesHoy={k:TODAY(),s:sess,done:false};save()}
   sheet(`<h1>${esc(sess.title)}</h1><div class="row wrap" style="gap:6px;margin:6px 0 4px"><span class="pill" style="color:${md.c}">${md.n}</span><span class="pill">≈ ${sess.minutes} min</span><span class="pill">${sess.blocks.reduce((a,b)=>a+b.items.length,0)} ejercicios</span></div>
+  ${avisoModo(p0,sess)}
   ${sess.gen&&window.lugarChips?lugarChips():""}
   <button class="btn block" style="margin:10px 0 4px" data-act="start">▶ Empezar rutina</button><p class="xs faint" style="margin:0 0 6px">Los ejercicios van uno atrás del otro, con los descansos y la voz guía. Tocá <b>i</b> para ver cómo se hace cada uno o <b>⇄</b> para cambiarlo.</p>
   ${sess.blocks.map((b,bi)=>`<div class="blockt">${b.n}</div>${b.items.map((it,ii)=>{const e=EXM[it.id];return `<div class="ex"><span class="ico">${e.i}</span><span class="t"><b>${esc(e.n)}</b><span>${rx(it)}${it.rest>10?" · descanso "+it.rest+" s":""}</span>${it.hint?`<span style="color:var(--lime);display:block">${esc(it.hint)}</span>`:""}</span><button class="iconbtn" title="Cambiar" data-act="swap" data-v="${bi}:${ii}">⇄</button><button class="iconbtn" data-act="exinfo" data-v="${e.id}">i</button></div>`}).join("")}`).join("")}
@@ -1016,13 +1002,14 @@ function finishPlayer(){clearInterval(PL.timer);killMuneco();try{PL.wake&&PL.wak
   <button class="btn block" style="max-width:420px" data-act="pl-save">Guardar entrenamiento</button><button class="btn ghost small" data-act="pl-discard">No guardar</button></div></div>`}
 function savePlayer(){const p=P();const d=D(p.id);const mus={};
   Object.values(PL.done).forEach(r=>{EXM[r.id].m.forEach(m=>{if(EXM[r.id].c==="fuerza"||EXM[r.id].c==="cardio")mus[m]=(mus[m]||0)+r.sets})});
+  Object.values(PL.done).forEach(r=>{if(PL.fb[r.id])r.f=PL.fb[r.id]});   // Fácil, Justo o Difícil: lo usa la sugerencia de los días siguientes
   d.workouts.push({id:uid(),ts:Date.now(),name:PL.s.title||"Entrenamiento",mode:PL.s.mode,min:PL.min,rpe:PL.rpe,mus,ex:Object.values(PL.done)});
   const antes=JSON.parse(JSON.stringify(ensureModel(p).ex));const done=PL.done;const notes=learn(p,PL);if(PL.s.title==="En familia")award(p,"familia");checkBadges(p);
   const ret=!!PL.s.ret;if(!ret&&p.sesHoy&&p.sesHoy.s&&lastSession===PL.s)p.sesHoy.done=true;
   save();PL=null;$("#layer").innerHTML="";
   if(ret&&lastSession){render();toast("Anotado · seguís con tu rutina");openSession(lastSession,lastSession.title);return}
   if(location.hash!=="#hoy")history.replaceState(null,"","#hoy");render();
-  sheet(`<h1>Guardado 💪</h1><p class="mute sm">${d.workouts[d.workouts.length-1].min} min · esfuerzo ${d.workouts[d.workouts.length-1].rpe}/10</p>${window.resumenSesion?resumenSesion(p,d.workouts[d.workouts.length-1],antes):""}${(()=>{const pv=typeof proximaVez==="function"?proximaVez(antes,done):"";const otras=pv?notes.filter(n=>!/: (la próxima|bajo a)/.test(n)):notes;return pv+(otras.length?`<h3 style="margin-top:12px">Lo que aprendí hoy</h3>${otras.map(n=>`<p class="sm">• ${esc(n)}</p>`).join("")}`:"")+(!pv&&!otras.length?`<p class="sm">Todo según lo previsto: la próxima rutina mantiene la medida.</p>`:"")})()}<button class="btn block" style="margin-top:12px" data-act="close">Genial</button>`)}
+  sheet(`${fiestaCima(p)}<h1>Guardado 💪</h1><p class="mute sm">${d.workouts[d.workouts.length-1].min} min · esfuerzo ${d.workouts[d.workouts.length-1].rpe}/10</p>${window.resumenSesion?resumenSesion(p,d.workouts[d.workouts.length-1],antes):""}${(()=>{const pv=typeof proximaVez==="function"?proximaVez(antes,done):"";const otras=pv?notes.filter(n=>!/: (la próxima|bajo a)/.test(n)):notes;return pv+(otras.length?`<h3 style="margin-top:12px">Lo que aprendí hoy</h3>${otras.map(n=>`<p class="sm">• ${esc(n)}</p>`).join("")}`:"")+(!pv&&!otras.length?`<p class="sm">Todo según lo previsto: la próxima rutina mantiene la medida.</p>`:"")})()}<button class="btn block" style="margin-top:12px" data-act="close">Genial</button>`)}
 
 /* ---------- Eventos ---------- */
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
@@ -1032,6 +1019,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
   if(window.actAct&&window.actAct(a,v))return;
   if(window.cuerpoAct&&window.cuerpoAct(a,v))return;
   if(window.coachAct&&window.coachAct(a,v))return;
+  if(p&&tbAct(a,v))return;
   switch(a){
   case "scrim":case "close":closeSheet();break;
   case "switch":if(CLOUD.on){sheet(`<h2>${p.emoji} ${esc(p.name)}</h2><p class="sm mute">${esc(CLOUD.user.email||"")}</p><button class="ex" data-act="goperfil"><span class="ico">⚙️</span><span class="t"><b>Perfil y ajustes</b><span>Datos, voz, modo liviano, cuenta</span></span>›</button><button class="ex" data-act="logout"><span class="ico">🚪</span><span class="t"><b>Cerrar sesión</b><span>Para que entre otra persona en este teléfono</span></span>›</button>`);break}
@@ -1058,11 +1046,6 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
        if(clean.weight){L(clean.id).metrics.push({id:uid(),t:"peso",v:clean.weight,k:TODAY(),ts:Date.now()})}}
      revisarSesHoy(P());save();sheetClose=null;closeSheet();render();toast(d._edit?"Perfil actualizado":"¡Listo, "+clean.name+"!");if(!d._edit)setTimeout(CLOUD.on&&!clean.familyId?openFamilySetup:openCheckin,500)}break;
   case "checkin":openCheckin();break;
-  case "ck":{const [k,x]=v.split(":");ck[k]=+x;drawCk();break}
-  case "ckpain":ck.pain=!ck.pain;if(!ck.pain)ck.painZone="";drawCk();break;
-  case "cksick":ck.sick=!ck.sick;drawCk();break;
-  case "ckzone":ck.painZone=v;drawCk();break;
-  case "cksave":{delete ck._hc;D(p.id).checkin=ck;D(p.id).checkin.ts=Date.now();revisarSesHoy(p);save();closeSheet();location.hash="#hoy";render();const r=readiness(p.id);say("Tu preparación de hoy es "+r.score+". "+MODES[r.mode].n);break}
   case "addmin":D(p.id).activeMin+=10;save();render();break;
   case "water":D(p.id).water++;save();render();if(D(p.id).water===(p.waterGoal||8))toast("¡Meta de agua cumplida! 💧");break;
   case "steps":sheet(`<h2>Pasos de hoy</h2><p class="sm mute">Copiá el número de pasos de Samsung Health, Google Fit o tu reloj.</p><input class="in" id="stp" inputmode="numeric" value="${D(p.id).steps||""}" placeholder="Ej.: 6500"><button class="btn block" style="margin-top:12px" data-act="stepsave">Guardar</button>`);setTimeout(()=>$("#stp")&&$("#stp").focus(),200);break;
@@ -1136,7 +1119,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
   case "delgo":delete S.logs[p.id];S.profiles=S.profiles.filter(x=>x.id!==p.id);S.activeId=S.profiles[0]?.id||null;save();closeSheet();location.hash="#hoy";render();break;
   }
 });
-document.addEventListener("input",ev=>{if(ev.target.id==="ck-sleep"){ck.sleepH=+ev.target.value;$("#ck-h").textContent=ck.sleepH+" h"}if(ev.target.id==="rpe"){$("#rpe-v").textContent=ev.target.value+" / 10"}});
+document.addEventListener("input",ev=>{if(ev.target.id==="rpe"){$("#rpe-v").textContent=ev.target.value+" / 10"}});
 window.addEventListener("hashchange",()=>{if(!PL)closeSheet();render();window.scrollTo({top:0,behavior:"smooth"})});
 window.addEventListener("resize",moveNotch);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&PL&&PL.wake===null){try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>PL&&(PL.wake=w)).catch(()=>{})}catch(e){}}});

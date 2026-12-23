@@ -6,6 +6,10 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.util.Base64;
+
+import androidx.core.content.FileProvider;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -14,11 +18,15 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
+import java.io.File;
+import java.io.FileOutputStream;
+
 /**
  * Ida y vuelta con las apps de IA, sin pasar por el portapapeles de Vital:
  *  - ias(): qué apps de IA hay instaladas (Claude, Gemini, ChatGPT, Copilot).
  *  - abrir({pkg, texto}): abre esa IA con el texto ya escrito (además lo deja copiado, por si la IA no lo toma).
  *  - elegir({texto, titulo}): el menú de Android para elegir con qué app abrirlo.
+ *  - imagen({b64, nombre, titulo}): el menú de Android para mandar una imagen PNG (resumen del mes).
  *  - Recibir: cuando en la IA se toca Compartir → Vital, el texto llega acá (evento «compartido» o pendiente()).
  */
 @CapacitorPlugin(name = "VitalCompartir")
@@ -126,5 +134,31 @@ public class CompartirPlugin extends Plugin {
         ch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         getContext().startActivity(ch);
         call.resolve();
+    }
+
+    @PluginMethod
+    public void imagen(PluginCall call) {
+        try {
+            byte[] png = Base64.decode(call.getString("b64", ""), Base64.DEFAULT);
+            File dir = new File(getContext().getCacheDir(), "compartir");
+            dir.mkdirs();
+            // Solo el nombre, sin carpetas, para que no pueda salir del caché
+            File f = new File(dir, new File(call.getString("nombre", "vital.png")).getName());
+            try (FileOutputStream o = new FileOutputStream(f)) {
+                o.write(png);
+            }
+            Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("image/png");
+            i.putExtra(Intent.EXTRA_STREAM, uri);
+            i.setClipData(ClipData.newRawUri("Vital", uri));
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent ch = Intent.createChooser(i, call.getString("titulo", "Compartir"));
+            ch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getContext().startActivity(ch);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("no_compartida", e);
+        }
     }
 }

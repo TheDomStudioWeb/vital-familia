@@ -106,7 +106,7 @@ function guardarActividad(){leerAct();const p=P();const d=DEP[ACT.dep];const I=I
   const day=D(p.id,ACT.dia);day.workouts.push(w);
   if(ACT.extId){day.ext=(day.ext||[]).filter(x=>x.id!==ACT.extId);day.extLinked=(day.extLinked||[]).concat(ACT.extId)}
   if(!(p.sports||[]).includes(ACT.dep)&&ACT.dep!=="otro"){p.sports=(p.sports||[]).concat(ACT.dep)}
-  checkBadges(p);save();closeSheet();if(current!=="hoy")location.hash="#hoy";else render();toast(d[1]+" "+ACT.min+" min registrados 💪")}
+  checkBadges(p);save();fiestaPend();closeSheet();if(current!=="hoy")location.hash="#hoy";else render();toast(d[1]+" "+ACT.min+" min registrados 💪")}
 
 /* ---------- Complemento para tu deporte ---------- */
 function complemento(dep){const p=P();const lim=cuidar(p);const ids=DEP[dep][4].filter(id=>EXM[id]&&!EXM[id].a.some(a=>lim.has(a)));
