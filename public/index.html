@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07131a">
-<title>Vital · salud y movimiento en familia</title>
+<title>Vital: Salud y Movimiento</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,7 +176,7 @@ details summary::-webkit-details-marker{display:none}
 <div class="grain"></div>
 <div class="app">
   <header class="top">
-    <div class="brand"><div class="logo"></div><div>Vital<small>salud y movimiento en familia</small></div></div>
+    <div class="brand"><div class="logo"></div><div>Vital<small>Salud y Movimiento</small></div></div>
     <button class="who" data-act="switch" id="who"></button>
   </header>
   <main id="view" class="view"></main>
@@ -652,7 +652,7 @@ function vFamiliaNube(){const p=P();
   if(!p.familyId)return `<section><h1>Familia</h1></section><section class="glass org1"><h2>Todavía no estás en un grupo</h2><p class="sm mute">Creá el grupo familiar o unite con el código que te pasaron.</p><button class="btn block" data-act="famsetup">Crear o unirme</button></section>`;
   const wk=startOfWeek(TODAY());const fam=CLOUD.fam.length?CLOUD.fam:[{id:p.id,...pub(p)}];const act=fam.map(m=>({...m,wm:m.weekKey===wk?m.weekMin:0,wd:m.weekKey===wk?m.weekDays:0}));
   const tot=act.reduce((a,m)=>a+m.wm,0),goal=act.reduce((a,m)=>a+(m.weekGoal||150),0);act.sort((a,b)=>b.wm/(b.weekGoal||150)-a.wm/(a.weekGoal||150));
-  const inv=`¡Sumate a Vital, la app de salud y movimiento de la familia! 💪\n\n📱 Android: descargá la app acá 👉 ${APK_URL}\n(abrí el archivo y aceptá «instalar apps desconocidas»)\n\n🍎 iPhone: entrá acá 👉 ${APP_URL}\n\nEntrá con tu cuenta de Google y poné el código de la familia: ${p.familyCode}`;
+  const inv=`¡Sumate a Vital: Salud y Movimiento, la app de la familia! 💪\n\n📱 Android: descargá la app acá 👉 ${APK_URL}\n(abrí el archivo y aceptá «instalar apps desconocidas»)\n\n🍎 iPhone: entrá acá 👉 ${APP_URL}\n\nEntrá con tu cuenta de Google y poné el código de la familia: ${p.familyCode}`;
   return `<section><h1>${esc(p.familyName||"Familia")}</h1><p class="mute">${act.length} integrante${act.length>1?"s":""}. Solo se comparte actividad; la salud de cada uno es privada.</p></section>
   <section class="glass org1"><h2>Reto familiar de la semana</h2><div class="row" style="gap:16px">${ring(tot/goal,"#fdba74",110,12,`<b>${Math.round(tot/goal*100)}%</b>`)}<div style="flex:1"><p class="sm">Entre todos llevan <b>${tot}</b> de <b>${goal}</b> minutos.</p><p class="xs mute">Cada uno aporta según su etapa: el que arranca suma igual que el que entrena hace años.</p></div></div></section>
   ${act.map((m,i)=>`<section class="glass org${i%3+1}"><div class="fam"><span class="av" style="width:46px;height:46px;font-size:25px;background:${m.color||"#5eead4"}33">${m.emoji||"🙂"}</span><div style="flex:1"><b>${esc(m.name)}</b> ${m.id===p.id?'<span class="pill">vos</span>':""}<div class="xs mute">Etapa ${m.stage||1} · ${STAGES[(m.stage||1)-1].n} · 🔥 ${m.streak||0} · 🏅 ${m.badges||0}</div></div><b class="sm">${m.wd||0} días</b></div>
@@ -807,7 +807,7 @@ function famListen(){try{famRecetasListen()}catch(e){}if(CLOUD.unsub)CLOUD.unsub
 function showLogin(){if($("#layer .sheet"))return;
   let t=0;try{t=+sessionStorage.getItem("vital-redir")||0}catch(e){}
   if(t&&Date.now()-t<30000){sheet(`<div style="text-align:center;padding:26px 0"><div class="brand" style="justify-content:center"><div class="logo" style="width:56px;height:56px"></div></div><h2 style="margin-top:14px">Entrando con Google…</h2><p class="sm mute">Un segundo, estamos terminando el ingreso.</p></div>`);const x=$(".sheet .x");if(x)x.remove();
-    setTimeout(()=>{try{sessionStorage.removeItem("vital-redir")}catch(e){}if(!CLOUD.user){closeSheet();render()}},12000);return}sheet(`<div style="text-align:center;padding:10px 0"><div class="brand" style="justify-content:center;font-size:28px"><div class="logo" style="width:56px;height:56px"></div></div><h1 style="margin-top:14px">Vital</h1><p class="mute">Salud y movimiento en familia.<br>Probalo 30 días gratis. Sin anuncios.</p>
+    setTimeout(()=>{try{sessionStorage.removeItem("vital-redir")}catch(e){}if(!CLOUD.user){closeSheet();render()}},12000);return}sheet(`<div style="text-align:center;padding:10px 0"><div class="brand" style="justify-content:center;font-size:28px"><div class="logo" style="width:56px;height:56px"></div></div><h1 style="margin-top:14px">Vital: Salud y Movimiento</h1><p class="mute">Probalo 30 días gratis. Sin anuncios.</p>
   <button class="btn block" style="margin-top:16px" data-act="login">Entrar con Google</button>${ANDROID_WEB?`<a class="btn ghost block" style="margin-top:10px;text-decoration:none" href="${APK_URL}">📲 Mejor, descargar la app para Android</a>`:""}<p class="xs faint" style="margin-top:12px">Tus datos de salud son privados. A tu familia solo le llega tu actividad: minutos, racha, etapa y logros.</p></div>`);const x=$(".sheet .x");if(x)x.remove()}
 async function login(){
   if(NATIVE){try{const r=await nplug("FirebaseAuthentication").signInWithGoogle();const tok=r&&r.credential&&r.credential.idToken;if(!tok)throw new Error("Google no devolvió el token");await firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(tok))}catch(e){toast("No se pudo entrar: "+((e&&e.message)||e))}return}
@@ -884,7 +884,7 @@ function openOnboarding(first,edit){
 }
 function drawOnb(){const d=draft;const st=d._step;let h="";
   const dots=`<div class="row" style="gap:6px;margin-bottom:12px">${[0,1,2,3].map(i=>`<span style="height:5px;flex:1;border-radius:9px;background:${i<=st?"var(--mint)":"rgba(255,255,255,.15)"}"></span>`).join("")}</div>`;
-  if(st===0)h=`${d._first?`${window.locChips?locChips():""}<h1>Bienvenidos a Vital</h1><p class="mute">Salud y ejercicio para toda la familia. Sin anuncios, pensada para toda la familia.</p>`:`<h1>${d._edit?"Editar perfil":"Nuevo integrante"}</h1>`}${dots}
+  if(st===0)h=`${d._first?`${window.locChips?locChips():""}<h1>Bienvenidos a Vital: Salud y Movimiento</h1><p class="mute">Sin anuncios, pensada para toda la familia.</p>`:`<h1>${d._edit?"Editar perfil":"Nuevo integrante"}</h1>`}${dots}
     <label class="f">Nombre</label><input class="in" id="o-name" value="${esc(d.name)}" placeholder="Ej.: Daniel" autocomplete="off">
     <label class="f">Elegí un ícono</label><div class="opts">${EMOJIS.map(e=>`<button class="opt ${d.emoji===e?"on":""}" data-act="o-emoji" data-v="${e}" style="font-size:20px;padding:8px 10px">${e}</button>`).join("")}</div>
     <div class="grid2"><div><label class="f">Año de nacimiento</label><input class="in" id="o-year" inputmode="numeric" value="${esc(d.birthYear)}" placeholder="1985"></div>

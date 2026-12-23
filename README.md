@@ -1,4 +1,4 @@
-# Vital · salud y movimiento en familia
+# Vital: Salud y Movimiento
 
 App gratuita de salud y ejercicio para la familia: preparación diaria, rutinas que aprenden de cada persona, muñeco 3D que muestra cada ejercicio, reto familiar y lectura del reloj vía Health Connect.
 

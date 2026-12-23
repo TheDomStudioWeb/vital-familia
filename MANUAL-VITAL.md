@@ -1,4 +1,6 @@
-# Vital · Manual interno (para Claudio)
+# Vital: Salud y Movimiento · Manual interno (para Claudio)
+
+**Nombre:** desde el 23/12/2026 la app se llama «Vital: Salud y Movimiento». Debajo del ícono y al hablar de ella se puede decir «Vital». Es la misma app: no cambian la dirección, la cuenta, los datos ni el plan.
 
 **Qué es:** app gratuita de salud y ejercicio para Daniel y su familia (5 integrantes al inicio, hasta 30–40). Sin anuncios ni pagos. Cada persona entra con su cuenta de Google desde su teléfono; los datos se guardan en Firebase y funcionan sin conexión. Entre familiares solo se comparte la actividad (minutos, días, racha, etapa, logros); presión, peso, glucosa y check-in son privados.
 **Versión:** 2 · aprende y evoluciona con cada persona.

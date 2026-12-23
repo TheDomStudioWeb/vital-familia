@@ -2,7 +2,7 @@
   "name": "vital-familia",
   "version": "1.0.0",
   "private": true,
-  "description": "Vital · salud y movimiento en familia — The DOM Studio Web",
+  "description": "Vital: Salud y Movimiento — The DOM Studio Web",
   "scripts": {
     "sync": "cap sync android"
   },
