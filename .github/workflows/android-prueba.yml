@@ -27,6 +27,10 @@ jobs:
       - name: Dependencias
         run: npm ci
 
+      # Sin Firebase: la de prueba no puede entrar con Google, así que guarda todo en el teléfono
+      - name: Modo local para la prueba
+        run: echo 'window.VITAL_FIREBASE_CONFIG = null; window.VITAL_COBROS_URL = "";' > public/config.js
+
       - name: Sincronizar la web con Android
         run: npx cap sync android
 

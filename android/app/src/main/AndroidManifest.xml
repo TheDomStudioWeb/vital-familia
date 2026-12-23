@@ -56,7 +56,7 @@
         <!-- Metas para el widget de Vital del Launcher Noir (solo responde a Vital y al launcher) -->
         <provider
             android:name=".MetasProvider"
-            android:authorities="com.thedomstudio.vital.metas"
+            android:authorities="${applicationId}.metas"
             android:exported="true" />
     </application>
 
