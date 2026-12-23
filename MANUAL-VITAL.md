@@ -54,6 +54,7 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 - **Preparación:** sueño 35 %, energía 25 %, estrés 20 %, molestia muscular 20 %, menos la carga de los últimos 2 días. Si el pulso en reposo de hoy supera en 7 lpm el promedio, resta. Con dolor queda en 52 como máximo; enfermo, 22 como máximo.
 - **Modos:** 75+ Para empujar · 55–74 Constante · 35–54 Suave · menos de 35 Recuperar (solo movilidad, equilibrio y caminata).
 - **Seguridad:** si el PAR-Q tiene algún «sí» o marcó corazón/presión, nunca pasa de «Constante» y se recomienda consultar al médico.
+- **Zonas a cuidar (corregido el 23/12/2026):** el embarazo cargado como condición de salud y el dolor marcado en el check-in de hoy se respetan en todos lados: rutinas armadas, botón ⇄, rutinas rápidas, complementos y programas. Si la rutina guardada del día trae algo que ahora hay que cuidar, se arma de nuevo.
 - **Rutina:** entrada en calor → fuerza (prioriza músculos más recuperados) → equilibrio (60+ años o movilidad) → cardio → vuelta a la calma. Filtra por equipo, nivel, edad y zonas a cuidar. El dolor marcado en el check-in suma esa zona a las evitadas.
 - **Objetivos:** fuerza (3×8, descanso largo), bajar de peso (circuito, descanso corto), resistencia (3×15), salud general (2×12).
 - **Progresión:** si la vez anterior completó todas las series, suma una repetición; si le sobra, propone la variante más difícil.

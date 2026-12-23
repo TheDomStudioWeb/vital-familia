@@ -63,7 +63,7 @@ const LVL=(p,k)=>nivDe(p,k)?nivEf(p,k):0;
 /* ---------- Ayudas ---------- */
 const it=(id,secs,extra)=>Object.assign({id,sets:1,secs:EXM[id].u==="seg"?secs:0,reps:EXM[id].u==="reps"?secs:0,rest:0},extra||{});
 const minDe=blocks=>Math.round(blocks.reduce((a,b)=>a+b.items.reduce((x,i)=>x+i.sets*((i.secs||i.reps*3.5)+(i.rest||0)),0),0)/60);
-function apto(p,id){const e=EXM[id];if(!e)return false;const eq=new Set(["ninguno",...(p.equipment||[])]);return eq.has(e.e)&&!e.a.some(a=>(p.limits||[]).includes(a))}
+function apto(p,id){const e=EXM[id];if(!e)return false;const eq=new Set(["ninguno",...(p.equipment||[])]);const lim=cuidar(p);return eq.has(e.e)&&!e.a.some(a=>lim.has(a))}
 function prog(p){p.prog=p.prog||{};return p.prog}
 const mm=s=>s>=60&&s%60===0?(s/60)+"′":s>=60?Math.floor(s/60)+"′"+(s%60)+"″":s+"″";
 
@@ -92,7 +92,7 @@ function verRunning(){const p=P();const r=runEstado(p);
   if(!r)return elegirNivel("running","Running progresivo","Elegí desde dónde arrancás. Vital arma el plan según tu nivel.");
   const pl=RUN[r.l];
   if(r.fin){sheet(`<h2>🏃 ${pl.n}: ¡terminado!</h2><p class="sm">Completaste las ${pl.sem.length} semanas. Muy bien.</p>${r.l<3?`<button class="btn block" style="margin-top:12px" data-act="pg-run-next">Seguir con «${RUN[r.l+1].n}»</button>`:""}<button class="btn ghost block" style="margin-top:8px" data-act="pg-run-reset">Repetir o cambiar de nivel</button>`);return}
-  const sx=sesionRun(p);const riesgo=(p.limits||[]).some(x=>["rodilla","tobillo","cardio","embarazo"].includes(x))||p.parqFlag;
+  const sx=sesionRun(p);const riesgo=[...cuidar(p)].some(x=>["rodilla","tobillo","cardio","embarazo"].includes(x))||p.parqFlag;
   sheet(`<h2>🏃 ${pl.n}</h2><p class="xs mute">Nivel ${NIVN[r.l]} · ${pl.d}</p>
   ${riesgo?`<p class="note" style="margin-top:8px">Marcaste algo para cuidar (rodillas, tobillos, corazón o embarazo). Consultá con tu médico antes de empezar a correr y frená si aparece dolor.</p>`:""}
   <div class="row wrap" style="gap:6px;margin-top:10px">${pl.sem.map((_,i)=>`<span class="pill" style="${i===r.sem?"border-color:var(--mint);color:var(--mint)":i<r.sem?"opacity:.55":""}">S${i+1}${i<r.sem?" ✓":""}</span>`).join("")}</div>

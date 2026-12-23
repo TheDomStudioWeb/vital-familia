@@ -82,7 +82,7 @@ window.mapaCuerpo=function(p){
 
 /* ---------- Detalle de un músculo ---------- */
 function abrirMusculo(m){const p=P();const R=recDetalle(p.id);const o=R[m];const c=colRec(o.rec);
-  const lim=new Set(p.limits||[]);const eq=new Set(["ninguno",...(p.equipment||[])]);
+  const lim=cuidar(p);const eq=new Set(["ninguno",...(p.equipment||[])]);
   const exs=EX.filter(e=>e.c==="fuerza"&&e.m.includes(m)&&eq.has(e.e)&&!e.a.some(x=>lim.has(x))&&e.l<=Math.max(1,p.level||1)+1).sort((a,b)=>b.l-a.l).slice(0,3);
   const estado=o.rec>=100?"Recuperado del todo.":o.rec>=80?`Listo para entrenar. Termina de recuperarse ${cuandoTxt(o.eta)}.`:o.rec>=50?`Se puede trabajar suave. Vuelve al 100 % ${cuandoTxt(o.eta)}.`:`Dejalo descansar. Vuelve al 100 % ${cuandoTxt(o.eta)}.`;
   const consejo=o.rec>=80?"Buen momento para hacerlo trabajar.":o.rec>=50?"Si lo entrenás hoy, menos series y sin llegar al límite.":"Hoy mejor otro grupo muscular, movilidad o una caminata.";

@@ -109,7 +109,7 @@ function guardarActividad(){leerAct();const p=P();const d=DEP[ACT.dep];const I=I
   checkBadges(p);save();closeSheet();if(current!=="hoy")location.hash="#hoy";else render();toast(d[1]+" "+ACT.min+" min registrados 💪")}
 
 /* ---------- Complemento para tu deporte ---------- */
-function complemento(dep){const p=P();const ids=DEP[dep][4].filter(id=>EXM[id]&&!EXM[id].a.some(a=>p.limits.includes(a)));
+function complemento(dep){const p=P();const lim=cuidar(p);const ids=DEP[dep][4].filter(id=>EXM[id]&&!EXM[id].a.some(a=>lim.has(a)));
   const items=ids.map(id=>{const e=EXM[id];const fu=e.c==="fuerza"||e.c==="equi";return {id,sets:fu?2:1,secs:e.u==="seg"?(fu?35:40):0,reps:e.u==="reps"?12:0,rest:fu?20:5}});
   const s={mode:"constante",blocks:[{n:"Complemento para "+DEP[dep][0].toLowerCase(),items}],created:Date.now()};
   s.minutes=Math.round(items.reduce((x,it)=>x+it.sets*((it.secs||it.reps*3.2)+it.rest),0)/60);openSession(s,"Complemento: "+DEP[dep][0])}

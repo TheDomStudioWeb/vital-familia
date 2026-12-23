@@ -384,6 +384,12 @@ function readiness(pid,k){
   return {score,mode,why};
 }
 
+/* ---------- Zonas y condiciones a cuidar hoy ----------
+   Junta lo cargado en «¿Algo que haya que cuidar?», el embarazo cargado como condición de salud
+   y el dolor marcado en el check-in de hoy. Todo lo que arma o cambia rutinas pregunta acá. */
+function cuidar(p){const s=new Set(p.limits||[]);if((p.cond||[]).includes("embarazo"))s.add("embarazo");
+  const c=((S.logs[p.id]||{days:{}}).days[TODAY()]||{}).checkin;if(c&&c.pain&&c.painZone)s.add(c.painZone);return s}
+
 /* ---------- Motor: recuperación muscular ---------- */
 function recovery(pid){
   const out={};Object.keys(MUS).forEach(m=>out[m]=100);
@@ -398,9 +404,7 @@ function buildSession(pid,opt={}){
   const p=S.profiles.find(x=>x.id===pid);const rd=readiness(pid);let mode=opt.mode||(rd?rd.mode:"constante");
   const minutes=opt.minutes||p.minutes||20;const focus=opt.focus||"completo";
   const a=age(p);const lvlCap=clamp(p.level-(mode==="suave"?1:0),1,3)-(a>=70&&p.level>1?1:0);
-  const eq=new Set(["ninguno",...(window.equipoLugar?equipoLugar(p):p.equipment)]);const lim=new Set(p.limits);
-  const today=L(pid).days[TODAY()];const pain=today&&today.checkin&&today.checkin.pain?today.checkin.painZone:null;
-  if(pain)lim.add(pain);
+  const eq=new Set(["ninguno",...(window.equipoLugar?equipoLugar(p):p.equipment)]);const lim=cuidar(p);
   const M=ensureModel(p);
   const ok=e=>eq.has(e.e)&&(e.l<=Math.max(1,lvlCap)||(M.unlock[e.id]&&e.l<=Math.max(1,lvlCap)+1))&&!e.a.some(x=>lim.has(x))&&(M.pref[e.id]||0)>-2;
   const score=e=>(M.pref[e.id]||0)*.7+Math.random()*.9+(M.unlock[e.id]?.8:0);
@@ -586,7 +590,7 @@ function vEntrenar(){
   ${historyCard(p)}`;
 }
 let libCat="fuerza";
-function exRow(e,sub){const p=P();const blocked=e.a.some(x=>p.limits.includes(x));
+function exRow(e,sub){const p=P();const lim=cuidar(p);const blocked=e.a.some(x=>lim.has(x));
   return `<button class="ex" data-act="exinfo" data-v="${e.id}"><span class="ico">${e.i}</span><span class="t"><b>${esc(e.n)}</b><span>${sub||((e.m.map(m=>MUS[m]).join(" · ")||"Relajación")+" · nivel "+e.l+(e.e!=="ninguno"?" · "+EQUIP[e.e]:""))}</span>${blocked?`<span style="color:var(--warn)"> · ⚠ revisá tu limitación</span>`:""}</span><span class="faint">›</span></button>`}
 function historyCard(p){const all=[];Object.entries(L(p.id).days).forEach(([k,d])=>d.workouts.forEach(w=>all.push({k,...w})));all.sort((a,b)=>b.ts-a.ts);
   return `<section class="glass org1"><h2>Historial</h2>${all.length?all.slice(0,8).map(w=>`<div class="row between sm" style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span>${w.src==="act"&&DEP[w.dep]?DEP[w.dep][1]+" ":""}${esc(w.name)}${w.km?" · "+w.km+" km":""}${w.nota?`<br><span class="xs mute">${esc(w.nota)}</span>`:""}<br><span class="xs faint">${w.k.split("-").reverse().join("/")} · esfuerzo ${w.rpe}/10${w.hrAvg?` · ♥ ${w.hrAvg} prom, ${w.hrMax} máx`:""}</span></span><b>${w.min} min</b></div>`).join(""):`<p class="mute sm">Todavía no hay entrenamientos. El primero es el más importante.</p>`}</section>`}
@@ -756,7 +760,7 @@ function vEvolucion(){const p=P();const M=ensureModel(p);const s=STAGES[p.stage-
 /* ---------- Chequeos ---------- */
 let TT=null;
 function openTests(){const p=P();const M=ensureModel(p);
-  sheet(`<h1>Chequeo de evolución</h1><p class="sm mute">Hacelas descansado, siempre de la misma forma. Así la comparación es justa.</p>${Object.entries(TESTS).filter(([k,t])=>!(t.avoid||[]).some(a=>p.limits.includes(a))).map(([k,t])=>{const v=M.tests.filter(x=>x.t===k);const l=v[v.length-1];
+  sheet(`<h1>Chequeo de evolución</h1><p class="sm mute">Hacelas descansado, siempre de la misma forma. Así la comparación es justa.</p>${Object.entries(TESTS).filter(([k,t])=>!(t.avoid||[]).some(a=>cuidar(p).has(a))).map(([k,t])=>{const v=M.tests.filter(x=>x.t===k);const l=v[v.length-1];
     return `<button class="ex" data-act="test" data-v="${k}"><span class="ico">${t.i}</span><span class="t"><b>${t.n}</b><span>${l?"Último: "+l.v+" "+t.u+" ("+l.k.split("-").reverse().join("/")+")":esc(t.why)}</span></span>${l&&l.k===TODAY()?"✓":"›"}</button>`}).join("")}`)}
 function openTest(k){const t=TESTS[k];clearInterval(TT&&TT.iv);TT={k,s:t.mode==="count30"?30:0,run:false,iv:null};
   sheet(`<div class="row" style="gap:12px"><span style="font-size:40px">${t.i}</span><div><h2 style="margin:0">${t.n}</h2><p class="xs mute" style="margin:0">${esc(t.why)}</p></div></div>
@@ -935,7 +939,7 @@ function drawCk(){sheet(`<h1>Check-in del día</h1><p class="mute sm">30 segundo
   <button class="btn block" style="margin-top:18px" data-act="cksave">Ver mi preparación</button>`)}
 
 /* Detalle de ejercicio */
-function openEx(id){const e=EXM[id];const p=P();const lim=e.a.filter(x=>p.limits.includes(x));
+function openEx(id){const e=EXM[id];const p=P();const cui=cuidar(p);const lim=e.a.filter(x=>cui.has(x));
   const anim=munecoOn(id);const vuelta=RET_SES&&lastSession?`<button class="btn ghost block" style="margin-bottom:10px" data-act="backses">← Volver a la rutina</button>`:"";
   sheet(`${vuelta}${anim?`<div class="mn" id="ex-mn"><span class="tag">MIRÁ EL MOVIMIENTO</span></div>`:""}<div class="row" style="gap:14px">${anim?"":`<span class="ico" style="width:64px;height:64px;font-size:34px;border-radius:22px 26px 20px 24px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(94,234,212,.3),rgba(196,181,253,.2))">${e.i}</span>`}<div><h2 style="margin:0">${esc(e.n)}</h2><div class="sm mute">${CAT[e.c]} · nivel ${e.l}${e.e!=="ninguno"?" · "+EQUIP[e.e]:""}</div></div></div>
   <div class="opts" style="margin:12px 0">${e.m.map(m=>`<span class="chip">${MUS[m]}</span>`).join("")}</div>
@@ -954,12 +958,15 @@ function openSession(sess,title){lastSession=sess;sess.title=title||sess.title||
   <button class="btn block" style="margin:10px 0 4px" data-act="start">▶ Empezar rutina</button><p class="xs faint" style="margin:0 0 6px">Los ejercicios van uno atrás del otro, con los descansos y la voz guía. Tocá <b>i</b> para ver cómo se hace cada uno o <b>⇄</b> para cambiarlo.</p>
   ${sess.blocks.map((b,bi)=>`<div class="blockt">${b.n}</div>${b.items.map((it,ii)=>{const e=EXM[it.id];return `<div class="ex"><span class="ico">${e.i}</span><span class="t"><b>${esc(e.n)}</b><span>${rx(it)}${it.rest>10?" · descanso "+it.rest+" s":""}</span>${it.hint?`<span style="color:var(--lime);display:block">${esc(it.hint)}</span>`:""}</span><button class="iconbtn" title="Cambiar" data-act="swap" data-v="${bi}:${ii}">⇄</button><button class="iconbtn" data-act="exinfo" data-v="${e.id}">i</button></div>`}).join("")}`).join("")}
   <div class="row" style="margin-top:16px;position:sticky;bottom:-2px;padding:12px 0 4px;background:linear-gradient(transparent,var(--sheet-bg,rgba(8,30,36,.96)) 35%)"><button class="btn ghost" data-act="regen">↻ Otra</button><button class="btn" style="flex:1" data-act="start">▶ Empezar rutina</button></div>`)}
+// Si la rutina guardada de hoy trae algo que ahora hay que cuidar, se descarta y se arma de nuevo
+function revisarSesHoy(p){const h=p.sesHoy;if(!h||h.k!==TODAY()||h.done||!h.s||!h.s.gen)return;const lim=cuidar(p);
+  if(h.s.blocks.some(b=>b.items.some(it=>EXM[it.id]&&EXM[it.id].a.some(a=>lim.has(a))))){delete p.sesHoy;lastSession=null}}
 function swapItem(bi,ii){const s=lastSession;const it=s.blocks[bi].items[ii];const e=EXM[it.id];const p=P();const eq=new Set(["ninguno",...(s.gen&&window.equipoLugar?equipoLugar(p):p.equipment)]);
-  const used=new Set(s.blocks.flatMap(b=>b.items.map(x=>x.id)));
-  const alt=EX.filter(x=>x.c===e.c&&(e.c!=="fuerza"||x.p===e.p)&&!used.has(x.id)&&eq.has(x.e)&&!x.a.some(a=>p.limits.includes(a))&&x.l<=p.level);
+  const used=new Set(s.blocks.flatMap(b=>b.items.map(x=>x.id)));const lim=cuidar(p);
+  const alt=EX.filter(x=>x.c===e.c&&(e.c!=="fuerza"||x.p===e.p)&&!used.has(x.id)&&eq.has(x.e)&&!x.a.some(a=>lim.has(a))&&x.l<=p.level);
   if(!alt.length){toast("No hay otra alternativa compatible");return}
   const n=alt[Math.floor(Math.random()*alt.length)];const M=ensureModel(p);M.pref[it.id]=clamp((M.pref[it.id]||0)-.6,-3,3);M.pref[n.id]=clamp((M.pref[n.id]||0)+.3,-3,3);save();it.id=n.id;if(n.u==="reps"&&!it.reps){it.reps=12;it.secs=0}if(n.u==="seg"&&!it.secs){it.secs=35;it.reps=0}it.hint="";openSession(s,s.title)}
-function quick(k){const p=P();const f=ids=>ids.filter(id=>!EXM[id].a.some(a=>p.limits.includes(a)));const mk=(ids,secs)=>f(ids).map(id=>({id,sets:1,secs:EXM[id].u==="seg"?secs:0,reps:EXM[id].u==="reps"?10:0,rest:5}));
+function quick(k){const p=P();const lim=cuidar(p);const f=ids=>ids.filter(id=>!EXM[id].a.some(a=>lim.has(a)));const mk=(ids,secs)=>f(ids).map(id=>({id,sets:1,secs:EXM[id].u==="seg"?secs:0,reps:EXM[id].u==="reps"?10:0,rest:5}));
   const Q={oficina:{t:"Pausa activa",b:[{n:"Pausa activa",items:mk(["cuello","circulos-brazos","rotacion-toracica","estir-pecho","circulos-cadera","figura4","bisagra-libre","talones"],40)}]},
     equilibrio:{t:"Equilibrio",b:[{n:"Entrada en calor",items:mk(["marcha","tobillo-pared"],45)},{n:"Equilibrio",items:mk(["una-pierna","tandem","talones","reloj","una-pierna"],45).map(x=>({...x,sets:2,rest:15}))},{n:"Calma",items:mk(["respiracion"],60)}]},
     familia:{t:"En familia",b:[{n:"A moverse",items:mk(["marcha","circulos-brazos","paso-lateral"],40)},{n:"Juntos",items:mk(["sentarse-silla","flexion-pared","boxeo","una-pierna","talones","paso-lateral"],40).map(x=>({...x,sets:2,rest:20}))},{n:"Calma",items:mk(["estir-isquios","respiracion"],50)}]},
@@ -1049,13 +1056,13 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");i
     {const d=draft;d.parqFlag=Object.values(d.parq).some(Boolean);if(d.limits.includes("cardio")||(d.cond||[]).includes("hta"))d.parqFlag=true;const clean=JSON.parse(JSON.stringify(d));delete clean._first;delete clean._edit;delete clean._step;
      if(d._edit){S.profiles=S.profiles.map(x=>x.id===clean.id?clean:x)}else{applyStage(clean,({1:1,2:3,3:5})[clean.level]);clean.created=TODAY();ensureModel(clean);S.profiles.push(clean);S.activeId=clean.id;
        if(clean.weight){L(clean.id).metrics.push({id:uid(),t:"peso",v:clean.weight,k:TODAY(),ts:Date.now()})}}
-     save();sheetClose=null;closeSheet();render();toast(d._edit?"Perfil actualizado":"¡Listo, "+clean.name+"!");if(!d._edit)setTimeout(CLOUD.on&&!clean.familyId?openFamilySetup:openCheckin,500)}break;
+     revisarSesHoy(P());save();sheetClose=null;closeSheet();render();toast(d._edit?"Perfil actualizado":"¡Listo, "+clean.name+"!");if(!d._edit)setTimeout(CLOUD.on&&!clean.familyId?openFamilySetup:openCheckin,500)}break;
   case "checkin":openCheckin();break;
   case "ck":{const [k,x]=v.split(":");ck[k]=+x;drawCk();break}
   case "ckpain":ck.pain=!ck.pain;if(!ck.pain)ck.painZone="";drawCk();break;
   case "cksick":ck.sick=!ck.sick;drawCk();break;
   case "ckzone":ck.painZone=v;drawCk();break;
-  case "cksave":{delete ck._hc;D(p.id).checkin=ck;D(p.id).checkin.ts=Date.now();save();closeSheet();location.hash="#hoy";render();const r=readiness(p.id);say("Tu preparación de hoy es "+r.score+". "+MODES[r.mode].n);break}
+  case "cksave":{delete ck._hc;D(p.id).checkin=ck;D(p.id).checkin.ts=Date.now();revisarSesHoy(p);save();closeSheet();location.hash="#hoy";render();const r=readiness(p.id);say("Tu preparación de hoy es "+r.score+". "+MODES[r.mode].n);break}
   case "addmin":D(p.id).activeMin+=10;save();render();break;
   case "water":D(p.id).water++;save();render();if(D(p.id).water===(p.waterGoal||8))toast("¡Meta de agua cumplida! 💧");break;
   case "steps":sheet(`<h2>Pasos de hoy</h2><p class="sm mute">Copiá el número de pasos de Samsung Health, Google Fit o tu reloj.</p><input class="in" id="stp" inputmode="numeric" value="${D(p.id).steps||""}" placeholder="Ej.: 6500"><button class="btn block" style="margin-top:12px" data-act="stepsave">Guardar</button>`);setTimeout(()=>$("#stp")&&$("#stp").focus(),200);break;
