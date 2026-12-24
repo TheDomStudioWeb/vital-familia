@@ -184,7 +184,7 @@ Valores nutricionales aproximados por 100 g.
 - «El ayuno está en Comer → Hoy → Ayuno. Es opcional.»
 
 ## Planes y cobro (desde noviembre 2026)
-- Cada cuenta nueva tiene **14 días de prueba gratis**. Después, un plan por familia: **anual $100.000** (2 meses gratis) o **mensual $10.000** con débito automático por Mercado Pago.
+- Cada cuenta nueva tiene **30 días de prueba gratis**. Después, un plan por familia: **anual $100.000** (2 meses gratis) o **mensual $10.000** con débito automático por Mercado Pago.
 - El plan del que creó el grupo familiar cubre a toda la familia, hasta 6 personas. Los demás se suman con el código del grupo.
 - El estado se ve en **Perfil → ⭐ Tu plan**. Cuando vence, Vital muestra la pantalla de planes; los datos quedan guardados y vuelven al pagar.
 - Después de pagar, el plan se activa solo. Si no, botón **«Ya pagué: verificar»**.
@@ -225,7 +225,7 @@ Valores nutricionales aproximados por 100 g.
 - Retos familiares temáticos (ej.: semana de pasos).
 
 ## Familia y plan: quién cubre a quién (actualización 18/11)
-- Un plan **mensual, anual o de cortesía** cubre a todo el grupo familiar. La prueba gratis de 14 días cubre solo a la persona, no a su familia.
+- Un plan **mensual, anual o de cortesía** cubre a todo el grupo familiar. La prueba gratis de 30 días cubre solo a la persona, no a su familia.
 - Lo puede pagar quien creó el grupo **o cualquier integrante**: si alguien con plan pago o cortesía está en un grupo que no creó, Vital lo anota solo como «el que paga» y cubre a todos.
 - Los planes pagos cubren hasta 6 personas; la cortesía no tiene tope.
 - Al sumarse con el código, en Perfil → Tu plan aparece «Cubierto por el plan de tu familia (cortesía de Daniel)», aunque su prueba propia siga corriendo.
@@ -363,7 +363,7 @@ Inspirado en lo que hacen apps como adidas Running, pero simple.
 
 ## Manual de uso para clientes (PDF, 21/11)
 - Está en la app: Perfil y ajustes → Manual de uso. Es el archivo public/manual-vital.pdf (49 páginas).
-- Actualizado con: prueba gratis de 14 días y planes (capítulo 14), foto del plato, código de barras, ayuno intermitente, formas de comer (vegetariana, vegana y otras), alergias, idioma y país, botón «Empezar rutina» y la tarjeta «Tu rutina de hoy», cobertura familiar del plan y preguntas nuevas (login en iPhone, pegar, prueba vencida).
+- Actualizado con: prueba gratis de 30 días y planes (capítulo 14), foto del plato, código de barras, ayuno intermitente, formas de comer (vegetariana, vegana y otras), alergias, idioma y país, botón «Empezar rutina» y la tarjeta «Tu rutina de hoy», cobertura familiar del plan y preguntas nuevas (login en iPhone, pegar, prueba vencida).
 
 ## Mapa del cuerpo y "Tu próxima vez" (05/12, ideas tomadas de Gravl)
 
