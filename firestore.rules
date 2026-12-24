@@ -37,11 +37,11 @@ service cloud.firestore {
     match /licencias/{lid} {
       allow get: if request.auth != null && (request.auth.uid == lid || esAdmin() || veoPlanDeFamilia(lid));
       allow list: if esAdmin();
-      // Cada cuenta nueva puede crearse su prueba gratis de 14 días (una sola vez)
+      // Cada cuenta nueva puede crearse su prueba gratis de 30 días (una sola vez)
       allow create: if request.auth != null && request.auth.uid == lid
         && request.resource.data.plan == 'prueba'
         && request.resource.data.vence is timestamp
-        && request.resource.data.vence <= request.time + duration.value(15, 'd')
+        && request.resource.data.vence <= request.time + duration.value(31, 'd')
         && request.resource.data.keys().hasOnly(['plan','vence','email','nombre','creado','familia']);
       // El usuario solo puede actualizar su familia, mail y nombre; el resto lo cambia el administrador o el cobrador
       allow update: if (request.auth != null && request.auth.uid == lid

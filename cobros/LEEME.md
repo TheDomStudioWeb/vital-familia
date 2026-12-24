@@ -16,7 +16,7 @@ Orden recomendado. Cada paso se puede hacer en un día distinto: nada se rompe s
 
 ## 3. Activar las licencias (el bloqueo)
 1. En la PC, en la carpeta de Vital: `firebase deploy --only firestore:rules`
-2. Abrí Vital: en **Perfil** aparece **⭐ Tu plan** (vas a estar en prueba de 14 días) y el botón **🛠 Panel de administrador**.
+2. Abrí Vital: en **Perfil** aparece **⭐ Tu plan** (vas a estar en prueba de 30 días) y el botón **🛠 Panel de administrador**.
 3. En el panel tocá **🎁 Cortesía** en tu cuenta y en las de tu familia. Con que el que creó el grupo familiar tenga cortesía, toda la familia queda cubierta (sin tope de personas).
 
 ## 4. Mercado Pago (para cobrar)
@@ -43,11 +43,11 @@ Orden recomendado. Cada paso se puede hacer en un día distinto: nada se rompe s
 3. `firebase deploy --only hosting` y el APK nuevo se arma solo con el push.
 
 ## Cómo funciona para el cliente
-1. Descarga Vital, entra con Google → **14 días gratis**.
+1. Descarga Vital, entra con Google → **30 días gratis**.
 2. Al terminar la prueba ve la pantalla de planes: **anual $100.000** o **mensual $10.000** (débito automático).
 3. Paga en Mercado Pago y vuelve a Vital: el plan se activa solo (o toca **Ya pagué: verificar**).
 4. Su familia se suma con el código del grupo y queda cubierta (hasta 6 personas).
-5. Si el link del APK circula, quien no pagó solo tiene la prueba de 14 días: el bloqueo lo hace Firebase, no la app.
+5. Si el link del APK circula, quien no pagó solo tiene la prueba de 30 días: el bloqueo lo hace Firebase, no la app.
 
 ## Cambiar precios
 Apps Script → Propiedades del script → `PRECIO_MENSUAL` / `PRECIO_ANUAL`. Lo que se muestra en la app está en `public/licencia.js` (`PRECIOS`): cambiar los dos.
