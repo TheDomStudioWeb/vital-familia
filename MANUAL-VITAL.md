@@ -231,6 +231,12 @@ Valores nutricionales aproximados por 100 g.
 - Al sumarse con el código, en Perfil → Tu plan aparece «Cubierto por el plan de tu familia (cortesía de Daniel)», aunque su prueba propia siga corriendo.
 - En el panel de administrador, los cubiertos por su familia aparecen con la etiqueta «👨‍👩‍👧 Familia» y dicen quién los cubre. Si alguien está en un grupo que no tiene plan que lo cubra, también se avisa.
 
+## Pantalla de acceso (26/12/2026)
+- Antes de entrar se ven tres fotos en franjas: deporte, salud y nutrición. El título es «Cuidate, como puedas».
+- El botón es uno solo, «Entrar con Google». En la web desde Android también está «Descargar la app para Android».
+- **Dirección de arte usada:** concepto, cuidarse con lo que haya a mano; estructura, foto a pantalla completa en franjas que se funde con el fondo; gesto, las franjas se encienden de a una, como las fotos de Visión en DOMino Vida.
+- Fotos (carpeta public/img), tomadas de Wikimedia Commons: corredora de Michael L. Baird, CC BY 2.0 (obliga a nombrar al autor, por eso el crédito al pie: no sacarlo); caminata y plato de verduras, de Unsplash, CC0.
+
 ## Ingreso en iPhone
 - El ingreso con Google ahora se hace en el mismo dominio de la app (vital-familia.web.app). Antes Safari perdía el resultado y volvía a pedir la cuenta, sobre todo con la app instalada en la pantalla de inicio.
 - Mientras termina el ingreso aparece «Entrando con Google…».
