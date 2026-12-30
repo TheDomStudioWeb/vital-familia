@@ -703,7 +703,7 @@ function vPerfil(){const p=P();
   ${window.locSection?locSection():""}
   ${CLOUD.on?`<section class="glass org3"><h2>Cuenta</h2><p class="sm">${esc(CLOUD.user&&CLOUD.user.email)}<br><span class="mute">Grupo:</span> ${esc(p.familyName||"sin grupo")}${p.familyCode?" · código "+esc(p.familyCode):""}</p><p class="xs faint">Tus datos se guardan en la nube y funcionan sin conexión: se sincronizan cuando vuelve.</p>
     <p class="sm">Estado de la nube: ${CLOUD.err?`<b style="color:var(--bad)">con error (${esc(CLOUD.err)})</b>`:`<b style="color:var(--ok)">${CLOUD.lastOk?"guardado ✓ "+new Date(CLOUD.lastOk).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}):"conectado"}</b>`}</p>
-    <button class="btn small ghost block" style="margin-bottom:10px" data-act="cloudtest">Probar conexión con la nube</button><div class="grid2"><button class="btn ghost small" data-act="famsetup">Cambiar de grupo</button><button class="btn ghost small" data-act="logout">Cerrar sesión</button></div></section>`:`
+    <button class="btn small ghost block" style="margin-bottom:10px" data-act="cloudtest">Probar conexión con la nube</button><div class="grid2"><button class="btn ghost small" data-act="famsetup">Cambiar de grupo</button><button class="btn ghost small" data-act="logout">Cerrar sesión</button></div></section>${window.misDatosSec?misDatosSec():""}`:`
   <section class="glass org3"><h2>Copia de seguridad</h2><p class="sm mute">Tus datos viven en este dispositivo. Guardá una copia para pasarlos a otro teléfono o no perderlos si se borra el navegador.</p>
     <div class="grid2"><button class="btn ghost small" data-act="export">Exportar copia</button><button class="btn ghost small" data-act="import">Importar copia</button></div></section>
   <section class="glass org1"><h2>Zona de cuidado</h2><button class="btn ghost small" data-act="delprofile">Borrar este perfil</button></section>`}`}
@@ -1170,5 +1170,6 @@ if(FIREBASE_CONFIG)cloudInit().catch(()=>{CLOUD.on=false;CLOUD.boot=false;toast(
 <script src="carrera.js"></script>
 <script src="objetivos.js"></script>
 <script src="licencia.js"></script>
+<script src="misdatos.js"></script>
 </body>
 </html>
