@@ -143,10 +143,7 @@ function verificar(uid) {
   });
   const pre = PropertiesService.getScriptProperties().getProperty('pre_' + uid);
   if (pre) aplicarSuscripcion(mp('GET', '/preapproval/' + pre));
-  const lic = leerLicencia(uid);
-  const activa = lic && (lic.plan === 'cortesia' || Date.parse(lic.vence) > Date.now());
-  return { ok: true, plan: lic && lic.plan, vence: lic && lic.vence,
-    mensaje: activa && lic.plan !== 'prueba' ? '¡Plan activo!' : 'Todavía no figura el pago' };
+  return { ok: true };   // sin el plan ni el vencimiento: la app los lee de su propia licencia, con la sesión iniciada
 }
 
 /* ---------- Revisión automática (activador cada hora) ---------- */
