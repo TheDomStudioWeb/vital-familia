@@ -679,7 +679,7 @@ function vFamilia(){
 
 function vFamiliaNube(){const p=P();
   if(!p.familyId)return `<section><h1>Familia</h1></section><section class="glass org1"><h2>Todavía no estás en un grupo</h2><p class="sm mute">Creá el grupo familiar o unite con el código que te pasaron.</p><button class="btn block" data-act="famsetup">Crear o unirme</button></section>`;
-  const wk=startOfWeek(TODAY());const fam=CLOUD.fam.length?CLOUD.fam:[{id:p.id,...pub(p)}];const act=fam.map(m=>({...m,wm:m.weekKey===wk?m.weekMin:0,wd:m.weekKey===wk?m.weekDays:0}));
+  const wk=startOfWeek(TODAY());const fam=CLOUD.fam.length?CLOUD.fam:[{id:p.id,...pub(p)}];const nn=v=>Number(v)||0;const act=fam.map(m=>({...m,color:/^#[0-9a-f]{3,8}$/i.test(m.color)?m.color:"",emoji:esc(m.emoji||""),stage:Math.min(STAGES.length,Math.max(1,Math.round(nn(m.stage))||1)),streak:nn(m.streak),badges:nn(m.badges),weekGoal:nn(m.weekGoal),weekMin:nn(m.weekMin),weekDays:nn(m.weekDays)})).map(m=>({...m,wm:m.weekKey===wk?m.weekMin:0,wd:m.weekKey===wk?m.weekDays:0}));
   const tot=act.reduce((a,m)=>a+m.wm,0),goal=act.reduce((a,m)=>a+(m.weekGoal||150),0);act.sort((a,b)=>b.wm/(b.weekGoal||150)-a.wm/(a.weekGoal||150));
   const inv=`¡Sumate a Vital: Salud y Movimiento, la app de la familia! 💪\n\n📱 Android: descargá la app acá 👉 ${APK_URL}\n(abrí el archivo y aceptá «instalar apps desconocidas»)\n\n🍎 iPhone: entrá acá 👉 ${APP_URL}\n\nEntrá con tu cuenta de Google y poné el código de la familia: ${p.familyCode}`;
   return `<section><h1>${esc(p.familyName||"Familia")}</h1><p class="mute">${act.length} integrante${act.length>1?"s":""}. Solo se comparte actividad; la salud de cada uno es privada.</p></section>
