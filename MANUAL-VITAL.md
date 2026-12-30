@@ -187,6 +187,8 @@ Valores nutricionales aproximados por 100 g.
 - Cada cuenta nueva tiene **30 días de prueba gratis**. Después, un plan por familia: **anual $100.000** (2 meses gratis) o **mensual $10.000** con débito automático por Mercado Pago.
 - El plan del que creó el grupo familiar cubre a toda la familia, hasta 6 personas. Los demás se suman con el código del grupo.
 - El estado se ve en **Perfil → ⭐ Tu plan**. Cuando vence, Vital muestra la pantalla de planes; los datos quedan guardados y vuelven al pagar.
+- **Bajar o borrar los datos:** en **Perfil → «Tus datos son tuyos»** y también en la pantalla de planes, aunque la prueba o el plan hayan vencido. «Bajar mis datos» arma un archivo que se abre con cualquier navegador. «Borrar mis datos» pide escribir BORRAR y no se puede deshacer. Queda la fecha del plan (para que no se repita la prueba gratis) y, si hay un plan pago activo, el mail y el nombre. Borrar los datos no cancela el débito mensual: eso se hace en Mercado Pago, en Suscripciones.
+- Frase para Claudio: «Para bajar o borrar tus datos de Vital, entrá a Perfil y buscá Tus datos son tuyos. Si tu plan venció, está en la pantalla de planes.»
 - Después de pagar, el plan se activa solo. Si no, botón **«Ya pagué: verificar»**.
 - La familia de Daniel tiene **cortesía** (sin vencimiento). Daniel administra todo desde **Perfil → 🛠 Panel de administrador**: buscar por mail, dar cortesía, sumar 1 mes o 1 año, o cortar el acceso.
 - Frases para Claudio: «Para pagar Vital: cuando termina la prueba aparece la pantalla de planes, o desde Perfil → Tu plan → Ver planes.» · «Si ya pagaste y no se activó, tocá Ya pagué: verificar.» · «Para que te cubra el plan de tu familia, pedí el código del grupo y tocá Unirme.»

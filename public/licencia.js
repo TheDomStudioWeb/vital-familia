@@ -71,6 +71,7 @@ function vPlanes(bloq){const d=LIC.doc||{};const em=(CLOUD.user&&CLOUD.user.emai
   <section class="glass org2"><h2>¿Ya pagaste?</h2><p class="sm mute">Si ya completaste el pago en Mercado Pago, tocá acá y Vital lo verifica.</p><button class="btn ghost block" style="margin-top:10px" data-lic="verificar">✓ Ya pagué: verificar</button></section>
   <section class="glass org3"><h2>👨‍👩‍👧 ¿Alguien de tu familia ya paga?</h2><p class="sm mute">Pedile el código del grupo familiar y sumate: su plan te cubre.</p>
     <div class="row" style="gap:8px;margin-top:10px"><input class="in" id="lic-code" placeholder="Ej.: K7Q2MX" maxlength="8" style="flex:1;text-transform:uppercase;letter-spacing:3px;font-weight:800"><button class="btn" data-lic="unirme">Unirme</button></div></section>
+  ${bloq&&window.misDatosSec?misDatosSec():""}
   <p class="xs faint" style="text-align:center;margin:14px 0">¿Dudas? <a href="https://wa.me/${WAPP}?text=${encodeURIComponent("Hola, tengo una consulta sobre mi plan de Vital ("+em+")")}" style="color:inherit">Escribinos por WhatsApp</a>${bloq?` · <button class="link" data-act="logout" style="font-size:inherit">Cerrar sesión</button>`:""}</p>`}
 window.vPlanes=vPlanes;
 
