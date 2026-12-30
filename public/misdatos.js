@@ -29,12 +29,13 @@ const cerrarPedido=()=>conLimite(refS().delete(),8).catch(()=>{});
 /* ---------- Archivo para leer ---------- */
 const NOM={name:["Nombre","Name"],birthYear:["Año de nacimiento","Year of birth"],sex:["Sexo","Sex"],height:["Altura (cm)","Height (cm)"],weight:["Peso (kg)","Weight (kg)"],goal:["Objetivo","Goal"],level:["Nivel","Level"],stage:["Etapa","Stage"],minutes:["Minutos por sesión","Minutes per session"],equipment:["Equipo","Equipment"],limits:["Molestias o límites","Limitations"],cond:["Condiciones de salud","Health conditions"],alerg:["Alergias","Allergies"],dieta:["Forma de comer","Way of eating"],weeklyGoal:["Meta semanal (min)","Weekly goal (min)"],stepsGoal:["Meta de pasos","Steps goal"],waterGoal:["Meta de agua (vasos)","Water goal (glasses)"],familyName:["Grupo familiar","Family group"],created:["Perfil creado","Profile created"],
   steps:["Pasos","Steps"],water:["Agua (vasos)","Water (glasses)"],activeMin:["Minutos activos","Active minutes"],workouts:["Entrenamientos","Workouts"],checkin:["Cómo estabas","Check-in"],food:["Comidas","Meals"],ext:["Del reloj o teléfono","From watch or phone"],min:["minutos","minutes"],rpe:["esfuerzo","effort"],km:["km","km"],kcal:["kcal","kcal"],nota:["nota","note"],sleep:["sueño","sleep"],energy:["energía","energy"],pain:["dolor","pain"],painZone:["zona","area"],stress:["estrés","stress"]};
-const DIC={goal:()=>GOALS,equipment:()=>EQUIP,limits:()=>LIMITS,cond:()=>COND,alerg:()=>ALERG,dieta:()=>DIETAS};
+const DIC={sex:()=>({f:T("Femenino","Femenino","Female"),m:T("Masculino","Masculino","Male")}),goal:()=>GOALS,equipment:()=>EQUIP,limits:()=>LIMITS,cond:()=>COND,alerg:()=>ALERG,dieta:()=>DIETAS};
 const OCULTO=new Set(["id","ts","start","src","color","emoji","_step","familyId","extLinked","stepsSrc"]);
 const nom=k=>NOM[k]?NOM[k][LOC.lang==="en"?1:0]:k;
 function val(k,v){const d=DIC[k]&&DIC[k]();if(v===true)return T("sí","sí","yes");if(v===false)return "no";if(v===null||v===undefined||v==="")return "";
   if(Array.isArray(v))return v.map(x=>val(k,x)).filter(Boolean).join(v.some(x=>x&&typeof x==="object")?" | ":", ");
   if(typeof v==="object")return Object.entries(v).filter(([a])=>!OCULTO.has(a)).map(([a,b])=>{const s=val(a,b);return s?(a==="name"||a==="n"?s:nom(a)+": "+s):""}).filter(Boolean).join(" · ");
+  if(k==="created")return fecha(String(v));
   return d&&d[v]?String(d[v]):String(v)}
 const fecha=k=>/^\d{4}-\d\d-\d\d$/.test(k)?k.split("-").reverse().join("/"):k;
 function armarArchivo(d){const p=(d.perfil&&d.perfil.profile)||{},met=(d.perfil&&d.perfil.metrics)||[];const dias=d.dias.filter(x=>!x.id.startsWith("_")).map(x=>[x.id,x.data()]).sort((a,b)=>a[0]<b[0]?1:-1);
