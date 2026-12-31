@@ -1,34 +1,44 @@
 {
- "edicion": "2026-12-23",
- "listo": true,
- "asunto": "Vital se acomoda a tu energía de hoy ⛰️",
- "previa": "Una barra de energía en el check-in, tu tablero del año y un resumen del mes para compartir. Actualizá la app para verlo.",
- "titulo": "Vital: Salud y Movimiento se acomoda a tu energía de hoy",
- "intro": "desde hoy la app se llama <b>Vital: Salud y Movimiento</b>. Es la misma de siempre, con tu cuenta y tus datos, y suma novedades sin costo extra.",
+ "edicion": "2027-01",
+ "listo": false,
+ "asunto": "Vital estrena imagen, y te presentamos DOMino Vida",
+ "previa": "El Aconcagua se ilumina con tu energía, tu cuerpo se ve de frente y de espaldas, y hay una app nueva para organizar tu día.",
+ "titulo": "Vital estrena imagen, y llega DOMino Vida",
+ "intro": "renovamos <b>Vital: Salud y Movimiento</b> de punta a punta. Es la misma app, con tu cuenta y tus datos. Acá va lo nuevo, junto con lo que sumamos en diciembre.",
  "items": [
   {
-   "img": "2026-12-23/energia.jpg",
-   "titulo": "Tu energía de hoy",
-   "texto": "El check-in ahora empieza con una barra de <b>0 a 100</b>. Deslizala hasta donde sientas que estás y mirá cómo sube el sol. Cada cerro es una semana tuya, y la nieve marca las que llegaron a la meta."
+   "img": "2027-01/portada.jpg",
+   "titulo": "El Aconcagua, con tu energía",
+   "texto": "La portada muestra tu energía de hoy, de <b>0 a 100</b>. La marcás en el check-in con una barra, y el cerro se ilumina o se oscurece según cómo venís."
   },
   {
-   "img": "2026-12-23/sugerencia.jpg",
+   "img": "2027-01/cuerpo.jpg",
+   "titulo": "Tu cuerpo, de frente y de espaldas",
+   "texto": "El mapa del cuerpo tiene una figura nueva: <b>menta</b> es listo para entrenar, <b>durazno</b> casi listo y <b>coral</b> descansando. Tocá un músculo para ver su detalle."
+  },
+  {
+   "img": "2027-01/rutina.jpg",
    "titulo": "La rutina, a tu medida",
-   "texto": "Con poca energía, Vital te propone algo suave o descansar; con mucha, la rutina completa. Te cuenta por qué y podés cambiarla. Si cargaste un dolor o una condición de salud, baja el máximo que te propone."
+   "texto": "Con poca energía, Vital te propone algo suave o descansar; con mucha, la rutina completa. Te cuenta por qué y podés cambiarla. Si cargaste embarazo o marcaste un dolor, también lo tiene en cuenta cuando cambiás un ejercicio con <b>⇄</b>."
   },
   {
-   "img": "2026-12-23/tablero.jpg",
+   "img": "2027-01/tablero.jpg",
    "titulo": "Mi tablero",
-   "texto": "En <b>Evolución</b> ves tu año en números, tu semana, un mapa del año según tu energía y una rueda de equilibrio entre movimiento, alimentación, descanso, energía y calma. Es privado: tu familia sigue viendo solo tu actividad."
+   "texto": "En <b>Evolución</b> ves tu año en números, tu semana, un mapa del año según tu energía y una rueda de equilibrio. Es privado: tu familia sigue viendo solo tu actividad."
   },
   {
-   "img": "2026-12-23/mes.jpg",
+   "img": "2027-01/mes.jpg",
    "titulo": "Tu mes para compartir",
    "texto": "Una imagen con tus días activos, minutos y kilómetros, lista para mandar por WhatsApp. No lleva ningún dato de salud."
   },
   {
-   "titulo": "Rutinas más cuidadas",
-   "texto": "Mejoramos los filtros: si cargaste embarazo, o marcaste un dolor en el check-in, Vital lo tiene en cuenta también cuando cambiás un ejercicio con <b>⇄</b>. Por eso conviene actualizar."
+   "titulo": "Tus datos son tuyos",
+   "texto": "En <b>Perfil</b> ahora podés bajar una copia de tus datos o borrarlos cuando quieras."
+  },
+  {
+   "img": "2027-01/vida.jpg",
+   "titulo": "Nueva: DOMino Vida, para organizar tu día",
+   "texto": "Tareas, hábitos y metas en un solo lugar. Escribís o dictás «dentista el viernes a las 9:30» y queda anotado en su día.<br><br><b>Si vos o tu familia tienen un plan pago de Vital, va incluida:</b> entrá con la misma cuenta de Google y tocá <b>Vos</b> y después <b>Ya tengo Vital</b>. Si no, tenés 30 días de prueba sin tarjeta.<br><br><b>Para instalarla:</b> en Android, tocá <b>Vos</b> y después <b>Instalar en el teléfono</b>. En iPhone, abrila en Safari, tocá Compartir y elegí <b>Agregar a inicio</b>.<br><a href=\"https://domino-vida.web.app\" style=\"display:inline-block;margin-top:12px;background:#ff9c86;color:#24122b;font-weight:bold;text-decoration:none;padding:11px 20px;border-radius:24px\">Abrir DOMino Vida</a>"
   }
  ]
 }

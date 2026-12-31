@@ -60,6 +60,7 @@ function revisarNovedades() {
   if (ped && ped.estado === 'pendiente') {
     let resultado;
     try {
+      if (ped.edicion && ped.edicion !== ed.edicion) throw new Error('pediste la edición ' + ped.edicion + ' y la publicada es ' + ed.edicion + '. No se mandó nada.');
       if (ped.accion === 'prueba') {
         mandarNovedad(ed, ped.email || prop('NOV_PRUEBA', Session.getEffectiveUser().getEmail()), 'Daniel');
         resultado = 'prueba de ' + ed.edicion + ' enviada a ' + (ped.email || 'vos');
@@ -148,9 +149,13 @@ function mandarNovedad(ed, email, nombre) {
   t.intro = ed.intro || 'sumamos novedades a la app.';
   t.items = ed.items;
   t.base = NOV_URL;
+  const html = t.evaluate().getContent();
+  // Control: el mail armado tiene que traer todas las novedades de esta edición (evita mandar una plantilla vieja)
+  const falta = ed.items.filter(i => html.indexOf(i.titulo) < 0);
+  if (falta.length) throw new Error('La plantilla NovedadesMail no es la actual: falta «' + falta[0].titulo + '». No se mandó nada.');
   MailApp.sendEmail({
     to: email, subject: ed.asunto, name: NOV_REMITENTE, replyTo: NOV_RESPONDER,
-    htmlBody: t.evaluate().getContent(),
+    htmlBody: html,
     body: 'Hola ' + t.nombre + ', hay novedades en Vital: ' + ed.items.map(i => i.titulo).join(', ') + '. Actualizá la app: https://vital-familia.web.app · Manual: https://vital-familia.web.app/manual-vital.pdf'
   });
 }

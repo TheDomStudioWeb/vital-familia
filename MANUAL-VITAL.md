@@ -428,6 +428,8 @@ En **Perfil → Panel de administrador → 📣 Mail de novedades** Daniel ve la
 - **Mandarme una prueba:** le llega solo a él.
 - **Enviar a todos:** pide confirmación y lo manda a todos los usuarios de Vital.
 El mail sale desde thedomstudioweb@gmail.com en los próximos 15 minutos. Nadie recibe la misma edición dos veces. Si no se toca nada, una edición marcada como lista sale sola después de las 20 h.
+Antes de cada envío el script controla que la edición pedida sea la publicada y que la plantilla traiga todas las novedades; si algo no coincide, no manda nada y el panel muestra el motivo.
+La edición 2027-01 (imagen nueva, lo de diciembre y DOMino Vida) queda «En preparación»: no sale sola, la manda Daniel con el botón.
 
 ### Frases para Claudio
 - "¿Cómo aviso a los usuarios de las novedades?" → En Perfil, Panel de administrador, Mail de novedades: primero mandate una prueba y después tocá Enviar a todos.
