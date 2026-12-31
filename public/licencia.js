@@ -58,8 +58,8 @@ famJoin=async function(){await _fj();await trasFamilia()};
 
 /* ---------- Pantalla de planes ---------- */
 function vPlanes(bloq){const d=LIC.doc||{};const em=(CLOUD.user&&CLOUD.user.email)||"";
-  const card=(k,t,sub,extra,dest)=>`<div class="glass" style="padding:18px;border-radius:24px;margin-top:12px;${dest?"border:1px solid rgba(94,234,212,.55);box-shadow:0 0 0 4px rgba(94,234,212,.08)":""}">
-    <div class="row between"><b style="font-size:17px">${t}</b>${dest?`<span class="pill" style="background:var(--mint);color:#062026">2 meses gratis</span>`:""}</div>
+  const card=(k,t,sub,extra,dest)=>`<div class="glass" style="padding:18px;border-radius:24px;margin-top:12px;${dest?"border:1px solid rgba(255,156,134,.55);box-shadow:0 0 0 4px rgba(255,156,134,.08)":""}">
+    <div class="row between"><b style="font-size:17px">${t}</b>${dest?`<span class="pill" style="background:var(--mint);color:#24101c">2 meses gratis</span>`:""}</div>
     <div style="font-size:30px;font-weight:800;margin-top:6px">${fmt$(PRECIOS[k])}<span class="sm mute" style="font-weight:500"> ${sub}</span></div>${extra}
     <button class="btn block" style="margin-top:12px" data-lic="pagar" data-v="${k}">Elegir ${t.toLowerCase()}</button></div>`;
   return `<section class="glass org1" style="text-align:center"><div class="brand" style="justify-content:center"><div class="logo" style="width:52px;height:52px"></div></div>
@@ -133,7 +133,7 @@ function dibAdmin(){const q=ADM.q.toLowerCase();const L=ADM.lista.filter(x=>!q||
   <p class="xs mute" style="text-align:center;margin-top:6px">Cubiertos por su familia: <b>${cuenta("familia")}</b></p>
   <input class="in" id="adm-q" placeholder="Buscar por mail o nombre" value="${esc(ADM.q)}" autocomplete="off" style="margin-top:12px">
   ${L.map(x=>`<div class="glass" style="padding:12px 14px;margin-top:8px;border-radius:18px"><div class="row between"><div><b class="sm">${esc(x.nombre||"(sin nombre)")}</b><br><span class="xs mute">${esc(x.email||x.id)}</span></div>
-    <span class="pill" style="${vigente(x)||porFam(x)?"background:rgba(94,234,212,.2)":"background:rgba(248,113,113,.2)"}">${porFam(x)?"👨‍👩‍👧 Familia":(PLAN_TXT[x.plan]||x.plan)}</span></div>
+    <span class="pill" style="${vigente(x)||porFam(x)?"background:rgba(255,156,134,.2)":"background:rgba(248,113,113,.2)"}">${porFam(x)?"👨‍👩‍👧 Familia":(PLAN_TXT[x.plan]||x.plan)}</span></div>
     <p class="xs mute" style="margin-top:6px">${porFam(x)?`Lo cubre ${esc(x.cubre.nombre||x.cubre.email||"el titular")} (${PLAN_TXT[x.cubre.plan]||x.cubre.plan})${x.grupo?" · grupo "+esc(x.grupo):""}${x.plan==="prueba"&&vigente(x)?" · su prueba propia sigue corriendo":""}`
       :(x.plan==="cortesia"?"Sin vencimiento":(vigente(x)?"Vence ":"Venció ")+new Date(ms(x.vence)).toLocaleDateString("es-AR"))+(x.familia?" · grupo "+esc(x.grupo||"(sin datos)")+(x.cubre?"":" · el grupo no tiene plan que lo cubra"):" · sin grupo")}</p>
     <div class="row wrap" style="gap:6px;margin-top:8px"><button class="chip" data-lic="adm" data-v="cortesia|${x.id}">🎁 Cortesía</button><button class="chip" data-lic="adm" data-v="mes|${x.id}">+1 mes</button><button class="chip" data-lic="adm" data-v="anio|${x.id}">+1 año</button><button class="chip" data-lic="adm" data-v="cortar|${x.id}">⛔ Cortar</button></div></div>`).join("")||`<p class="sm mute" style="margin-top:10px">Sin resultados.</p>`}`);
@@ -162,7 +162,7 @@ async function abrirNovedadesAdm(){if(!LIC.admin)return;sheet(`<h2>📣 Mail de 
   if(!ed){sheet(`<h2>📣 Mail de novedades</h2><p class="note">No pude leer la edición actual (novedades/actual.json). ¿Se hizo firebase deploy?</p><button class="btn ghost block" data-lic="admin">← Volver</button>`);return}
   const mismo=est&&est.edicion===ed.edicion;const pend=ped&&ped.estado==="pendiente";
   sheet(`<button class="btn ghost small" style="margin-bottom:10px" data-lic="admin">← Licencias</button><h2>📣 Mail de novedades</h2>
-  <div class="glass" style="padding:14px;border-radius:18px"><div class="row between"><span class="xs mute">Edición ${esc(ed.edicion)}</span><span class="pill" style="${ed.listo?"background:rgba(94,234,212,.2)":"background:rgba(252,211,77,.2)"}">${ed.listo?"Lista":"En preparación"}</span></div>
+  <div class="glass" style="padding:14px;border-radius:18px"><div class="row between"><span class="xs mute">Edición ${esc(ed.edicion)}</span><span class="pill" style="${ed.listo?"background:rgba(255,156,134,.2)":"background:rgba(243,193,143,.2)"}">${ed.listo?"Lista":"En preparación"}</span></div>
     <b style="display:block;margin-top:6px">${esc(ed.asunto)}</b>
     ${(ed.items||[]).map((it,i)=>`<div class="row" style="gap:10px;margin-top:10px">${it.img?`<img src="${base}${esc(it.img)}" alt="" style="width:44px;height:60px;object-fit:cover;border-radius:8px">`:""}<span class="sm">${i+1}. ${esc(it.titulo)}</span></div>`).join("")}</div>
   <p class="sm" style="margin-top:12px">${mismo?`📬 La recibieron <b>${est.enviados||0}</b> de <b>${est.total||0}</b> usuarios${est.actualizado?" · "+fechaHora(est.actualizado):"."}`:"📭 Esta edición todavía no se mandó."}</p>

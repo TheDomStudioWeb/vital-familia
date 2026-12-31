@@ -128,7 +128,7 @@ ANIM["talones-cola"]={view:"side3q",dur:1,k:[st({kL:[120],hL:[6],e_:[-90]}),st({
 /* ---------- Construcción del maniquí ---------- */
 function build(THREE){
   const mat=new THREE.MeshPhysicalMaterial({color:0xa9eee2,roughness:.34,metalness:.05,clearcoat:1,clearcoatRoughness:.2,sheen:new THREE.Color(0x6d5bd0)});
-  const jmat=new THREE.MeshPhysicalMaterial({color:0x5eead4,roughness:.25,clearcoat:1,emissive:0x0d9488,emissiveIntensity:.25});
+  const jmat=new THREE.MeshPhysicalMaterial({color:0xff9c86,roughness:.25,clearcoat:1,emissive:0x0d9488,emissiveIntensity:.25});
   const B={};const node=(name,parent,x,y,z)=>{const o=new THREE.Object3D();o.position.set(x,y,z);o.name=name;parent.add(o);B[name]=o;return o};
   const limb=(parent,len,r0,r1,dir=-1,axis="y")=>{const g=new THREE.CylinderGeometry(r1,r0,len,18,1);const m=new THREE.Mesh(g,mat);m.castShadow=true;
     if(axis==="y")m.position.y=dir*len/2;else{m.rotation.x=Math.PI/2;m.position.z=len/2}if(dir<0&&axis==="y")m.rotation.z=Math.PI;parent.add(m);return m};
@@ -159,11 +159,11 @@ function Mannequin(canvas,THREE){
   ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
   const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,W()/H(),.1,30);
   scene.add(new THREE.HemisphereLight(0xe0fffa,0x1e1b4b,.9));const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(2,4,3);scene.add(key);
-  const rim=new THREE.DirectionalLight(0xc4b5fd,1.2);rim.position.set(-3,2,-3);scene.add(rim);const fill=new THREE.PointLight(0x5eead4,.6,10);fill.position.set(0,1,3);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xc4b5fd,1.2);rim.position.set(-3,2,-3);scene.add(rim);const fill=new THREE.PointLight(0xff9c86,.6,10);fill.position.set(0,1,3);scene.add(fill);
   // piso: sombra suave + anillo
   const cv=document.createElement("canvas");cv.width=cv.height=128;const g=cv.getContext("2d");const gr=g.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,"rgba(0,0,0,.55)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.002;scene.add(shadow);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(1.05,1.08,64),new THREE.MeshBasicMaterial({color:0x5eead4,transparent:true,opacity:.25}));ring.rotation.x=-Math.PI/2;ring.position.y=.001;scene.add(ring);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(1.05,1.08,64),new THREE.MeshBasicMaterial({color:0xff9c86,transparent:true,opacity:.25}));ring.rotation.x=-Math.PI/2;ring.position.y=.001;scene.add(ring);
   const pmat=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.18,roughness:.1,clearcoat:1});
   const chair=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(.42,.04,.4),pmat);seat.position.set(0,.45,0);chair.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(.42,.45,.04),pmat);back.position.set(0,.68,-.19);chair.add(back);
   for(const [x,z] of [[-.19,-.18],[.19,-.18],[-.19,.18],[.19,.18]]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.45),pmat);l.position.set(x,.225,z);chair.add(l)}scene.add(chair);

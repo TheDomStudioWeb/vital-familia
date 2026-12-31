@@ -67,7 +67,7 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 
 ## Energía de hoy y Mi tablero
 **Check-in en 4 pasos:** energía (barra de 0 a 100 con mensaje), sueño, cuerpo (estrés, molestia, dolor, malestar) y la sugerencia del día con sus motivos. Reemplaza las caritas de energía; los días viejos se leen solos (1 a 5 equivale a 0, 25, 50, 75 y 100).
-**La cordillera:** cada cerro es una de las últimas 12 semanas, más alto cuantos más minutos. La nieve marca la semana que llegó a la meta. El sol sube con la energía del día.
+**La portada (Aconcagua):** el número grande que asoma detrás de la cumbre es la energía de hoy, de 0 a 100; cuanta más energía, más luz en el cielo y en el cerro. Debajo, doce varillas: una por semana, más alta cuantos más minutos. Las más claras llegaron a la meta.
 **Mi tablero** (Evolución → Mi tablero; la pantalla de siempre está en «Mi camino»):
 - **Año:** días activos, entrenamientos, minutos y kilómetros. Día activo = un entrenamiento o 20 minutos en movimiento.
 - **Semana:** energía arriba y minutos abajo; se puede ir hacia atrás.
@@ -81,7 +81,7 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 - *¿Por qué dice «sin datos»?* Faltan días cargados. Vital no completa ni estima lo que no sabe.
 - *¿Puedo cambiar la intensidad después?* Sí, en Hoy → «Cambiar la intensidad».
 
-**Dirección de arte usada:** concepto, la cordillera propia; estructura, tarjetas orgánicas grandes de a una; gesto, la luz que recorre la cresta al completar algo.
+**Dirección de arte usada:** concepto, el Aconcagua al atardecer (ciruela y coral, relieve real del cerro); estructura, portada a sangre y tarjetas orgánicas; gesto, el número por detrás de la cumbre y la luz que barre el cerro al completar algo. Relieve: Terrain Tiles (Mapzen, SRTM y otras fuentes abiertas). Figuras del cuerpo: imágenes generadas.
 
 ## Referencias de valores
 - Presión: normal <120/80 · elevada 120–129 · alta etapa 1 130–139 u 80–89 · etapa 2 ≥140 o ≥90 · crisis >180 o >120 → consulta inmediata.

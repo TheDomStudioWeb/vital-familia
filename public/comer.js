@@ -202,7 +202,7 @@ function calidad(t,tipo){const G=t.grupos,tot=Math.max(1,t.g);const vf=(G.verd||
   s=Math.round(Math.max(0,Math.min(100,s)));
   const et=s>=75?"Muy bueno":s>=55?"Bien":s>=35?"Mejorable":"Para de vez en cuando";
   return {s,et,tips}}
-function colorCal(s){return s>=75?"#4ade80":s>=55?"#5eead4":s>=35?"#fcd34d":"#fb7185"}
+function colorCal(s){return s>=75?"#9fe3cd":s>=55?"#ff9c86":s>=35?"#f3c18f":"#fb7185"}
 // Calorías de referencia (solo adultos, aproximadas)
 function kcalObjetivo(p){if(esMenor(p))return null;const w=+p.weight,h=+p.height,a=age(p);if(!w||!h)return null;
   let bmr=10*w+6.25*h-5*a+(p.sex==="m"?5:p.sex==="f"?-161:-78);const fa=[1.3,1.35,1.4,1.5,1.55,1.65][(p.stage||1)-1];let t=bmr*fa;
@@ -259,7 +259,7 @@ function fmtPeso(g){if(g>=1000)return (Math.round(g/100)/10).toLocaleString("es-
 /* ---------- Vista ---------- */
 let comerTab="hoy";
 function vComer(){const p=P();const ref=kcalObjetivo(p);const r=resumenDia(p);const f=(L(p.id).days[(window.diaSelC?diaSelC():TODAY())]||{}).food||[];
-  const tabs=`<div class="tabs2">${[["hoy","Hoy"],["plan","Plan semanal"],["recetas","Recetas"]].map(([k,n])=>`<button class="chip" data-act="ctab" data-v="${k}" style="${comerTab===k?"border-color:var(--mint);background:rgba(94,234,212,.2)":""}">${n}</button>`).join("")}</div>`;
+  const tabs=`<div class="tabs2">${[["hoy","Hoy"],["plan","Plan semanal"],["recetas","Recetas"]].map(([k,n])=>`<button class="chip" data-act="ctab" data-v="${k}" style="${comerTab===k?"border-color:var(--mint);background:rgba(255,156,134,.2)":""}">${n}</button>`).join("")}</div>`;
   let body="";
   if(comerTab==="hoy"){
     const porComida=Object.keys(COMIDAS).map(cm=>{const it=f.filter(x=>x.meal===cm);if(!it.length)return "";const hc=it.reduce((a,x)=>a+x.hc,0);
@@ -267,8 +267,8 @@ function vComer(){const p=P();const ref=kcalObjetivo(p);const r=resumenDia(p);co
     const plan=p.plan&&p.plan.dias.find(d=>d.k===(window.diaSelC?diaSelC():TODAY()));
     body=`<section class="glass org1"><div class="row" style="gap:14px;justify-content:space-around;text-align:center">
       <div>${ring(r.q/100,colorCal(r.q),104,11,`<div style="font-size:26px;font-weight:800">${r.n?r.q:"–"}</div><div class="xs mute">calidad</div>`)}<div class="xs" style="margin-top:4px">${r.n?etiquetaQ(r.q):"Sin registros"}</div></div>
-      ${ref?`<div>${ring(r.kcal/ref.kcal,"#fdba74",104,11,`<div style="font-size:22px;font-weight:800">${r.kcal}</div><div class="xs mute">/ ${ref.kcal} kcal</div>`)}<div class="xs" style="margin-top:4px">referencia</div></div>`:""}
-      <div>${ring(r.vf/400,"#a3e635",104,11,`<div style="font-size:22px;font-weight:800">${r.vf}</div><div class="xs mute">/ 400 g</div>`)}<div class="xs" style="margin-top:4px">frutas y verduras</div></div></div>
+      ${ref?`<div>${ring(r.kcal/ref.kcal,"#f3b98f",104,11,`<div style="font-size:22px;font-weight:800">${r.kcal}</div><div class="xs mute">/ ${ref.kcal} kcal</div>`)}<div class="xs" style="margin-top:4px">referencia</div></div>`:""}
+      <div>${ring(r.vf/400,"#ffd3bf",104,11,`<div style="font-size:22px;font-weight:800">${r.vf}</div><div class="xs mute">/ 400 g</div>`)}<div class="xs" style="margin-top:4px">frutas y verduras</div></div></div>
       ${esDiabetico(p)?`<p class="sm" style="margin-top:12px">🩸 Hidratos de hoy: <b>${r.hc} g</b>${ref?` · referencia diaria ≈ ${ref.hc} g`:""}. Repartilos según el esquema que te indicó tu médico.</p>`:""}
       ${esMenor(p)?`<p class="xs mute" style="margin-top:10px">En chicos y adolescentes Vital no cuenta calorías: mira que el plato sea variado y con frutas y verduras.</p>`:!ref?`<p class="xs mute" style="margin-top:10px">Completá peso y altura en tu perfil para ver una referencia de calorías.</p>`:`<p class="xs faint" style="margin-top:10px">Referencia aproximada según tu peso, altura, edad, etapa y objetivo. No reemplaza la indicación de un nutricionista.</p>`}
       <button class="btn block" style="margin-top:12px" data-act="fadd">+ Registrar comida</button>
@@ -338,7 +338,7 @@ function dibReceta(){const p=P();const qq=(RED.q||"").toLowerCase().normalize("N
   <input class="in" id="rq" style="margin-top:10px" placeholder="Agregar ingrediente: papa, carne, aceite…" value="${esc(RED.q)}" autocomplete="off">
   <div>${res.map(a=>`<button class="chip" style="margin:6px 6px 0 0" data-act="radd" data-v="${a.id}">+ ${esc(a.n)} <span class="faint">(${Object.entries(a.u).map(([u,g])=>"1 "+u+" = "+g+" g")[0]})</span></button>`).join("")}</div>
   ${Object.keys(RED.i).length?`<div class="grid3" style="margin-top:14px;text-align:center"><div class="stat"><span class="xs mute">Calidad</span><b style="color:${colorCal(q.s)}">${q.s}</b></div>${esMenor(p)?"":`<div class="stat"><span class="xs mute">Por porción</span><b>${Math.round(t.kcal)}</b><span class="xs">kcal</span></div>`}<div class="stat"><span class="xs mute">Hidratos</span><b>${Math.round(t.hc)} g</b><span class="xs">por porción</span></div></div>${q.tips.slice(0,2).map(x=>`<p class="sm" style="margin-top:6px">💡 ${esc(x)}</p>`).join("")}`:""}
-  ${CLOUD.on&&CLOUD.fid?`<button class="row between" data-act="rshare" style="width:100%;background:none;border:0;padding:12px 0;text-align:left"><span class="sm">Compartir con la familia</span><span class="pill" style="${RED.share?"background:var(--mint);color:#062026":""}">${RED.share?"Sí":"No"}</span></button>`:""}
+  ${CLOUD.on&&CLOUD.fid?`<button class="row between" data-act="rshare" style="width:100%;background:none;border:0;padding:12px 0;text-align:left"><span class="sm">Compartir con la familia</span><span class="pill" style="${RED.share?"background:var(--mint);color:#24101c":""}">${RED.share?"Sí":"No"}</span></button>`:""}
   <button class="btn block" style="margin-top:10px" data-act="rsave">Guardar receta</button>`);
   const rq=$("#rq");if(rq)rq.addEventListener("input",()=>{RED.q=rq.value;clearTimeout(RED.t);RED.t=setTimeout(()=>{leerReceta();dibReceta();const j=$("#rq");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length)}},250)});
   const rn=$("#rn");if(rn)rn.addEventListener("input",()=>{RED.n=rn.value})}
