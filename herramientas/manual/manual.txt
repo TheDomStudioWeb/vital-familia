@@ -259,10 +259,15 @@ Tocá **Comer** (el bowl) en la barra de abajo. Tiene tres partes: Hoy, Plan sem
 | 35 a 54 | Mejorable |
 | 0 a 34 | Para de vez en cuando |
 **¿Cómo se calcula?** Un plato suma puntos si tiene mitad de verduras, legumbres, fibra y algo de proteína. Resta si tiene mucho ultraprocesado (galletitas, gaseosa, embutidos), azúcar o sal.
-@comer2 Lo que comiste hoy
+@proteina La proteína del día
+1. Lo que sumaste hoy y tu meta. Se calcula solo con las comidas que anotás.
+2. Cuánto aportó cada comida. Debajo, lo que te falta y algunas ideas que respetan tu forma de comer y tus alergias.
+3. **Mi meta:** de dónde sale y cómo poner la tuya, si te la dio un profesional.
+4. Si anotaste mal una comida, tocá la **X** para borrarla.
+> Es solo para adultos. En el embarazo y la lactancia Vital no propone una meta. Si tenés una enfermedad de los riñones o del hígado, la cantidad la define tu médico.
+@comer2 Anotar lo que comiste
 1. Tocá **Registrar comida** para anotar.
 2. Si tenés plan semanal, anotás el almuerzo o la cena del plan **con un solo toque**.
-3. Si te equivocaste, tocá la **X** para borrarlo.
 @registrar Anotar una comida
 1. **Foto del plato**: la forma más rápida (te la explicamos más adelante).
 2. **Código de barras**: para productos de paquete (galletitas, yogur, barritas…).
@@ -350,6 +355,16 @@ Tocá **Evolución** en la barra de abajo. Tiene dos partes: **Mi tablero**, con
 @tablero2 Tu año y tu equilibrio
 1. Cada cuadrito es una semana. El color es tu **energía promedio**. Los vacíos son semanas sin check-in.
 2. La **rueda** mira tus últimos 7 días: movimiento, alimentación, descanso, energía y calma. Tocá un pétalo para saber de dónde sale.
+@fuerza8 Tu fuerza en 8 semanas
+1. **General** junta todos tus ejercicios. Tocá uno para ver solo ese.
+2. Un punto por semana, con tu mejor marca. Tocá un punto para ver esa semana.
+3. Qué hiciste esa semana.
+> Aparece cuando repetís un ejercicio en dos semanas distintas. Cuenta tus rutinas de Vital y los kilos que anotás en «Tu rutina de gimnasio».
+@edad La edad de tu estado físico
+1. La edad que corresponde a tu estado físico estimado.
+2. El rango más probable y, con la línea blanca, tu edad.
+3. **De dónde sale:** actividad, pulso en reposo, peso y altura. Desde ahí los podés cambiar.
+> Es una estimación y puede errar unos 10 años para cada lado: mirá si mejora con los meses. No aparece en menores ni en el embarazo, y no da un número antes de los 20, después de los 70 ni con problemas de corazón o algún «sí» en el chequeo de salud.
 @mes El resumen del mes
 1. Una imagen con tus días activos detrás del Aconcagua y los minutos del mes. **Cada varilla es un día.**
 2. Tocá **Compartir la imagen** para mandarla por WhatsApp o guardarla.
