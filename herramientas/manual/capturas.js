@@ -17,7 +17,7 @@ function sembrar(){
     if(i%9!==4)d.checkin={sleepH:i?6.5+(i*3%5)/2:7.5,sleepQ:i?3+i%3:4,en:i?Math.max(18,Math.min(96,en)):72,energy:3.9,stress:2,sore:2,ts:h(i)};
     if(!i)continue;const sem=Math.floor(i/7),flojo=sem%5===3;
     if(i===1)d.workouts.push({id:"f1",ts:h(1)+6*36e5,name:DEP[F][0],src:"act",dep:F,min:60,rpe:7,mus:{piernas:8,gluteos:5}});
-    else if(w===1||(w===4&&!flojo))d.workouts.push({id:"r"+i,ts:h(i)+6*36e5,name:"Entrenamiento de hoy",min:22+i%9,rpe:6,mus:{espalda:4,pecho:3,brazos:3},ex:[]});
+    else if(w===1||(w===4&&!flojo))d.workouts.push({id:"r"+i,ts:h(i)+6*36e5,name:"Entrenamiento de hoy",min:22+i%9,rpe:6,mus:{espalda:4,pecho:3,brazos:3},ex:i>56?[]:[["sentadilla-goblet",Math.max(8,11-i%3),i>40?6:i>25?7:i>10?8:9],["flexion-rodillas",Math.round(11-i/18)],["remo-mancuerna",10+(i<30?2:0),i>28?5:6]].map(([id,reps,kg])=>({id,sets:3,reps,secs:0,target:reps,allDone:true,f:2,...(kg?{kg}:{})})).concat({id:"plancha",sets:2,reps:0,secs:45-Math.round(i/10)*5,target:45,allDone:true,f:2})});
     else if(w===3)d.workouts.push({id:"f"+i,ts:h(i)+7*36e5,name:DEP[F][0],src:"act",dep:F,min:flojo?35:60,rpe:7,mus:{piernas:8,gluteos:5}});
     else if(w===6&&!flojo)d.workouts.push({id:"g"+i,ts:h(i),name:DEP[G][0],src:"act",dep:G,min:45,rpe:6,mus:{hombros:4,espalda:4}})}
   const Mt=L("ana").metrics;[[300,124,81],[240,123,80],[180,121,80],[120,120,79],[60,119,78],[3,118,78]].forEach(([i,v,v2])=>Mt.push({id:uid(),t:"presion",v,v2,k:a(i),ts:h(i)}));
@@ -93,13 +93,14 @@ c('biblioteca',async()=>{await ir('entrenar');await subir(H('Rutinas rápidas'),
 const ficha=async(id,ms=3500)=>{await ir('entrenar');await J(id=>openEx(id),id);await W(ms)};
 c('ficha',()=>ficha('sentadilla'),['#ex-mn','.sheet ol.steps','.sheet .note.green']);
 c('ficha2',async()=>{await ficha('sentadilla-goblet');await J(()=>document.querySelector(".sheet").scrollTop=9999);await W(400)},['.sheet h3:text("Variantes")',A('tec'),A('trysingle')]);
-c('tecnica',async()=>{await ir('entrenar');await J(()=>{const M=ensureModel(P());M.tec={"sentadilla-goblet":[{k:addDays(TODAY(),-9),nota:7,txt:"✅ Lo que está bien: la espalda se mantiene recta y la mancuerna pegada al pecho.\n🔧 A corregir:\n1) Bajá un poco más: la cadera tiene que quedar a la altura de las rodillas.\n2) Las rodillas se cierran al subir: empujalas hacia afuera.\nNOTA: 7/10"}]};openEx("sentadilla-goblet")});await W(500);await act("tec")},['.sheet ol li >> nth=0','.sheet ol li >> nth=1','.sheet ol li >> nth=2','#tec-txt','.sheet h3'],{modo:'apk'});
+c('tecnica',async()=>{await ir('entrenar');await J(()=>{const M=ensureModel(P());M.tec={"sentadilla-goblet":[{k:addDays(TODAY(),-9),nota:7,txt:"✅ Lo que está bien: la espalda se mantiene recta y la mancuerna pegada al pecho.\n🔧 A corregir:\n1) Bajá un poco más: la cadera tiene que quedar a la altura de las rodillas.\n2) Las rodillas se cierran al subir: empujalas hacia afuera.\nNOTA: 7/10"}]};openEx("sentadilla-goblet")});await W(500);await J(()=>document.querySelector('[data-act="tec"]').click());await W(450)},['.sheet ol li >> nth=0','.sheet ol li >> nth=1','.sheet ol li >> nth=2','#tec-txt','.sheet h3'],{modo:'apk'});
 const conPlan=async()=>{await J(()=>{comerTab="plan"});await ir('comer');if(await J(()=>!P().plan)){await act('pgen');await W(300);await ir('comer')}};
 const activ=async y=>{await ir('hoy');await J(()=>{const F=P().sports[1];abrirActividad(F)});await W(500);if(y)await J(()=>document.querySelector(".sheet").scrollTop=9999);await W(300)};
 c('actividad',()=>activ(0),['.sheet button:has-text("Gimnasio")','.sheet button:text-is("Hoy")','.sheet input[type=time]']);
 c('actividad2',()=>activ(1),['.sheet button:text-is("20 min")','.sheet button:has-text("Suave")','.sheet button:text-is("Piernas")','.sheet input[placeholder^="Ej.: piernas"]','.sheet button:text-is("Guardar actividad")']);
 c('comer',()=>ir('comer'),[A('ctab'),'.grid3 svg, .row .ring',A('fadd')]);
-c('comer2',async()=>{await ir('comer');await J(()=>{P().plan=P().plan||null;comerTab="plan";render()});await act('pgen');await J(()=>{comerTab="hoy";render()});await ir('comer');await subir(A('fadd'),60)},[A('fadd'),A('fplan'),A('fdel')]);
+c('proteina',async()=>{await ir('comer');await subir('#prot',60)},['#prot .mt-gr','#prot .mt-pb',A('pr-meta'),A('fdel')]);
+c('comer2',async()=>{await ir('comer');await J(()=>{P().plan=P().plan||null;comerTab="plan";render()});await act('pgen');await J(()=>{comerTab="hoy";render()});await ir('comer');await subir(A('fadd'),60)},[A('fadd'),A('fplan')]);
 c('registrar',async()=>{await ir('comer');await J(()=>abrirRegistrar("merienda"));await W(600)},[A('c2-foto'),'.sheet button:has-text("Código de barras")','.sheet button:has-text("Cargar a mano")',A('fmeal'),'#fq',A('fpick')]);
 c('porcion',async()=>{await ir('comer');await J(()=>{FSEL={meal:"almuerzo",q:""};abrirPorcion("plato",PLATOS.find(x=>/^milanesa al horno/i.test(x.n)).id)});await W(500)},[A('ffac'),'.sheet .grid3',A('fsave')]);
 const TAB="RECETA | Milanesa con puré | 1\nCarne vacuna magra | 150 | g\nPan rallado | 25 | g\nHuevo | 25 | g\nAceite | 15 | g\nPapa | 200 | g\nLeche entera | 40 | g";
@@ -119,6 +120,9 @@ c('importar',async()=>{await ir('comer');await J(()=>{abrirReceta();abrirImporta
 c('importar2',async()=>{await ir('comer');await J(()=>{abrirReceta();abrirImportar();const t=document.querySelector(".sheet textarea");t.value="RECETA | Guiso de lentejas | 6\nLentejas cocidas | 1250 | g\nCarne vacuna magra | 300 | g\nZanahoria | 160 | g\nCebolla | 150 | g\nMorrón | 150 | g\nPimentón | 1 | cucharadita\nSal | a gusto"});await p.locator('.sheet button:text-is("Importar")').click();await W(500)},['#rn','.sheet .note']);
 c('tablero',async()=>{await J(()=>{TB.v="tab"});await ir('evolucion')},[A('tb-ver'),'#view .tb >> nth=0','text=Energía (de 0 a 100)']);
 c('tablero2',async()=>{await J(()=>{TB.v="tab"});await ir('evolucion');await subir('#tb-mapa',16)},['#tb-mapa','#tb-rueda']);
+const tabl=async id=>{await J(()=>{TB.v="tab"});await ir('evolucion');await subir(id,16)};
+c('fuerza8',()=>tabl('#tb-fuerza'),[A('fz-sel'),'#tb-fuerza .mt-cr','#tb-fuerza .tb-det']);
+c('edad',async()=>{await tabl('#tb-edad');await p.locator('#tb-edad summary').click();await W(300)},['#tb-edad .mt-gr','#tb-edad .mt-ed','#tb-edad .mt-fi']);
 c('mes',async()=>{await J(()=>{TB.v="tab"});await ir('evolucion');await subir('#tb-mes',16);await W(2500)},['#tb-lam',A('tb-comp')]);
 c('camino',async()=>{await J(()=>{TB.v="cam"});await ir('evolucion')},['.path','.path .cur','#view .grid2','.bars']);
 c('fuerza',async()=>{await J(()=>{TB.v="cam"});await ir('evolucion');await subir(H('Tu fuerza por músculo'),16)},['section:has-text("Tu fuerza por músculo") .pill','section:has(h2:text-is("Tu fuerza por músculo")) >> text=Piernas','section:has(h2:text-is("Tu fuerza por músculo")) .bar >> nth=2','section:has(h2:text-is("Tu fuerza por músculo")) >> text=/este mes/','section:has(h2:text("Tus actividades"))']);

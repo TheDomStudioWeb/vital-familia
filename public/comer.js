@@ -273,6 +273,7 @@ function vComer(){const p=P();const ref=kcalObjetivo(p);const r=resumenDia(p);co
       ${esMenor(p)?`<p class="xs mute" style="margin-top:10px">En chicos y adolescentes Vital no cuenta calorías: mira que el plato sea variado y con frutas y verduras.</p>`:!ref?`<p class="xs mute" style="margin-top:10px">Completá peso y altura en tu perfil para ver una referencia de calorías.</p>`:`<p class="xs faint" style="margin-top:10px">Referencia aproximada según tu peso, altura, edad, etapa y objetivo. No reemplaza la indicación de un nutricionista.</p>`}
       <button class="btn block" style="margin-top:12px" data-act="fadd">+ Registrar comida</button>
       ${plan?`<div class="row wrap" style="gap:6px;margin-top:10px"><span class="xs mute">Del plan de hoy:</span>${["almuerzo","cena"].map(cm=>`<button class="chip" data-act="fplan" data-v="${cm}">${COMIDAS[cm]}: ${esc(PLATOM[plan[cm]].n.split(" ").slice(0,3).join(" "))}…</button>`).join("")}</div>`:""}</section>
+    ${window.proteinaCard?proteinaCard(p):""}
     ${porComida?`<section class="glass org2"><h2>Lo que comiste hoy</h2>${porComida}</section>`:""}
     ${semanaCalidad(p)}`}
   else if(comerTab==="plan"){const pl=p.plan;

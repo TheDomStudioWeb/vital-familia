@@ -240,6 +240,7 @@ details summary::-webkit-details-marker{display:none}
 <script src="cuerpo.js"></script>
 <script src="coach.js"></script>
 <script src="tablero.js"></script>
+<script src="metricas.js"></script>
 <script>
 "use strict";
 /* >>> Para activar la nube familiar, pegá acá la configuración de tu proyecto Firebase (Configuración del proyecto → Tus apps → Web). Con null, Vital funciona en modo local. <<< */
@@ -559,7 +560,7 @@ function vHoy(){
       <div>${ring(d.water/(p.waterGoal||8),"#c9b3f0",92,10,`<b>${d.water}</b><div class="xs mute">/${p.waterGoal||8} vasos</div>`)}<div class="sm" style="margin:6px 0">Agua</div><button class="btn small ghost" data-act="water">+1 vaso</button></div>
     </div>
   </section>
-  ${typeof resumenDia==="function"?(()=>{const r=resumenDia(p);return `<a href="#comer" class="glass org1" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit">${ring(r.q/100,colorCal(r.q),62,7,`<b class="sm">${r.n?r.q:"–"}</b>`)}<span style="flex:1"><b>🥗 Comer</b><br><span class="xs mute">${r.n?"Calidad de lo que comiste hoy: "+etiquetaQ(r.q).toLowerCase()+" · "+r.vf+" g de frutas y verduras":"Anotá tus comidas y mirá la calidad de tu plato"}</span></span><span class="faint">›</span></a>`})():""}
+  ${typeof resumenDia==="function"?(()=>{const r=resumenDia(p);return `<a href="#comer" class="glass org1" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit">${ring(r.q/100,colorCal(r.q),62,7,`<b class="sm">${r.n?r.q:"–"}</b>`)}<span style="flex:1"><b>🥗 Comer</b><br><span class="xs mute">${r.n?"Calidad de lo que comiste hoy: "+etiquetaQ(r.q).toLowerCase()+" · "+r.vf+" g de frutas y verduras"+(window.protLinea?protLinea(p):""):"Anotá tus comidas y mirá la calidad de tu plato"}</span></span><span class="faint">›</span></a>`})():""}
   <section class="glass org3">
     <div class="row between"><h2 style="margin:0">${(p.sports||[]).length?"Rutina de Vital <span class=\"xs mute\" style=\"font-weight:500\">(opcional)</span>":"Para hoy"}</h2>${md?`<span class="pill" style="color:${md.c}">${md.n}</span>`:""}</div>
     ${(d.ext||[]).length?`<div class="note green" style="margin-top:10px">⌚ Tu reloj registró: ${d.ext.map(x=>x.min+" min de "+esc(x.name)).join(", ")}.<div class="row wrap" style="gap:6px;margin-top:8px">${d.ext.map(x=>`<button class="chip" data-act="aext" data-v="${esc(x.id)}">Completar ${esc(x.name)}</button>`).join("")}</div><span class="xs mute">Completar = decir qué deporte fue y con qué intensidad.</span></div>`:""}
@@ -1021,7 +1022,7 @@ function enterStep(){clearInterval(PL.timer);const st=PL.steps[PL.i];if(!st){fin
   drawPlayer();if(PL.run)tick()}
 function tick(){clearInterval(PL.timer);PL.timer=setInterval(()=>{if(!PL.run)return;PL.t--;if(PL.t<=3&&PL.t>0)beep(660,.08);const el=$("#pl-time");if(el)el.textContent=fmt(PL.t);if(PL.t<=0){beep(990,.25);const st=PL.steps[PL.i];if(st&&st.kind==="work"&&st.set===st.it.sets&&["fuerza","cardio","equi"].includes(EXM[st.it.id].c)){PL.run=false;clearInterval(PL.timer);say("¿Cómo te resultó?");drawPlayer()}else nextStep()}},1000)}
 const fmt=s=>s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):String(Math.max(0,s));
-function nextStep(){const st=PL.steps[PL.i];if(st&&st.kind==="work"){const e=EXM[st.it.id];const rec=PL.done[st.it.id]||(PL.done[st.it.id]={id:st.it.id,sets:0,reps:0,secs:0,target:st.it.reps||st.it.secs,allDone:true,total:st.it.sets});rec.sets++;if(e.u==="reps"){rec.reps=Math.max(rec.reps,PL.reps);if(PL.reps<st.it.reps)rec.allDone=false}else rec.secs=st.it.secs;if(PL.kg&&PL.kg[st.it.id])rec.kg=PL.kg[st.it.id]}PL.i++;enterStep()}
+function nextStep(){const st=PL.steps[PL.i];if(st&&st.kind==="work"){const e=EXM[st.it.id];const rec=PL.done[st.it.id]||(PL.done[st.it.id]={id:st.it.id,sets:0,reps:0,secs:0,target:st.it.reps||st.it.secs,allDone:true,total:st.it.sets});rec.sets++;if(e.u==="reps"){rec.reps=Math.max(rec.reps,PL.reps);if(PL.reps<st.it.reps)rec.allDone=false}else rec.secs=st.it.secs;if(PL.kg&&PL.kg[st.it.id]){rec.kg=PL.kg[st.it.id];if(e.u==="reps"&&PL.reps&&(!rec.mx||fzE1(rec.kg,PL.reps)>fzE1(...rec.mx)))rec.mx=[rec.kg,PL.reps]}}PL.i++;enterStep()}
 function drawPlayer(){const st=PL.steps[PL.i];const tot=PL.steps.length;const pct=PL.i/tot*100;let body="";
   if(st.kind==="rest"){const n=st.next?EXM[st.next.id]:null;body=`<div class="mute">Descanso</div><div class="time" id="pl-time">${fmt(PL.t)}</div>${n?`<div class="sm mute">Sigue</div><div class="row" style="justify-content:center"><span style="font-size:30px">${n.i}</span><b>${esc(n.n)}</b></div>`:""}<div class="row" style="margin-top:14px"><button class="btn ghost small" data-act="pl-add">+15 s</button><button class="btn small" data-act="pl-next">Saltar descanso</button></div>`}
   else{const e=EXM[st.it.id];const ask=st.set===st.it.sets&&["fuerza","cardio","equi"].includes(e.c);
