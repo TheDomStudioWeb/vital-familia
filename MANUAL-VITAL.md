@@ -370,7 +370,7 @@ Inspirado en lo que hacen apps como adidas Running, pero simple.
 - En la web sigue el botón «Copiar el texto para la IA» y el cuadro con «Pegar».
 
 ## Manual de uso para clientes (PDF, 21/11)
-- Está en la app: Perfil y ajustes → Manual de uso. Es el archivo public/manual-vital.pdf (49 páginas).
+- Está en la app: Perfil y ajustes → Manual de uso. Es el archivo public/manual-vital.pdf (54 páginas). Se arma desde `herramientas/manual/` (texto, capturas y armado; ver su LEEME.md): no editar el PDF a mano.
 - Actualizado con: prueba gratis de 30 días y planes (capítulo 14), foto del plato, código de barras, ayuno intermitente, formas de comer (vegetariana, vegana y otras), alergias, idioma y país, botón «Empezar rutina» y la tarjeta «Tu rutina de hoy», cobertura familiar del plan y preguntas nuevas (login en iPhone, pegar, prueba vencida).
 
 ## Mapa del cuerpo y "Tu próxima vez" (05/12, ideas tomadas de Gravl)
