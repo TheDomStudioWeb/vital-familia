@@ -1,0 +1,523 @@
+# Antes de arrancar
+Vital es una app para **cuidar tu salud y moverte más**, junto con tu familia. No tiene publicidad. Los primeros **30 días son gratis** y no te pide tarjeta; después elegís un plan, y un solo plan cubre a toda tu familia (te lo contamos en el capítulo 14).
+## Con Vital podés
+- Contar cada mañana cómo dormiste y cómo te sentís, y la app te dice si hoy es un día para entrenar fuerte o para ir más tranqui.
+- Hacer rutinas que se arman solas, con una **figura 3D** que te muestra el movimiento y enciende los músculos que trabajás.
+- Anotar lo que ya hacés por tu cuenta: gimnasio, fútbol, running, pole, vóley, lo que sea.
+- Anotar lo que comés (con una foto del plato, el código de barras del paquete o a mano), ver si tu plato viene bien, armar un plan de comidas para la semana y sacar la lista del súper.
+- Hacer ayuno intermitente con un contador, si te interesa.
+- Ver cómo vas mejorando con el tiempo.
+- Hacer un reto con tu familia: todos suman minutos para llegar juntos a la meta de la semana.
+## Lo que necesitás
+- Un celular (Android o iPhone) con internet.
+- Una cuenta de Google (la misma del mail de Gmail o de Play Store).
+- Si tenés reloj inteligente, mejor, pero no hace falta.
+## Cómo leer este manual
+En cada pantalla vas a ver números como estos: (1) (2) (3). Cada uno te marca dónde mirar o tocar, y al costado te explicamos qué hace. Andá en orden y listo. Las capturas usan datos inventados.
+> **No te preocupes por romper nada.** Todo lo que cargás se guarda solo en tu cuenta. Si te equivocás, casi todo se puede borrar o cambiar.
+
+# 1. Instalar la app
+## Si tenés Android (Samsung, Motorola, Xiaomi y otros)
+Vital no está en Play Store: te la pasamos directo, por eso hay que darle un permiso la primera vez. Es normal y es una sola vez.
+1. Abrí el enlace que te mandaron por WhatsApp (el que dice «Android: descargá la app acá»).
+2. Se descarga un archivo que se llama **Vital.apk**. Cuando termine, tocá **Abrir** (o buscalo en las notificaciones de arriba).
+3. Si el teléfono te dice algo como «Por tu seguridad, no se permite instalar apps de esta fuente», tocá **Configuración** y activá **«Permitir de esta fuente»**. Después volvé para atrás.
+4. Tocá **Instalar**. Si aparece un cartel de Google Play Protect, tocá «Más detalles» y después **«Instalar de todas formas»**. Si te ofrece «enviar la app para analizarla», podés tocar **No enviar**.
+5. Cuando termine, tocá **Abrir**. Ya te queda el ícono de Vital en el teléfono, como cualquier app.
+> Si entraste a la página de Vital desde el navegador del celu, también te aparece el botón **«Descargar la app para Android»**. Hace lo mismo.
+## Si tenés iPhone
+1. Abrí **Safari** (el navegador de la brújula) y entrá a **vital-familia.web.app**
+2. Tocá el botón de **compartir** (el cuadradito con una flecha para arriba).
+3. Bajá un poco y tocá **«Agregar a pantalla de inicio»** y después **Agregar**.
+4. Listo: te queda el ícono de Vital en el iPhone y se abre como una app.
+> En iPhone, la app de la pantalla de inicio y Safari no comparten la sesión: si entraste en Safari, en el ícono tenés que **entrar una vez más** con tu cuenta. Además, no puede leer el reloj ni los pasos sola: los pasos los cargás vos.
+@acceso Entrar con tu cuenta
+1. Tocá **Entrar con Google** y elegí tu cuenta. Es la única vez que te lo pide.
+2. Este botón aparece solo si entrás desde el navegador de un Android: te lleva a descargar la app.
+> **Tus datos de salud son privados.** Tu familia solo ve tus minutos de actividad, tu racha, tu etapa y tus logros. Tu peso, tu presión o lo que comés no lo ve nadie más que vos.
+
+# 2. Armar tu perfil (la primera vez)
+Son 4 pantallitas. Te lleva 2 minutos y con eso la app se adapta a vos.
+@perfil1 Paso 1: tus datos
+1. Escribí tu **nombre** (como querés que te salude).
+2. Elegí un **dibujito** para tu perfil. Es el que van a ver tus familiares.
+3. Poné tu **año de nacimiento** y, si querés, tu sexo.
+4. Poné tu **altura** en centímetros y tu **peso** en kilos. Sirve para calcular cosas como las calorías.
+Cuando termines, tocá **Siguiente** (el botón grande de abajo).
+@perfil2 Paso 2: objetivo y nivel
+1. **¿Qué buscás?** Elegí lo que más te importe: salud en general, fuerza, bajar de peso, moverte mejor o resistencia.
+2. **¿Cómo está tu actividad hoy?** Sé sincero: si casi no te movés, elegí «Poco o nada». La app arranca despacio y te va subiendo de a poco.
+3. Si ya hacés algún deporte o vas al gimnasio, tocá todos los que hagas. Los que elegiste quedan **marcados en coral**.
+@perfil2b Más abajo, en el mismo paso
+1. Si elegiste un deporte, contale hace cuánto lo practicás. Así no te hace arrancar de cero.
+2. Elegí **cuántos pasos por día** querés hacer. Si no sabés, dejá 7.000: después la app la va ajustando sola.
+3. Tocá **Siguiente**.
+@perfil3 Paso 3: tu casa y tu cuerpo
+1. Marcá **lo que tenés en casa** para entrenar. Con una silla alcanza; si no tenés nada, no marques nada.
+2. Si te duele o tenés que cuidar alguna parte (rodillas, espalda, hombros, cuello…), marcala: la app saca los ejercicios que la cargan.
+3. Si tenés **diabetes, celiaquía o presión alta**, marcalo acá. Es privado y sirve para cuidarte mejor.
+@perfil3b Alergias y forma de comer
+1. Si tenés **alergias o intolerancias** (lactosa, huevo, maní, mariscos…), marcalas: el plan de comidas las saca y te avisa si anotás algo que las tiene.
+2. **¿Cómo comés?** De todo, flexitariana, mediterránea, pescetariana, vegetariana, vegana, alta en proteína o baja en hidratos. El plan semanal y las sugerencias se arman según lo que elijas.
+@perfil4 Paso 4: chequeo rápido de seguridad
+1. Respondé estas 5 preguntas con **Sí** o **No**. Si alguna es «Sí», no pasa nada: la app no te va a exigir de más y te recomienda hablar con tu médico.
+2. Tocá **Listo**.
+> **¿Te equivocaste en algo?** Después lo cambiás desde Perfil y ajustes, con el botón **Editar**.
+
+# 3. Sumarte al grupo de tu familia
+Después del perfil, la app te pregunta por tu familia. Hay dos opciones:
+@grupo Unirte o crear el grupo
+1. Si alguien de tu familia ya te pasó un **código** (6 letras y números, por ejemplo K7Q2MX), escribilo acá…
+2. …y tocá **Unirme**. Listo, ya estás en el grupo.
+3. Si sos el primero de tu familia, poné un nombre para el grupo y tocá **Crear y obtener código**. Ese código es el que les vas a pasar a los demás.
+> **Si alguien de tu familia ya tiene un plan**, al sumarte con el código su plan te cubre a vos también (hasta 6 personas). En Perfil vas a ver «Cubierto por el plan de tu familia».
+Si ahora no tenés el código, tocá «Más tarde». Lo podés hacer cuando quieras desde la pestaña **Familia**.
+
+# 4. Todos los días: el check-in (1 minuto)
+Es lo más importante de la app. Cada mañana le contás cómo amaneciste y Vital decide cuánto exigirte ese día. **Cuanto más lo hagas, mejor te conoce.**
+@ck1 Tu energía de hoy
+1. Deslizá la barra de **0 a 100** hasta donde sientas que estás. El Aconcagua se ilumina o se oscurece con vos.
+2. El mensaje cambia según tu energía.
+3. Tocá **Seguir**.
+@ck2 Cómo dormiste
+1. Mové la barra hasta las **horas que dormiste**. Si tenés reloj, ya te aparece lo que midió.
+2. Elegí cómo descansaste.
+@ck3 Cómo está tu cuerpo
+1. Elegí tu nivel de **estrés** y de **molestia muscular**.
+2. Si te duele algo o te sentís mal, tocalo. Te pregunta dónde y la app evita esa zona.
+3. Tocá **Ver mi día**.
+@ck4 La sugerencia de Vital
+1. La **intensidad sugerida** para hoy, con los minutos aproximados.
+2. ¿Te sentís distinto? Elegí otra. Si alguna aparece bloqueada, es para cuidarte por un dolor o una condición de salud.
+3. Por qué te sugiere eso.
+4. Tocá **Listo, armá mi día**.
+> **Si tenés un dolor fuerte**, que no se va o que aparece cuando hacés fuerza, consultá a un médico. La app ayuda, pero no reemplaza una consulta.
+
+# 5. La pantalla «Hoy»
+Es la pantalla principal: lo que ves apenas abrís la app. Te resume tu día.
+@hoy Arriba de todo
+1. **El Aconcagua y tu energía de hoy.** El número es el que marcaste en el check-in, y la luz del cerro cambia con él.
+2. Un mensaje según tu energía y, a la derecha, tu **preparación**: sale del check-in, de lo que entrenaste los días anteriores y de tu reloj (si tenés). Más abajo, **Por qué** te explica qué la subió o la bajó.
+3. **Tus últimas 12 semanas.** Cada varilla es una semana, más alta cuanto más te moviste. Las más claras llegaron a la meta.
+4. Tu **nombre**: tocalo para ir a tu perfil y a los ajustes.
+@hoy2 Tu entrenamiento y tus anillos
+1. Si hacés deporte o vas al gimnasio, acá **registrás tu actividad** (lo vemos en el capítulo 7).
+2. Rutinas cortitas para **complementar tu deporte** (opcionales).
+3. Tocá **+10 min** cada vez que te moviste 10 minutos (caminar al trabajo, limpiar, bailar…).
+4. Tocá **Cargar** para poner los pasos del día (con la app de Android y el reloj o el teléfono conectado, se cargan solos).
+5. Tocá **+1 vaso** cada vez que tomás un vaso de agua.
+La idea es cerrar los tres anillos: cuando un círculo se completa, cumpliste la meta de ese día.
+@hoy3 Comida, rutina y semana
+1. Un resumen de **lo que comiste hoy**. Tocalo para ir a la sección Comer.
+2. **Ver mi entrenamiento**: te arma una rutina para hoy, pensada para cómo estás, lo que tenés en casa y tu objetivo.
+3. **Cambiar la intensidad**, si te sentís distinto de lo que sugirió la app.
+4. **Tu semana**: los días encendidos son los que te moviste. Arriba están tu racha y tu etapa.
+## Las cuatro intensidades
+| Para empujar | Estás bien recuperado y con energía. La rutina completa, con una serie más. |
+| Completa | Día normal: tu rutina entera, a ritmo cómodo. |
+| Suave | Tu cuerpo pide bajar un cambio: menos cantidad, más técnica. |
+| Recuperar | Hoy toca descansar: movilidad, respiración y una caminata suave. |
+@metas Ponerte una meta
+En Hoy, en la tarjeta **Metas**, tocá **+ Meta**. Podés tener hasta 4.
+1. Elegí qué querés medir: kilómetros, entrenamientos, minutos o pasos.
+2. ¿Por semana o por mes?
+3. Escribí el número al que querés llegar.
+4. Tocá **Guardar meta**. En Hoy vas a ver cuánto llevás y cuántos días faltan.
+@cuerpo El mapa del cuerpo
+1. El cuerpo **de frente**: pecho, hombros, brazos, abdomen y piernas. Cada músculo se pinta según qué tan descansado está.
+2. El cuerpo **de espaldas**: espalda, glúteos y la parte de atrás de brazos y piernas.
+3. **Para hoy**: te dice qué músculos están listos y cuándo vuelve al 100 % el más cansado.
+4. Los mismos músculos con su porcentaje. Tocá cualquiera (o tocalo en el dibujo) para ver su ficha.
+| Menta | Listo para entrenar. |
+| Durazno | Casi listo. |
+| Coral | Todavía está descansando. |
+@musculo La ficha de cada músculo
+1. En qué estado está. En el círculo ves cuánto se recuperó, de 0 a 100 %.
+2. Su puntaje de **fuerza** (lo vemos en el capítulo 9).
+3. Cuándo vuelve al 100 % y un consejo: entrenarlo, hacerlo suave o dejarlo descansar.
+4. **Qué lo cansó**: cada entrenamiento o actividad de los últimos días, con sus minutos y su esfuerzo.
+5. Ejercicios que lo trabajan. Tocá uno para ver cómo se hace.
+> **Cuenta todo**: las rutinas de Vital y lo que registrás por tu cuenta (fútbol, gimnasio, running…). Si jugaste un partido, vas a ver las piernas en coral y la rutina de hoy va a trabajar otra cosa.
+
+# 6. Entrenar con una rutina de Vital
+Tocá **«Ver mi entrenamiento»** en Hoy. Se abre la rutina del día:
+@rutina Tu rutina de hoy
+1. Cuando estés listo, tocá **Empezar rutina**. Los ejercicios van uno atrás del otro, con los descansos y la voz guía.
+2. ¿Un ejercicio no te gusta o no podés hacerlo? Tocá las **flechitas** y te lo cambia por otro parecido. La app aprende y te lo va a proponer menos.
+3. Tocá la **i** para ver cómo se hace, con la figura 3D. Arriba vas a tener «Volver a la rutina».
+@rutina2 Al final de la lista
+1. Si no te convence, tocá **Otra** y te arma una nueva.
+2. El botón **Empezar rutina** también queda fijo abajo, aunque bajes por la lista.
+@gimnasio ¿Dónde entrenás hoy?
+1. Tocá **Casa**, **Plaza** o **Gimnasio**. La rutina cambia sola en el momento.
+2. Abajo te dice con qué cuenta: en casa, lo que marcaste en tu perfil; en la plaza, barras y bancos; en el gimnasio, mancuernas, bandas, barra y banco.
+3. Los ejercicios cambian según el lugar. Si alguno no te va, cambialo con las flechitas.
+> La app **se acuerda del último lugar** que elegiste. Si mañana entrenás en casa, acordate de tocar Casa.
+@pendiente Si la dejás para más tarde
+1. Tu rutina de hoy queda guardada. En la pestaña Entrenar te aparece esta tarjeta: tocá **Ver ejercicios**…
+2. …o **Empezar** para arrancar directo. Cuando la terminás y la guardás, la tarjeta desaparece y al otro día se arma una nueva.
+## Durante el entrenamiento
+La app te guía paso a paso, con voz y con una figura 3D que hace el movimiento. Los músculos que trabajás se encienden en coral. Dejá el celu apoyado donde lo veas. Los ejercicios que todavía no tienen figura muestran un ícono y los pasos escritos.
+@tiempo Ejercicios por tiempo
+1. La **figura** te muestra el movimiento. Gira un poquito para que lo veas de costado.
+2. Tocá **Arrancar** y la app cuenta sola. Te avisa con pitidos al final.
+3. Si terminaste antes, tocá **Listo**.
+4. Si no podés o no querés hacer ese ejercicio, tocá **Saltar este ejercicio**.
+@reps Ejercicios por repeticiones
+1. Mirá la figura y copiá el movimiento.
+2. Contá las repeticiones que hiciste: con **−** restás…
+3. …y con **+** sumás. Arriba dice cuántas son la meta.
+4. Cuando termines la serie, tocá **Serie hecha**.
+@descanso El descanso
+1. Entre serie y serie hay un descanso. Abajo te muestra **qué sigue**.
+2. ¿Necesitás más? Tocá **+15 s**.
+3. ¿Ya estás? Tocá **Saltar descanso**.
+@peso Ejercicios con mancuernas: el peso
+1. **Peso por mancuerna**: tocá − o + hasta el peso que estás usando. La primera vez te propone uno liviano para que aprendas el movimiento.
+2. Contá las repeticiones que hiciste, como siempre.
+3. Al terminar, decile cómo te resultó. Con eso decide la próxima vez.
+| Fácil | Sube el peso y mantiene las repeticiones. |
+| Justo | Suma una repetición. Cuando pasás de 15, sube el peso y vuelve a 10. |
+| Difícil | Baja una repetición; si quedaría en menos de 6, baja el peso. |
+> **Subir de peso nunca vale más que hacerlo bien.** Si se te arquea la espalda o te duele, bajá el peso y avisale con Difícil.
+@resulto ¿Cómo te resultó?
+Al terminar la última serie de cada ejercicio, la app te pregunta cómo te resultó:
+1. **Fácil**…
+2. …**Justo**…
+3. …o **Difícil**. Es clave: con tu respuesta la app ajusta la próxima vez (más repeticiones, menos, o un ejercicio más fácil o más difícil).
+@termino ¡Terminaste!
+1. Mové la barrita: ¿cuánto esfuerzo te costó todo el entrenamiento? 1 es «muy fácil» y 10 es «no podía más».
+2. Tocá **Guardar entrenamiento**.
+@guardado Cómo te fue y tu próxima vez
+1. **Tu sesión en palabras**: los minutos comparados con la vez anterior, tus récords, el esfuerzo y cuánto te falta para la meta de la semana.
+2. **Compartir con la familia**: abre WhatsApp (o la app que elijas) con un mensaje cortito listo para mandar.
+3. **Tu próxima vez**: cada ejercicio con lo que cambia. La flecha para arriba sube porque te salió fácil, para abajo baja para que salga bien, y el igual se mantiene.
+4. Tocá **Genial** para cerrar.
+> **¿Querés cortar antes?** Tocá la X de arriba a la izquierda. Si ya hiciste algo, te deja guardarlo igual.
+> **Si marcaste diabetes**, antes de empezar la app te pide anotar tu glucosa. Si está baja (menos de 70), te recomienda no entrenar en ese momento y tratar la baja como te indicó tu médico. Al final te recuerda volver a medirla.
+## La pestaña «Entrenar»
+Abajo de todo tenés la barra con las secciones de la app. Tocá **Entrenar** (la pesa).
+@entrenar Armar una rutina a medida
+1. Primero, el lugar: casa, plaza o gimnasio.
+2. La zona: cuerpo completo, tren superior (brazos, pecho, espalda), tren inferior (piernas), cardio o movilidad.
+3. Cuánto tiempo tenés. La estrellita marca lo recomendado para tu etapa.
+4. Tocá **Generar rutina**.
+@programas Programas
+Son planes que avanzan con vos, según tu nivel:
+1. **Running progresivo**: cada salida tiene calentamiento, carrera y vuelta a la calma. También podés preparar una carrera con fecha.
+2. **Glúteo y fascia lata**: elongación y fuerza suave.
+3. **Calistenia**: con tu peso corporal.
+4. **Tai Chi**: de pie o en silla.
+5. **Tu rutina de gimnasio**: cargás la tuya y Vital te sugiere cuándo subir de peso.
+@biblioteca Rutinas rápidas y biblioteca
+1. **Rutinas rápidas** listas para usar: pausa activa para la oficina, equilibrio, en familia, antes de dormir…
+2. **Snack de movimiento**: 3 minutos para cortar las horas sentado. Hacelo 2 o 3 veces por día.
+3. La **biblioteca** con todos los ejercicios, separados por tipo.
+4. Tocá cualquier ejercicio para ver cómo se hace.
+@ficha Cómo se hace un ejercicio
+1. La **figura** hace el movimiento una y otra vez, con los músculos que trabaja encendidos. Mirala un par de veces antes de hacerlo.
+2. Los pasos, explicados.
+3. Un consejo para hacerlo bien y no lastimarte.
+@ficha2 Más abajo en la ficha
+1. Si te cuesta, probá la versión **más fácil**. Si te sale muy fácil, la **más difícil**.
+2. **Revisar mi técnica con IA**: está en los ejercicios de fuerza. Si ya te revisaste antes, te muestra la última nota.
+3. Tocá **Probarlo ahora** para hacerlo con la guía.
+@tecnica Revisar tu técnica con la IA
+Grabate y que tu asistente de inteligencia artificial (Claude, Gemini o ChatGPT, el que tengas en el teléfono) mire el video.
+1. Grabá un video de 10 a 20 segundos: de costado, con todo el cuerpo en cuadro y buena luz. Mejor si te filma otra persona.
+2. Tocá tu IA: se abre con el pedido ya escrito. Sumale el video y envialo.
+3. Cuando te conteste, tocá **Compartir** en la respuesta y elegí **Vital**. La revisión vuelve sola y se guarda en ese ejercicio.
+4. Si usás Vital desde el navegador, copiá la respuesta, pegala acá y tocá **Guardar revisión**.
+5. **Tu última revisión**: qué está bien, qué corregir y una nota de 1 a 10.
+> La IA mira un video corto y **se puede equivocar**: tomalo como una segunda opinión. Si algo duele, pará y consultá a un profesional.
+
+# 7. Si ya hacés deporte o vas al gimnasio
+**No tenés que hacer las rutinas de Vital.** Anotás lo que hacés y cuenta igual: suma minutos, te ayuda a subir de etapa, suma al reto familiar y la app sabe qué músculos tenés cansados. Tocá **Registrar actividad** (en Hoy o en Entrenar).
+@actividad Qué hiciste y cuándo
+1. Elegí **qué hiciste**: gimnasio, fútbol, running, pole, vóley, natación, yoga… Los tuyos aparecen primero.
+2. ¿Fue **hoy** o ayer?
+3. ¿A qué hora empezaste? (más o menos).
+@actividad2 Cuánto y con qué intensidad
+1. ¿Cuánto duró? Si no está tu número, escribilo en «otro».
+2. ¿Qué tan intenso fue? Una guía fácil: si podías charlar tranquilo, fue suave; si te costaba hablar, fue intenso.
+3. Si fuiste al gimnasio, marcá **qué trabajaste**. Así la app sabe qué tenés cansado al día siguiente.
+4. Si querés, escribí una nota (por ejemplo, «día de piernas» o «partido 3 a 2»).
+5. Tocá **Guardar actividad**.
+## La tarjeta «Tu entrenamiento»
+En la pantalla Hoy, si hacés deporte, te aparece una tarjeta que te dice cómo encarar tu entrenamiento según tu check-in. También te avisa si los músculos de tu deporte todavía no se recuperaron.
+## Complementos para tu deporte
+Son rutinas cortas (10 a 15 minutos) para prevenir lesiones y rendir mejor. Por ejemplo: para fútbol, piernas, glúteos y equilibrio; para running, tobillos y glúteos; para pole dance, hombros, abdomen y espalda. Son opcionales.
+
+# 8. Comer
+Tocá **Comer** (el bowl) en la barra de abajo. Tiene tres partes: Hoy, Plan semanal y Recetas.
+@comer Tu día
+1. Las tres partes de Comer.
+2. Los tres círculos: la **calidad** de lo que comiste, de 0 a 100; las **calorías**, con una referencia aproximada (solo para mayores de 18); y las **frutas y verduras**, con la meta de 400 gramos por día.
+3. **Registrar comida**: tocalo cada vez que comas algo.
+| 75 a 100 | Muy bueno |
+| 55 a 74 | Bien |
+| 35 a 54 | Mejorable |
+| 0 a 34 | Para de vez en cuando |
+**¿Cómo se calcula?** Un plato suma puntos si tiene mitad de verduras, legumbres, fibra y algo de proteína. Resta si tiene mucho ultraprocesado (galletitas, gaseosa, embutidos), azúcar o sal.
+@comer2 Lo que comiste hoy
+1. Tocá **Registrar comida** para anotar.
+2. Si tenés plan semanal, anotás el almuerzo o la cena del plan **con un solo toque**.
+3. Si te equivocaste, tocá la **X** para borrarlo.
+@registrar Anotar una comida
+1. **Foto del plato**: la forma más rápida (te la explicamos más adelante).
+2. **Código de barras**: para productos de paquete (galletitas, yogur, barritas…).
+3. **Cargar a mano**: si sabés los datos de lo que comiste.
+4. Elegí qué comida es: desayuno, almuerzo, merienda, cena o colación.
+5. O escribí lo que comiste (por ejemplo «milanesa», «ensalada», «banana»)…
+6. …y elegilo de la lista. Si tenés recetas de tu casa, aparecen primero.
+@porcion Cuánto comiste
+1. Elegí la porción: ½, ¾, 1, 1½ o 2.
+2. La app te muestra la calidad del plato, las calorías y los hidratos.
+3. Tocá **Agregar**.
+> **Si sos celíaco** (lo marcaste en tu perfil), la app calcula todo en versión sin TACC y te avisa cuándo verificar el logo. Siempre usá productos con el logo oficial **Sin TACC** y cociná aparte (tablas, utensilios, aceite y agua separados).
+> **Si tenés diabetes**, vas a ver los hidratos de cada plato, de cada comida y del día. Cómo repartirlos lo decide tu médico; la app solo te ayuda a contarlos.
+> **Si elegiste vegetariana o vegana**, el plan semanal y las sugerencias solo te proponen platos aptos. **Para chicos y adolescentes** la app no muestra calorías: solo la calidad del plato y las frutas y verduras.
+## Foto del plato
+Vital usa tu asistente de inteligencia artificial (Claude, ChatGPT o Gemini, el que tengas en el teléfono) para reconocer lo que hay en el plato.
+@fotoapk En la app de Android
+Sacale una foto al plato desde arriba y con buena luz. Después:
+1. Tocá tu IA: se abre con el pedido ya escrito. Sumale la foto y envialo.
+2. Cuando te conteste, tocá **Compartir** en la respuesta y elegí **Vital**.
+3. La tabla vuelve sola a este cuadro.
+@foto En iPhone o en el navegador
+1. Tocá **Copiar el texto para la IA**. Abrí tu asistente, subí la foto y pegá el texto. Te devuelve una tablita: copiala entera.
+2. Volvé a Vital y pegala en este cuadro…
+3. …con el botón **Pegar** (o manteniendo apretado el cuadro).
+4. Tocá **Calcular**.
+@foto2 Revisar y agregar
+1. Vital calcula la calidad, las calorías y los hidratos. Arriba podés **corregir los gramos** si algo no te cierra.
+2. Tocá **Agregar** y queda anotado.
+3. Si es una comida que hacés seguido, tocá **Guardar también como receta de casa**: la próxima vez la anotás con un toque.
+> Si podés, sacá la foto con un cubierto al lado para que se entienda el tamaño. La IA estima a ojo: los gramos son aproximados.
+@codigo Código de barras
+1. Tocá **Sacar foto del código** y fotografiá las barras del paquete, derechas y nítidas.
+2. Si no lo lee, escribí el número que está debajo de las barras…
+3. …y tocá **Buscar**. Los datos vienen de una base mundial de productos. Si el tuyo no está, lo cargás a mano una sola vez y queda guardado.
+@ayuno Ayuno intermitente (opcional)
+En Comer, en la parte Hoy, está la tarjeta **Ayuno intermitente**. Tocá **Ver**.
+1. Elegí cuántas horas: 12, 14 o 16. Si recién empezás, arrancá con 12.
+2. Tocá **Empezar ahora**. Vital cuenta las horas; cuando anotás una comida, el ayuno termina solo.
+> El ayuno **no está disponible** para menores de 18, durante el embarazo o la lactancia, ni con bajo peso. Con diabetes, la app te pide que tu médico lo apruebe primero. Si te mareás o te sentís mal, cortá el ayuno y comé.
+## El plan semanal y la lista del súper
+Tocá **Plan semanal** y después **Armar mi plan**. La app te arma desayuno, almuerzo, merienda y cena para 7 días, con comida casera y verduras y frutas de estación, para que sean más baratas y fáciles de conseguir.
+@plan Tu semana
+1. ¿No te gusta? Tocá **Rehacer** y te arma otro.
+2. Tocá cada día para ver qué toca. El número de color es la calidad de ese plato.
+@plan2 Para cuántos cocinás
+1. Elegí para **cuántas personas** cocinás.
+2. Tocá **Ver lista de la semana**.
+@lista La lista del súper
+1. Te arma la lista de compras separada por rubro, con las cantidades aproximadas para toda la semana.
+Al final de la lista, tocá **Copiar para WhatsApp** y pegala en un chat (por ejemplo, en el grupo de la familia).
+## Las recetas de tu casa
+Cargás **una vez** la receta como la hacen en tu casa (para toda la olla) y después la anotás con un toque. La app calcula todo por porción. **Si la compartís, toda tu familia la puede usar.**
+@recetas Tus recetas
+1. Tocá **+ Nueva** para cargar una.
+2. Tus recetas guardadas, con su calidad. Tocá el **lapicito** para cambiarlas.
+@receta1 Cargar una receta a mano
+1. Escribí el nombre (por ejemplo «Guiso de la abuela»).
+2. ¿Para cuántas porciones es la olla?
+3. Si la receta está en un papel, un libro o en internet, usá este botón (te lo explicamos más adelante).
+@receta2 Los ingredientes
+1. Escribí un ingrediente…
+2. …y tocalo en la lista para agregarlo. Te dice cuánto pesa una unidad, para ayudarte.
+@receta3 Las cantidades
+1. Ajustá los **gramos** de cada ingrediente (para toda la receta).
+2. La **X** lo saca.
+3. Vas viendo la calidad, las calorías y los hidratos por porción.
+4. Tocá **Guardar receta**.
+> **¿No sabés cuántos gramos son?** Una papa mediana pesa unos 170 g, una cebolla 150 g, un huevo 50 g, una cucharada de aceite 13 g y una taza de harina 120 g. No tiene que ser exacto.
+@importar Pasar una receta desde una foto o internet
+1. Si es una **foto** (cuaderno, libro, captura): tocá **Copiar el texto para la IA**. Abrí tu asistente, subí la foto, pegá ese texto y mandalo. Te devuelve una tablita: copiala.
+2. Pegá acá lo que te devolvió la IA. O, si la receta está en una página o en WhatsApp, copiá la lista de ingredientes y pegala directamente.
+3. Tocá **Importar**.
+@importar2 Revisar lo que reconoció
+1. La app reconoce el nombre, las porciones y cada ingrediente, y pasa las medidas (tazas, cucharadas, unidades) a gramos.
+2. Te avisa qué reconoció, qué no y qué quedó sin cantidad. Corregí si hace falta y tocá **Guardar receta**.
+> Los condimentos (sal, orégano, pimentón, laurel) no suman calorías, así que la app los deja aparte.
+
+# 9. Tu evolución
+Tocá **Evolución** en la barra de abajo. Tiene dos partes: **Mi tablero**, con tus números, y **Mi camino**, con tus etapas.
+@tablero Mi tablero
+1. Acá cambiás entre **Mi tablero** y **Mi camino**.
+2. **Tu año en números**: días activos, entrenamientos, minutos y kilómetros.
+3. **Tu semana**: la energía arriba y los minutos abajo. Tocá un día para ver el detalle y las flechas para ir a otra semana.
+@tablero2 Tu año y tu equilibrio
+1. Cada cuadrito es una semana. El color es tu **energía promedio**. Los vacíos son semanas sin check-in.
+2. La **rueda** mira tus últimos 7 días: movimiento, alimentación, descanso, energía y calma. Tocá un pétalo para saber de dónde sale.
+@mes El resumen del mes
+1. Una imagen con tus días activos detrás del Aconcagua y los minutos del mes. **Cada varilla es un día.**
+2. Tocá **Compartir la imagen** para mandarla por WhatsApp o guardarla.
+> **La imagen no lleva energía, sueño, peso ni ningún dato de salud.** Tu familia tampoco ve tu tablero.
+> Si falta un dato, vas a ver «sin datos»: Vital nunca lo inventa. En la rueda, casi todos los pétalos necesitan 3 días cargados.
+@camino Mi camino
+1. **El camino**: son 6 etapas, de «Despertar» a «Imparable». Cada etapa tiene sus minutos y días por semana.
+2. Tu etapa actual **brilla**.
+3. Cuántos días te moviste esta semana y la anterior.
+4. Tus minutos de cada semana. Las barras **más claras** son las semanas que llegaste a la meta.
+> **¿Cómo se sube de etapa?** Si cumplís los días de tu etapa dos semanas seguidas sin terminar agotado, el lunes la app te propone subir. Si te costó mucho, te propone bajar un escalón: no es retroceder, es armar una base que se sostenga. **Siempre decidís vos.**
+@fuerza Tu fuerza por músculo
+1. Tu puntaje general, de 0 a 100.
+2. Cada músculo con su nivel: Inicial, En camino, Fuerte o Muy fuerte.
+3. La barra muestra el puntaje de ese músculo.
+4. Lo que subió este mes, comparado con el mes anterior.
+5. **Tus actividades**: cuánto hiciste de cada cosa en las últimas 4 semanas.
+> **¿Cómo sube?** Cuando la app te desbloquea una variante más difícil y cuando sumás repeticiones, segundos o kilos. Mide los ejercicios de fuerza que hacés **con Vital**: lo que hacés por tu cuenta suma minutos y recuperación, pero no entra en este puntaje.
+@chequeos Tu progreso, medido
+1. **Chequeo mensual**: 3 pruebas cortas para medir tu progreso. Tocá **Medir**.
+2. Cada línea muestra cómo cambiaste desde el primer chequeo.
+@logros Lo que aprendió de vos y tus logros
+1. **Lo que Vital aprendió de vos**: cuántas repeticiones son justas para vos, a qué hora solés entrenar, qué te gusta, qué desbloqueaste…
+2. Tus **logros**. Las medallas apagadas son las que te faltan.
+@prueba El chequeo mensual
+1. Elegí una de las 3 pruebas. Hacelas descansado y siempre de la misma forma, así la comparación es justa.
+@prueba2 Hacer la prueba
+1. Leé cómo se hace.
+2. Para la de la silla, tocá **¡Ya!** y empezá: la app cuenta 30 segundos. En las de cronómetro, tocá **Arrancar** y otra vez para **Parar**.
+3. Escribí tu resultado.
+4. Tocá **Guardar**.
+
+# 10. Salud
+Tocá **Salud** (el corazón). Acá anotás tus controles: peso, presión, pulso, glucosa, cintura. El sueño se carga solo con tu check-in.
+@salud Tus registros
+1. Elegí qué querés ver o anotar.
+2. Tocá **+ Registrar** para anotar un valor nuevo.
+3. La línea muestra cómo fue cambiando.
+4. Te explica en palabras simples cómo está tu último valor y te avisa si conviene consultar.
+@presion Anotar la presión
+1. Poné la **máxima** (el número de arriba del aparato)…
+2. …y la **mínima** (el de abajo).
+3. La fecha (ya viene la de hoy).
+4. Tocá **Guardar**.
+> Medite la presión **sentado, después de 5 minutos de descanso** y con el brazo a la altura del corazón. El pulso en reposo, mejor apenas te despertás.
+@datos Lo que dicen tus datos
+1. Con una semana de check-ins, la app empieza a encontrar cosas, por ejemplo cómo te afecta dormir poco.
+> **Vital orienta, no diagnostica.** Si un valor te sale alto, o si tenés dolor de pecho, falta de aire o mareos, consultá a un médico.
+
+# 11. Familia
+Tocá **Familia** en la barra de abajo.
+@familia El grupo
+1. El **reto familiar** de la semana: los minutos de todos suman para llegar a la meta del grupo. Cada uno aporta según su etapa, así el que recién arranca suma igual que el que entrena hace años.
+2. Cada integrante, con su etapa, su racha y sus logros.
+@invitar Invitar a alguien
+1. Abajo de todo está el **código** del grupo y el mensaje de invitación.
+2. Tocá **Copiar invitación** y mandala por WhatsApp. Ya trae el enlace para Android, el de iPhone y el código.
+> **Tu familia ve solo tu actividad** (minutos, días, racha, etapa y logros). **Nunca** ve tu peso, tu presión, tu check-in ni lo que comés.
+
+# 12. Conectar el reloj o los pasos (solo Android)
+Si usás la app de Android, Vital puede leer solo tus pasos, tu pulso, cómo dormiste y tus actividades. Lo hace con **Health Connect**, la app de Android que junta los datos de salud de todas tus apps (ya viene en los teléfonos nuevos).
+## Paso 1: que tu reloj mande los datos a Health Connect
+- **Samsung** (Galaxy Watch o solo el teléfono): abrí Samsung Health, tocá los tres puntitos, entrá a Configuración, después a Health Connect, y activalo.
+- **Garmin**: abrí Garmin Connect, entrá a Más, Configuración, Aplicaciones conectadas y Health Connect, y activá todo.
+- **Relojes o pulseras de otras marcas**: buscá «Health Connect» en la configuración de la app del reloj. Si no aparece, igual podés usar los pasos que cuenta el teléfono.
+- **Sin reloj**: en muchos teléfonos los pasos ya se cuentan solos (Samsung Health, Google Fit). Conectalos igual.
+@reloj Paso 2: conectar Vital
+1. En Vital, andá a **Perfil y ajustes** (tocá tu nombre arriba a la derecha) y tocá **Conectar**. Se abre una pantalla de Health Connect: activá todos los permisos y volvé.
+2. Acá tenés una ayudita con los pasos para cada marca de reloj.
+@reloj2 Ya está conectado
+1. Los datos se actualizan solos cuando abrís la app. Si querés forzarlo, tocá **Sincronizar ahora**.
+2. Si querés cambiar qué datos lee, tocá **Permisos**.
+@reloj3 Lo que mide tu reloj
+1. Si tu reloj registró una actividad (una caminata, una corrida), te aparece en Hoy. Tocá **Completar**, decí qué deporte fue y con qué intensidad, y queda guardada (sin contarse dos veces).
+> Los datos llegan cuando el reloj se conecta con **su app** en el teléfono. A veces tardan unos minutos: abrí la app del reloj un momento y después Vital.
+
+# 13. Perfil y ajustes
+@menu Cómo entrar
+Tocá tu **nombre** arriba a la derecha, en cualquier pantalla.
+1. Tocá **Perfil y ajustes**.
+2. **Cerrar sesión**, por si otra persona va a usar Vital en ese teléfono.
+@perfil Tu perfil
+1. **Editar** tus datos: peso, objetivo, lo que tenés en casa, lo que te duele, tus deportes, tus condiciones de salud…
+2. **Niveles**: cuánta experiencia tenés en cada deporte.
+3. Este manual, siempre a mano.
+@ajustes Ajustes
+1. **Voz guía**: la app te va diciendo en voz alta qué ejercicio sigue.
+2. **Muñeco 3D**: es la figura que muestra los movimientos. Si tu teléfono es viejito y va lento, podés apagarla.
+3. **Modo liviano**: saca los efectos de vidrio. Activalo si la app se traba.
+@idioma Idioma y país
+1. **Idioma**: español de Argentina (con vos), español con tú o inglés.
+2. **¿Dónde vivís?** Cambia los nombres de los alimentos, los productos que se consiguen y las temporadas de frutas y verduras.
+@cuenta Tu cuenta y tus datos
+1. Si algo no se guarda, tocá **Probar conexión**: te dice si todo está bien.
+2. Para cambiarte a otro grupo familiar.
+3. **Cerrar sesión**.
+4. **Tus datos son tuyos**: podés bajarlos o borrarlos cuando quieras, tengas o no un plan activo.
+
+# 14. Tu plan y los pagos
+Los primeros **30 días son gratis**, con todo incluido. Después elegís un plan. **Un solo plan cubre a toda tu familia**: lo paga uno y los demás se suman con el código del grupo (hasta 6 personas).
+@plan1 Tu plan
+1. En **Perfil y ajustes** ves tu plan y cuántos días te quedan.
+2. Tocá **Ver planes** para elegir uno.
+@planes Los planes
+1. **Plan anual**: $100.000 por año, en un solo pago. Equivale a $8.333 por mes: te ahorrás 2 meses.
+2. **Plan mensual**: $10.000 por mes, con débito automático. Lo cancelás cuando quieras.
+@pagar Pagar
+1. Para el mensual, poné el **mail de tu cuenta de Mercado Pago** (puede ser distinto del de Google).
+2. Tocá el plan: se abre Mercado Pago para pagar.
+3. Al volver, Vital verifica el pago solo. Si no se activó, tocá **Ya pagué: verificar**.
+4. Si alguien de tu familia ya paga, **no tenés que pagar**: poné el código del grupo…
+5. …y tocá **Unirme**.
+@cubierto Cubierto por tu familia
+1. Si te cubre tu familia, en Perfil lo vas a ver así, con quién paga el plan.
+> **Si se vence tu plan, no perdés nada.** Tus datos quedan guardados y, al renovar, todo sigue donde lo dejaste.
+> Para dar de baja el plan mensual, entrá a **Mercado Pago**, a la parte de **Suscripciones**, y cancelala. Seguís usando Vital hasta el final del mes que pagaste.
+
+# 15. Cuando hay una versión nueva
+@version El aviso de actualización
+1. **En Android**, cuando hay una versión nueva, la app te avisa con esta tarjeta en Hoy. Tocá **Descargar actualización** y hacé lo mismo que cuando la instalaste. Se instala encima: **no perdés nada**.
+**En iPhone** no tenés que hacer nada: se actualiza sola la próxima vez que la abrís.
+> Tus datos están guardados en tu cuenta, no en el teléfono. Si cambiás de celular, instalás Vital, entrás con la misma cuenta de Google y está todo.
+
+# 16. Preguntas y problemas comunes
+? ¿Tengo que hacer el check-in todos los días?
+No es obligatorio, pero es lo que hace que la app te conozca. Con un minuto por día, las rutinas y los consejos salen mucho mejor.
+? No hago las rutinas de Vital porque voy al gimnasio. ¿Me sirve igual?
+Sí. Registrá tu actividad (capítulo 7) y cuenta igual para todo: minutos, etapas, reto familiar, recuperación y logros.
+? Un ejercicio me duele.
+Paralo. Tocá **Saltar este ejercicio** o cambialo con las flechitas. Si el dolor sigue, marcá esa zona en tu perfil y consultá a un profesional.
+? Me sale «Difícil» siempre.
+Perfecto, decilo sin miedo: la app baja la cantidad o te da una versión más fácil. Para eso está.
+? La app me pide la glucosa antes de entrenar.
+Es porque marcaste diabetes. Podés anotarla o tocar «No la medí, empezar igual».
+? ¿Por qué tengo las piernas en coral si no entrené piernas?
+Porque registraste un deporte que las usa (fútbol, running, vóley, pole…). La app cuenta eso como entrenamiento y no te las vuelve a cargar hasta que se recuperen.
+? ¿Cuánto tarda un músculo en recuperarse?
+Entre un día y medio y tres días, según cuánto lo trabajaste y cuánto te costó. La ficha de cada músculo te dice cuándo vuelve al 100 %.
+? No tengo mancuernas. ¿Me sirve lo del peso?
+No hace falta. Sin mancuernas la app sube las repeticiones, los segundos o te pasa a variantes más difíciles. Si un día vas al gimnasio, tocá **Gimnasio** y ahí aparecen.
+? No me aparecen los pasos del reloj.
+Revisá que el reloj esté conectado a Health Connect (capítulo 12), abrí un momento la app del reloj y después tocá **Sincronizar ahora** en Vital. En iPhone los pasos se cargan a mano con **Cargar**.
+? La app va lenta o se traba.
+Activá el **Modo liviano** y, si hace falta, apagá el **Muñeco 3D** en Perfil y ajustes.
+? No puedo instalar la app en Android.
+Tenés que permitir «instalar apps de esta fuente» (capítulo 1). Si Play Protect avisa, tocá «Más detalles» y después «Instalar de todas formas».
+? En iPhone me pide entrar con Google una y otra vez.
+Borrá el ícono de Vital de la pantalla de inicio, entrá a vital-familia.web.app desde Safari, tocá Compartir y «Agregar a pantalla de inicio». Entrá con tu cuenta desde el ícono nuevo.
+? No puedo pegar la respuesta de la IA.
+Actualizá la app a la última versión. Si igual no pega, mantené apretado el cuadro y elegí **Pegar**, o usá el ícono de portapapeles de tu teclado.
+? ¿Tengo que pagar algo para revisar la técnica? ¿El video queda guardado?
+No. Usás la IA que ya tenés en el teléfono, con tu propia cuenta. El video lo mandás vos a tu IA; Vital solo guarda el texto de la respuesta y la nota.
+? Terminó mi prueba gratis y no puedo entrar.
+Elegí un plan o, si alguien de tu familia ya paga, poné el código del grupo en esa misma pantalla (capítulo 14). Tus datos siguen guardados.
+? Me equivoqué al anotar algo.
+Comidas: tocá la X al lado. Controles de salud: en Salud, abrí «Ver registros» y tocá la X. El check-in: «Rehacer el check-in» en Hoy. Tu perfil: botón Editar en Perfil y ajustes.
+? ¿Mi familia ve lo que como o lo que peso?
+No. Solo ven tus minutos de actividad, tus días activos, tu racha, tu etapa y tus logros. Cuando compartís un entrenamiento, ven solo el mensaje que vos mandás.
+? Perdí el código de la familia.
+Cualquiera que ya esté en el grupo lo ve en la pestaña Familia, abajo de todo.
+? ¿Me sirve para hacer dieta?
+Vital te ayuda a comer mejor y te da una referencia de calorías para adultos, pero no reemplaza a un nutricionista. Si tenés que bajar mucho de peso o tenés alguna enfermedad, consultá a un profesional.
+
+# Cuidados importantes
+- **Vital orienta, no diagnostica.** No reemplaza a tu médico, a tu nutricionista ni a tu profe.
+- Si sentís dolor de pecho, falta de aire, mareos o te desmayás, **pará y buscá atención médica**.
+- Si tenés alguna enfermedad (del corazón, presión, diabetes) o estás embarazada, consultá antes de empezar a entrenar fuerte.
+- Los valores de las comidas (calorías, hidratos) son **aproximados**.
+- Con diabetes, la cantidad de hidratos y la medicación las define tu médico.
+- Con celiaquía, usá siempre productos con el **logo oficial Sin TACC**.
+!contacto
