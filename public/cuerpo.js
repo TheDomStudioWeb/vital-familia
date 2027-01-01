@@ -1,6 +1,6 @@
 /* =========================================================
    VITAL · Mapa del cuerpo y "Tu próxima vez"
-   - Mapa del cuerpo: silueta de frente y de espalda pintada según la
+   - Mapa del cuerpo: figura de frente y de espalda pintada según la
      recuperación de cada músculo. Al tocar un músculo se ve qué lo
      cansó y cuándo vuelve al 100 %.
    - Peso en kg: en los ejercicios con mancuernas se anota el peso y
@@ -24,7 +24,7 @@ function recDetalle(pid){
   Object.values(out).forEach(o=>o.src.sort((a,b)=>b.ts-a.ts));
   return out}
 
-function colRec(r){return r>=80?"#4ade80":r>=50?"#fcd34d":"#fb7185"}
+function colRec(r){return r>=80?"#9fe3cd":r>=50?"#f3c18f":"#ff7d72"}
 function estadoRec(r){return r>=80?"Listo":r>=50?"Casi listo":"Descansando"}
 function locD(){return window.LOC&&LOC.lang==="en"?"en":"es-AR"}
 function cuandoTxt(ts){const d=new Date(ts);const hr=d.getHours();const EN=locD()==="en";
@@ -36,34 +36,34 @@ function cuandoTxt(ts){const d=new Date(ts);const hr=d.getHours();const EN=locD(
   return EN?dia+" "+fr:"el "+dia+" "+fr}
 function haceTxt(ts){const k=dkey(new Date(ts));if(k===TODAY())return "Hoy";if(k===addDays(TODAY(),-1))return "Ayer";const t=new Date(ts).toLocaleDateString(locD(),{weekday:"long"});return t[0].toUpperCase()+t.slice(1)}
 
-/* ---------- Silueta ---------- */
-// Coordenadas pensadas para la mitad izquierda (x de 0 a 60); la derecha se espeja.
-const ESP=d=>d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g,(m,x,y)=>(120-x)+","+y);
-const SILUETA="M47,40 C40,42 30,44 26,52 C22,58 22,66 22,72 L18,108 C16,124 14,138 14,146 C14,150 20,151 21,147 L26,112 L30,90 L34,74 L38,96 C40,110 40,122 38,134 C36,160 38,190 40,206 C40,224 42,244 42,256 L54,256 C54,240 56,222 56,206 C58,186 58,168 60,150 C62,168 62,186 64,206 C64,222 66,240 66,256 L78,256 C78,244 80,224 80,206 C82,190 84,160 82,134 C80,122 80,110 82,96 L86,74 L90,90 L94,112 L99,147 C100,151 106,150 106,146 C106,138 104,124 102,108 L98,72 C98,66 98,58 94,52 C90,44 80,42 73,40 Z";
+/* ---------- Figura de frente y de espaldas ---------- */
+// Las dos imágenes comparten medidas: lienzo de 752 x 2048 que empieza en x = 200.
+// Cada zona se dibuja del lado izquierdo y se espeja; la luz de la imagen recorta el color.
+const ESP=(d,eje)=>d.replace(/(\d+),(\d+)/g,(m,x,y)=>(eje-x)+","+y);
+const BRAZO=["318,512 345,470 388,456 392,540 380,620 348,684 318,668 300,610","296,640 322,692 360,694 350,765 290,905 244,905 243,790 262,700"];
 const FRENTE={
-  pecho:["M59,48 C50,47 40,50 38,58 C38,68 46,73 59,70 Z"],
-  brazos:["M24,64 C20,74 20,86 22,94 L30,92 C32,82 33,72 32,66 Z","M21,98 C18,112 16,126 16,138 L22,140 C24,128 27,112 29,98 Z"],
-  core:["M45,74 C52,76 58,76 60,76 L60,129 C54,129 49,127 46,124 C44,108 44,90 45,74 Z"],
-  piernas:["M42,136 C38,152 38,176 42,198 L55,198 C58,182 59,160 58,142 C54,138 47,136 42,136 Z","M43,210 C42,226 43,240 45,250 L53,250 C55,238 56,224 55,210 Z"]};
+  pecho:["572,365 572,525 540,538 470,535 420,500 392,446 425,405 480,372 520,352"],
+  hombros:["470,336 400,328 340,345 305,400 302,480 322,520 345,470 390,440 425,395"],
+  brazos:BRAZO,
+  core:["574,532 500,530 440,560 430,640 440,700 430,790 500,870 540,930 574,945"],
+  piernas:["435,830 470,900 500,1000 525,1120 520,1250 490,1345 440,1290 420,1290 390,1210 372,1100 385,960 415,850","400,1425 432,1440 432,1720 396,1660 368,1540","470,1560 490,1440 506,1540 470,1650"]};
 const ESPALDA={
-  espalda:["M60,44 C52,44 42,48 38,56 C40,72 44,92 48,110 C52,116 56,120 60,122 Z"],
-  brazos:["M24,64 C20,74 20,86 22,94 L30,92 C32,82 33,72 32,66 Z","M21,98 C18,112 16,126 16,138 L22,140 C24,128 27,112 29,98 Z"],
-  gluteos:["M59,127 C51,125 42,128 40,138 C40,148 48,154 59,150 Z"],
-  piernas:["M41,156 C39,172 40,186 43,198 L55,198 C57,184 58,170 58,156 Z","M43,208 C40,220 42,234 45,246 L53,246 C56,234 57,220 55,208 Z"]};
-// Cada músculo duplica su forma a los dos lados, salvo los que ya cruzan el centro
-function figura(partes,R,x0,titulo){
-  let g="";
-  Object.entries(partes).forEach(([m,ds])=>{const r=R[m].rec;const c=colRec(r);const op=r>=100?.26:r>=80?.42:.62;const glow=r<80?` filter="url(#vgl)"`:"";
-    const todo=ds.map(d=>`<path d="${d}"/><path d="${ESP(d)}"/>`).join("");
-    g+=`<g data-act="musculo" data-v="${m}" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-opacity=".85" stroke-width="1"${glow} style="cursor:pointer">${todo}</g>`});
-  if(partes===FRENTE||partes===ESPALDA){const r=R.hombros.rec,c=colRec(r),op=r>=100?.26:r>=80?.42:.62;
-    g+=`<g data-act="musculo" data-v="hombros" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-opacity=".85" stroke-width="1"${r<80?' filter="url(#vgl)"':""} style="cursor:pointer"><ellipse cx="31" cy="56" rx="8.5" ry="8"/><ellipse cx="89" cy="56" rx="8.5" ry="8"/></g>`}
-  return `<g transform="translate(${x0},0)"><circle cx="60" cy="21" r="13" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.16)"/><path d="M54,33 L66,33 L67,41 L53,41 Z" fill="rgba(255,255,255,.06)"/><path d="${SILUETA}" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.16)" stroke-width="1"/>${g}<text x="60" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(236,254,255,.55)" letter-spacing="1">${titulo}</text></g>`}
-
+  espalda:["578,262 535,302 470,337 482,372 392,442 402,575 437,655 436,796 540,835 578,872"],
+  hombros:["470,362 440,337 385,328 335,350 300,420 300,480 316,508 350,465 385,446 432,400"],
+  brazos:BRAZO,
+  gluteos:["576,1000 576,885 545,842 480,815 428,832 424,1000 458,1066 540,1046"],
+  piernas:["455,1078 562,1035 560,1130 520,1290 495,1392 440,1392 405,1330 375,1200 372,1080 408,960 424,1010","440,1410 460,1440 488,1420 514,1560 506,1672 484,1688 446,1652 390,1660 368,1590 374,1500 402,1430"]};
+function figura(partes,R,x0,img,eje,titulo){
+  const zona=(ds)=>ds.map(d=>`<polygon points="${d}"/><polygon points="${ESP(d,eje)}"/>`).join(""),id="cu"+img;
+  return `<g transform="translate(${x0-200},0)"><defs><mask id="${id}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="200" y="0" width="752" height="2048"><image href="img/cuerpo-${img}.webp" x="200" width="752" height="2048"/></mask></defs>
+  <image href="img/cuerpo-${img}.webp" x="200" width="752" height="2048" filter="url(#cutinte)"/>
+  <g mask="url(#${id})"><g filter="url(#cublur)">${Object.entries(partes).map(([m,ds])=>`<g fill="${R[m].rec>=80?"#5fdcb8":colRec(R[m].rec)}" fill-opacity="${R[m].rec>=100?.8:.95}">${zona(ds)}</g>`).join("")}</g></g>
+  ${Object.entries(partes).map(([m,ds])=>`<g data-act="musculo" data-v="${m}" fill="transparent" style="cursor:pointer">${zona(ds)}</g>`).join("")}
+  <text x="576" y="2130" text-anchor="middle" font-size="62" font-weight="600" fill="#d3bccd">${titulo}</text></g>`}
 function mapaSVG(R){
-  return `<svg viewBox="0 0 260 276" width="100%" style="max-width:340px;display:block;margin:6px auto 0" role="img" aria-label="Mapa de recuperación muscular">
-  <defs><filter id="vgl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  ${figura(FRENTE,R,4,"FRENTE")}${figura(ESPALDA,R,136,"ESPALDA")}</svg>`}
+  return `<svg viewBox="0 0 1560 2150" width="100%" style="max-width:400px;display:block;margin:10px auto 6px" role="img" aria-label="Mapa de recuperación muscular">
+  <defs><filter id="cutinte" color-interpolation-filters="sRGB"><feColorMatrix values=".62 0 0 0 .06 .36 0 0 0 .03 .5 0 0 0 .07 0 0 0 1 0"/></filter><filter id="cublur"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  ${figura(FRENTE,R,0,"frente",1152,"FRENTE")}${figura(ESPALDA,R,808,"espalda",1157,"ESPALDA")}</svg>`}
 
 /* ---------- Tarjeta de Hoy ---------- */
 window.mapaCuerpo=function(p){
@@ -75,7 +75,7 @@ window.mapaCuerpo=function(p){
   const chips=ks.map(m=>`<button class="chip" data-act="musculo" data-v="${m}" style="padding:6px 10px;border-color:${colRec(R[m].rec)}66"><i style="width:8px;height:8px;border-radius:50%;background:${colRec(R[m].rec)};display:inline-block"></i>${MUS[m]} <b>${R[m].rec}%</b></button>`).join("");
   return `<section class="glass org2"><div class="row between"><h2 style="margin:0">Mapa del cuerpo</h2><span class="xs faint">tocá un músculo</span></div>
   ${mapaSVG(R)}
-  <div class="row" style="justify-content:center;gap:14px;margin:2px 0 10px"><span class="xs mute"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80"></i> Listo</span><span class="xs mute"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#fcd34d"></i> Casi listo</span><span class="xs mute"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#fb7185"></i> Descansando</span></div>
+  <div class="row" style="justify-content:center;gap:14px;margin:2px 0 10px"><span class="xs mute"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#9fe3cd"></i> Listo</span><span class="xs mute"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f3c18f"></i> Casi listo</span><span class="xs mute"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff7d72"></i> Descansando</span></div>
   ${resumen}
   <div class="row wrap" style="gap:6px;margin-top:10px">${chips}</div>
   <p class="xs faint" style="margin-top:10px">Cuenta tus rutinas de Vital y las actividades que registrás (gimnasio, fútbol, running…). La rutina del día prioriza los músculos listos.</p></section>`};

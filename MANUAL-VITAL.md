@@ -67,7 +67,7 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 
 ## Energía de hoy y Mi tablero
 **Check-in en 4 pasos:** energía (barra de 0 a 100 con mensaje), sueño, cuerpo (estrés, molestia, dolor, malestar) y la sugerencia del día con sus motivos. Reemplaza las caritas de energía; los días viejos se leen solos (1 a 5 equivale a 0, 25, 50, 75 y 100).
-**La cordillera:** cada cerro es una de las últimas 12 semanas, más alto cuantos más minutos. La nieve marca la semana que llegó a la meta. El sol sube con la energía del día.
+**La portada (Aconcagua):** el número grande que asoma detrás de la cumbre es la energía de hoy, de 0 a 100; cuanta más energía, más luz en el cielo y en el cerro. Debajo, doce varillas: una por semana, más alta cuantos más minutos. Las más claras llegaron a la meta.
 **Mi tablero** (Evolución → Mi tablero; la pantalla de siempre está en «Mi camino»):
 - **Año:** días activos, entrenamientos, minutos y kilómetros. Día activo = un entrenamiento o 20 minutos en movimiento.
 - **Semana:** energía arriba y minutos abajo; se puede ir hacia atrás.
@@ -81,7 +81,7 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 - *¿Por qué dice «sin datos»?* Faltan días cargados. Vital no completa ni estima lo que no sabe.
 - *¿Puedo cambiar la intensidad después?* Sí, en Hoy → «Cambiar la intensidad».
 
-**Dirección de arte usada:** concepto, la cordillera propia; estructura, tarjetas orgánicas grandes de a una; gesto, la luz que recorre la cresta al completar algo.
+**Dirección de arte usada:** concepto, el Aconcagua al atardecer (ciruela y coral, relieve real del cerro); estructura, portada a sangre y tarjetas orgánicas; gesto, el número por detrás de la cumbre y la luz que barre el cerro al completar algo. Relieve: Terrain Tiles (Mapzen, SRTM y otras fuentes abiertas). Figuras del cuerpo: imágenes generadas.
 
 ## Referencias de valores
 - Presión: normal <120/80 · elevada 120–129 · alta etapa 1 130–139 u 80–89 · etapa 2 ≥140 o ≥90 · crisis >180 o >120 → consulta inmediata.
@@ -422,12 +422,21 @@ En la web, se copia el pedido y se pega la respuesta a mano. Vital guarda las ú
 - "¿Cómo reviso si hago bien un ejercicio?" → Entrá al ejercicio (botón i), tocá Revisar mi técnica, grabate de costado y mandale el video a tu IA. La respuesta vuelve a Vital con una nota.
 - "¿Qué es el puntaje de fuerza?" → Un número de 0 a 100 por músculo que sube cuando hacés variantes más difíciles o sumás repeticiones o kilos. Lo ves en Evolución.
 
+## Figura de los ejercicios, íconos y logros (enero 2027)
+- **Figura 3D:** cuerpo anatómico que muestra el movimiento y enciende en coral los músculos que trabajan. La usan los ejercicios con animación; el resto muestra su ícono. En modo liviano no aparece.
+- **Logros:** 13 medallas en relieve; las que faltan se ven apagadas.
+- **Íconos:** juego propio de dos tonos en lugar de los emojis del teléfono. El ícono de cada perfil sigue siendo el que eligió la persona.
+- **Imagen del mes:** el Aconcagua con los días activos detrás y una varilla por día.
+- Técnico: `public/muneco.js` y `public/img/cuerpo3d.bin` (malla de MakeHuman, CC0), `img/iconos.woff2` (Phosphor Icons, MIT), `img/logros.webp`. Se rehacen con los archivos de `herramientas/graficos/`.
+
 ## Mail de novedades (solo administrador)
 
 En **Perfil → Panel de administrador → 📣 Mail de novedades** Daniel ve la edición actual del mail (asunto y novedades con sus imágenes), a cuántos usuarios les llegó y el resultado del último pedido.
 - **Mandarme una prueba:** le llega solo a él.
 - **Enviar a todos:** pide confirmación y lo manda a todos los usuarios de Vital.
 El mail sale desde thedomstudioweb@gmail.com en los próximos 15 minutos. Nadie recibe la misma edición dos veces. Si no se toca nada, una edición marcada como lista sale sola después de las 20 h.
+Antes de cada envío el script controla que la edición pedida sea la publicada y que la plantilla traiga todas las novedades; si algo no coincide, no manda nada y el panel muestra el motivo.
+La edición 2027-01 (imagen nueva, lo de diciembre y DOMino Vida) queda «En preparación»: no sale sola, la manda Daniel con el botón.
 
 ### Frases para Claudio
 - "¿Cómo aviso a los usuarios de las novedades?" → En Perfil, Panel de administrador, Mail de novedades: primero mandate una prueba y después tocá Enviar a todos.

@@ -1,32 +1,32 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= titulo ?></title></head>
-<body style="margin:0;padding:0;background:#eef4f4">
+<body style="margin:0;padding:0;background:#f5eff1">
 <div style="display:none;max-height:0;overflow:hidden"><?= previa ?></div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef4f4"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5eff1"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:22px;overflow:hidden">
-<tr><td style="background:#0b1a20;background-image:linear-gradient(135deg,#0b1a20 0%,#123a3d 60%,#1f2a4a 100%);padding:34px 28px 30px;font-family:Arial,Helvetica,sans-serif">
- <div style="font-size:15px;font-weight:bold;letter-spacing:3px;color:#5eead4">VITAL</div>
+<tr><td style="background:#1d1026;background-image:linear-gradient(135deg,#1d1026 0%,#4a2140 60%,#7a3a48 100%);padding:34px 28px 30px;font-family:Arial,Helvetica,sans-serif">
+ <div style="font-size:15px;font-weight:bold;letter-spacing:3px;color:#ffb09c">VITAL</div>
  <h1 style="margin:14px 0 10px;font-size:28px;line-height:1.2;color:#ffffff"><?= titulo ?></h1>
- <p style="margin:0;font-size:16px;line-height:1.5;color:#cde9e6">Hola <?= nombre ?>, <?!= intro ?></p>
+ <p style="margin:0;font-size:16px;line-height:1.5;color:#f3dcdc">Hola <?= nombre ?>, <?!= intro ?></p>
 </td></tr>
-<? for (var i = 0; i < items.length; i++) { var it = items[i]; var img = '<td width="46%" valign="top" style="padding:0 8px"><img src="' + base + it.img + '" width="230" alt="" style="display:block;width:100%;max-width:230px;height:auto;border-radius:16px;border:1px solid #0b1a20"></td>'; var txt = '<td width="54%" valign="middle" style="padding:0 8px;font-family:Arial,Helvetica,sans-serif"><div style="display:inline-block;background:#f97316;color:#ffffff;font-weight:bold;font-size:13px;border-radius:12px;padding:3px 9px">' + (i + 1) + '</div><h2 style="margin:10px 0 8px;font-size:19px;line-height:1.25;color:#0f3d40">' + it.titulo + '</h2><div style="font-size:15px;line-height:1.55;color:#13232a">' + it.texto + '</div></td>'; ?>
+<? for (var i = 0; i < items.length; i++) { var it = items[i]; var img = '<td width="46%" valign="top" style="padding:0 8px"><img src="' + base + it.img + '" width="230" alt="" style="display:block;width:100%;max-width:230px;height:auto;border-radius:16px;border:1px solid #1d1026"></td>'; var txt = '<td width="54%" valign="middle" style="padding:0 8px;font-family:Arial,Helvetica,sans-serif"><div style="display:inline-block;background:#a63f34;color:#ffffff;font-weight:bold;font-size:13px;border-radius:12px;padding:3px 9px">' + (i + 1) + '</div><h2 style="margin:10px 0 8px;font-size:19px;line-height:1.25;color:#4a2140">' + it.titulo + '</h2><div style="font-size:15px;line-height:1.55;color:#2b1f2e">' + it.texto + '</div></td>'; ?>
 <tr><td style="padding:22px 16px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><?!= it.img ? (i % 2 === 0 ? img + txt : txt + img) : txt ?></tr></table></td></tr>
 <? } ?>
 <tr><td style="padding:26px 24px 8px;font-family:Arial,Helvetica,sans-serif">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ecfeff;border-left:4px solid #22d3ee;border-radius:14px"><tr><td style="padding:18px 20px;font-size:15px;line-height:1.55;color:#13232a">
- <b style="font-size:17px;color:#0f3d40">Cómo actualizar</b><br>
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf1ee;border-left:4px solid #ff9c86;border-radius:14px"><tr><td style="padding:18px 20px;font-size:15px;line-height:1.55;color:#2b1f2e">
+ <b style="font-size:17px;color:#4a2140">Cómo actualizar</b><br>
  <b>Android:</b> cerrá Vital del todo (sacala de las apps recientes), volvé a abrirla y quedate unos segundos en <b>Hoy</b>: te aparece el aviso para actualizar. Si no aparece, bajala directo:<br>
- <a href="https://github.com/TheDomStudioWeb/vital-familia/releases/latest/download/Vital.apk" style="color:#0e7490;font-weight:bold">Descargar la última versión</a><br>
- <b>Navegador:</b> abrí <a href="https://vital-familia.web.app" style="color:#0e7490;font-weight:bold">vital-familia.web.app</a> y recargá la página.
+ <a href="https://github.com/TheDomStudioWeb/vital-familia/releases/latest/download/Vital.apk" style="color:#9c3a35;font-weight:bold">Descargar la última versión</a><br>
+ <b>Navegador:</b> abrí <a href="https://vital-familia.web.app" style="color:#9c3a35;font-weight:bold">vital-familia.web.app</a> y recargá la página.
  </td></tr></table>
 </td></tr>
 <tr><td align="center" style="padding:22px 24px 8px">
- <a href="https://vital-familia.web.app" style="display:inline-block;background:#5eead4;background-image:linear-gradient(90deg,#5eead4,#38bdf8);color:#0b1a20;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:17px;text-decoration:none;padding:15px 34px;border-radius:30px">Abrir Vital</a>
- <p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#55696c">¿Querés verlo paso a paso? <a href="https://vital-familia.web.app/manual-vital.pdf" style="color:#0e7490;font-weight:bold">Manual de uso con imágenes (PDF)</a></p>
+ <a href="https://vital-familia.web.app" style="display:inline-block;background:#ff9c86;background-image:linear-gradient(90deg,#ff9c86,#ffc2a0);color:#1d1026;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:17px;text-decoration:none;padding:15px 34px;border-radius:30px">Abrir Vital</a>
+ <p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#6a5a68">¿Querés verlo paso a paso? <a href="https://vital-familia.web.app/manual-vital.pdf" style="color:#9c3a35;font-weight:bold">Manual de uso con imágenes (PDF)</a></p>
 </td></tr>
-<tr><td style="padding:18px 28px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#13232a">¿Algo no anda o se te ocurre una mejora? Respondé este mail y lo vemos. Muchas de estas novedades salieron de lo que nos pidieron ustedes.<br><br>¡A moverse! 💪<br><b>Daniel</b> · Vital</td></tr>
-<tr><td style="background:#0b1a20;padding:18px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#9fb6b8" align="center">
- Desarrollado por <b style="color:#5eead4">The DOM Studio Web</b><br>
- <a href="https://wa.me/5492613431216" style="color:#9fb6b8">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com" style="color:#9fb6b8">thedomstudioweb@gmail.com</a> · <a href="https://thedomstudioweb.github.io/" style="color:#9fb6b8">thedomstudioweb.github.io</a><br>
+<tr><td style="padding:18px 28px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#2b1f2e">¿Algo no anda o se te ocurre una mejora? Respondé este mail y lo vemos. Muchas de estas novedades salieron de lo que nos pidieron ustedes.<br><br>¡A moverse! 💪<br><b>Daniel</b> · Vital</td></tr>
+<tr><td style="background:#1d1026;padding:18px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#cdb9c6" align="center">
+ Desarrollado por <b style="color:#ffb09c">The DOM Studio Web</b><br>
+ <a href="https://wa.me/5492613431216" style="color:#cdb9c6">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com" style="color:#cdb9c6">thedomstudioweb@gmail.com</a> · <a href="https://thedomstudioweb.github.io/" style="color:#cdb9c6">thedomstudioweb.github.io</a><br>
  Te llega porque usás Vital. Si no querés recibir más novedades, respondé con la palabra BAJA.
 </td></tr>
 </table></td></tr></table></body></html>

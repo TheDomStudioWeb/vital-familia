@@ -15,7 +15,7 @@ window.equipoLugar=function(p){const l=p.lugar||"casa";
   if(l==="plaza")return ["barra","silla"];          // barras y bancos de la plaza (el banco cuenta como silla)
   return p.equipment||[]};
 function lugarBotones(clase,act){const p=P();const l=p.lugar||"casa";
-  return Object.entries(LUGARES).map(([k,[i,n]])=>`<button class="${clase} ${l===k?"on":""}" data-act="${act}" data-v="${k}" ${clase==="chip"&&l===k?'style="border-color:var(--mint);background:rgba(94,234,212,.2)"':""}>${i} ${n}</button>`).join("")}
+  return Object.entries(LUGARES).map(([k,[i,n]])=>`<button class="${clase} ${l===k?"on":""}" data-act="${act}" data-v="${k}" ${clase==="chip"&&l===k?'style="border-color:var(--mint);background:rgba(255,156,134,.2)"':""}>${i} ${n}</button>`).join("")}
 window.lugarOpts=function(){return `<label class="f">¿Dónde entrenás?</label><div class="opts">${lugarBotones("opt","lugar")}</div>`};
 window.lugarChips=function(){const l=P().lugar||"casa";
   return `<div class="row wrap" style="gap:6px;margin:8px 0 2px">${lugarBotones("chip","lugar-ses")}</div><p class="xs faint" style="margin:4px 0 0">${l==="gimnasio"?"En el gimnasio: mancuernas, bandas, barra y banco.":l==="plaza"?"En la plaza: barra y bancos. Lo demás, con tu peso.":"En casa: lo que marcaste que tenés."}</p>`};
@@ -112,7 +112,7 @@ function fuerzaHist(p,f){const M=ensureModel(p);M.fza=M.fza||{};const mes=TODAY(
   return ant?M.fza[ant]:null}
 window.fuerzaCard=function(p){const f=fuerzaMus(p);const ant=fuerzaHist(p,f);const tot=Math.round(avg(Object.values(f)));
   if(!tot)return `<section class="glass org3"><h2>Tu fuerza por músculo</h2><p class="sm mute">Aparece después de tus primeras rutinas de fuerza con Vital: cada músculo recibe un puntaje de 0 a 100 según la variante que hacés y cuánto rendís.</p></section>`;
-  return `<section class="glass org3"><div class="row between"><h2 style="margin:0">Tu fuerza por músculo</h2><span class="pill" style="background:rgba(163,230,53,.18);color:var(--lime)">${tot}/100</span></div>
+  return `<section class="glass org3"><div class="row between"><h2 style="margin:0">Tu fuerza por músculo</h2><span class="pill" style="background:rgba(255,211,191,.18);color:var(--lime)">${tot}/100</span></div>
   <p class="xs mute" style="margin:6px 0 4px">Nivel general: <b style="color:var(--ink)">${nivelF(tot)}</b>. Sube cuando pasás a una variante más difícil, sumás repeticiones o kilos.</p>
   ${Object.entries(MUS).map(([m,n])=>{const v=f[m],d=ant?v-(ant[m]||0):0;return `<div style="margin:9px 0"><div class="row between sm"><span>${n} <span class="xs faint">· ${nivelF(v)}</span></span><span>${d>0?`<span class="xs" style="color:var(--lime)">+${d} este mes</span> `:""}<b>${v||"–"}</b></span></div><div class="bar" style="margin-top:4px"><i style="width:${Math.max(2,v)}%;background:linear-gradient(90deg,var(--lime),var(--mint))"></i></div></div>`}).join("")}
   <p class="xs faint" style="margin-top:8px">Mide tus ejercicios de fuerza en Vital. Lo que hacés en el gimnasio por tu cuenta suma minutos y recuperación, pero no entra en este puntaje.</p></section>`};
