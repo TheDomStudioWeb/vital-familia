@@ -71,16 +71,6 @@ function minModo(p,modo){const m=p.minutes||20;return modo==="recuperar"?Math.mi
 const TB_COL=[[0,106,98,176],[25,160,98,159],[50,221,125,136],[75,243,160,124],[100,255,217,196]];
 function tbMez(T0,p){let i=0;while(i<T0.length-2&&p>T0[i+1][0])i++;const a=T0[i],b=T0[i+1],t=clamp((p-a[0])/(b[0]-a[0]),0,1);return "rgb("+[1,2,3].map(k=>Math.round(a[k]+(b[k]-a[k])*t))+")"}
 const enCol=p=>tbMez(TB_COL,p);
-// ms: valores de cada cerro · meta: desde cuánto lleva nieve · tope: valor del cerro más alto
-function cerros(ms,W,H,o){const n=ms.length,w=W/n*(o.ancho||2),pk=ms.map((m,i)=>({x:(i+.5)*W/n,h:10+clamp(m/o.tope,0,1)*o.alto+((i*37)%11)*.8,m,i}));
-  const env=x=>{let y=6;pk.forEach(q=>{const t=(x-q.x)/w;let h=0;if(t>-1&&t<=0)h=t<-.5?(t+1)/.5*.42:t<-.22?.42+(t+.5)/.28*.3:.72+(t+.22)/.22*.28;else if(t>0&&t<1)h=t<.18?1-t/.18*.2:t<.5?.8-(t-.18)/.32*.36:.44*(1-(t-.5)/.5);y=Math.max(y,h*q.h)});return y};
-  let luz="";for(let x=0;x<=W;x+=4)luz+=(x?"L":"M")+x+","+(H-env(x)).toFixed(1);
-  const P0=(q,a)=>a.map(([dx,f])=>[q.x+dx*w,H-q.h*f]);
-  const pol=[];[...pk].sort((a,b)=>b.h-a.h).forEach(q=>{const ult=q.i===n-1;
-    pol.push({ult,c:"#8a4a66",p:P0(q,[[-1,0],[-.5,.42],[-.22,.72],[0,1],[.05,.72],[-.05,.5],[.1,.26],[.02,0]])},{ult,c:"#2a1535",p:P0(q,[[0,1],[.18,.8],[.5,.44],[1,0],[.02,0],[.1,.26],[-.05,.5],[.05,.72]])});
-    if(q.m>0&&q.m>=o.meta)pol.push({ult,c:"#ffeee6",p:P0(q,[[0,1],[-.2,.745],[-.13,.77],[-.07,.7],[0,.78],[.06,.7],[.12,.78],[.18,.8]])})});
-  return {luz,pol}}
-const polSVG=l=>l.map(x=>`<polygon${x.ult?' class="ult"':""} fill="${x.c}" points="${x.p.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")}"/>`).join("");
 function semanasCerro(p){const ws=startOfWeek(TODAY()),o=[];for(let i=11;i>=0;i--)o.push(weeklyMin(p.id,addDays(ws,-7*i)));return o}
 // El Aconcagua (relieve real) con el número por detrás de la cumbre. --e (0 a 1) maneja la luz del cielo y del cerro.
 function aconcagua(e,num,id){return `<div class="aco" style="--e:${e/100}"><i class="cie"></i>${num==null?"":`<output class="nu${num>99?" tres":""}"${id?` id="${id}" for="ck-en"`:""}>${num}</output>`}<img src="img/aconcagua.webp" width="1300" height="1200" alt=""></div>`}
@@ -190,14 +180,14 @@ const TBC={
   <p class="tb-det">${TB.pet==null?X3("Tocá un pétalo para ver de dónde sale.","Toca un pétalo para ver de dónde sale.","Tap a petal to see where it comes from."):`<b>${R[TB.pet][0]}.</b> ${R[TB.pet][2]}`}</p></section>`},
  mes(p){const m=datosMes(p),fl=(v,t,off,l)=>`<button class="iconbtn" style="width:44px;height:44px;${off?"opacity:.4":""}" data-act="tb-mes" data-v="${v}" aria-label="${l}" ${off?"disabled":""}>${t}</button>`;
   return `<section class="tb b" id="tb-mes"><div class="row"><h2 style="flex:1;margin:0">${X3(`Tu ${m.nom} para compartir`,`Tu ${m.nom} para compartir`,`Your ${m.nom} to share`)}</h2>${fl(1,"‹",TB.mes>=11,X3("Mes anterior","Mes anterior","Previous month"))}${fl(-1,"›",!TB.mes,X3("Mes siguiente","Mes siguiente","Next month"))}</div>
-  ${m.min?`<div class="tb-post"><div class="t"><h3>${m.tit}</h3><dl>${m.nums.map(([v,t])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl></div><svg viewBox="0 0 360 158" role="img" aria-label="${X3("Un cerro por cada día del mes","Un cerro por cada día del mes","A peak for each day of the month")}">${polSVG(m.cer(360,130).pol)}<rect y="129" width="360" height="29" fill="#2a1535"/><text x="342" y="149" text-anchor="end" font-size="14" font-weight="800" fill="#fff">Vital</text></svg></div>
-  <p class="sm mute">${X3("Cada cerro es un día del mes. No incluye energía, sueño, peso ni ningún dato de salud.","Cada cerro es un día del mes. No incluye energía, sueño, peso ni ningún dato de salud.","Each peak is a day of the month. It leaves out energy, sleep, weight and any health data.")}</p><button class="btn block" data-act="tb-comp">${X3("Compartir la imagen","Compartir la imagen","Share the image")}</button>`
+  ${m.min?(setTimeout(pintarMes,0),`<canvas class="tb-lam" id="tb-lam" width="1080" height="1350" role="img" aria-label="${m.tit}: ${m.nums.map(([v,x])=>v+" "+x).join(", ")}"></canvas>`)+`
+  <p class="sm mute">${X3("Cada varilla es un día del mes. No incluye energía, sueño, peso ni ningún dato de salud.","Cada varilla es un día del mes. No incluye energía, sueño, peso ni ningún dato de salud.","Each stem is a day of the month. It leaves out energy, sleep, weight and any health data.")}</p><button class="btn block" data-act="tb-comp">${X3("Compartir la imagen","Compartir la imagen","Share the image")}</button>`
   :`<p class="mute" style="margin:10px 0 0">${X3("Con la primera actividad del mes, acá se arma una imagen para mandar por WhatsApp. Nunca incluye datos de salud.","Con la primera actividad del mes, aquí se crea una imagen para enviar por WhatsApp. Nunca incluye datos de salud.","With your first activity of the month, an image to send on WhatsApp appears here. It never includes health data.")}</p>`}</section>`}
 };
 function datosMes(p){const h=TODAY(),f=new Date(+h.slice(0,4),+h.slice(5,7)-1-TB.mes,1),a=dkey(f),ult=dkey(new Date(f.getFullYear(),f.getMonth()+1,0)),b=ult<h?ult:h,t=sumar(p.id,a,b);const ds=[];for(let k=a;k<=b;k=addDays(k,1))ds.push(diaMin(L(p.id).days[k]));
   const nom=f.toLocaleDateString(TBL,{month:"long"});const nums=[[tbN(t.dias),X3(t.dias===1?"día activo":"días activos",t.dias===1?"día activo":"días activos",t.dias===1?"active day":"active days")],[tbN(t.min),X3("minutos","minutos","minutes")]];if(t.km>=1)nums.push([tbN(t.km),X3("kilómetros","kilómetros","kilometres")]);
   while(ds.length<8)ds.push(0);
-  return {a,nom,min:t.min,nums,tit:X3(`Mi ${nom} en movimiento`,`Mi ${nom} en movimiento`,`My ${nom} in motion`),cer:(W,H)=>cerros(ds,W,H,{alto:H*.6,tope:Math.max(60,...ds),meta:Infinity,ancho:ds.length<16?2:3.4})}}
+  return {a,nom,min:t.min,nums,tit:X3(`Mi ${nom} en movimiento`,`Mi ${nom} en movimiento`,`My ${nom} in motion`),ds}}
 
 /* ---------- Mi tablero: pantalla ---------- */
 // `camino` es la pantalla Evolución de siempre
@@ -211,13 +201,22 @@ function refTB(k){const el=$("#tb-"+k);if(!el)return;const t=document.createElem
 function contarTB(){if(tbQuieto())return;document.querySelectorAll("#tb-anio [data-n]").forEach(e=>{const n=+e.dataset.n,t0=performance.now()+180;const f=t=>{if(!e.isConnected)return;const k=clamp((t-t0)/950,0,1);e.textContent=tbN(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
 /* ---------- Imagen del mes ---------- */
-async function imagenMes(){const m=datosMes(P()),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");const F=(w,s)=>{x.font=`${w} ${s}px "Plus Jakarta Sans",system-ui,sans-serif`};
-  try{await Promise.all([document.fonts.load('800 90px "Plus Jakarta Sans"'),document.fonts.load('600 40px "Plus Jakarta Sans"')])}catch(e){}
-  x.fillStyle="#ffd9c4";x.fillRect(0,0,W,H);x.fillStyle="#fff0e6";x.beginPath();x.arc(820,640,150,0,7);x.fill();
-  x.fillStyle="#2a1230";F(800,104);let y=170,li="";m.tit.split(" ").forEach(w=>{const t=li?li+" "+w:w;if(x.measureText(t).width>W-160){x.fillText(li,80,y);y+=112;li=w}else li=t});x.fillText(li,80,y);y+=130;
-  let px=80;m.nums.forEach(([v,t])=>{F(600,40);x.fillText(t,px,y);const a=x.measureText(t).width;F(800,96);x.fillText(v,px,y+100);px+=Math.max(a,x.measureText(v).width)+56});
-  x.fillStyle="#2a1535";x.fillRect(0,H-121,W,121);x.save();x.translate(0,H-680);m.cer(W,560).pol.forEach(q=>{x.fillStyle=q.c;x.beginPath();q.p.forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.closePath();x.fill()});x.restore();
-  x.fillStyle="#fff";F(800,56);x.textAlign="right";x.fillText("Vital",W-70,H-42);return c}
+// El mismo Aconcagua de la portada, con los días activos detrás de la cumbre
+let cerroImg=null;const cargarCerro=()=>cerroImg||(cerroImg=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{cerroImg=null;no()};i.src="img/aconcagua.webp"}));
+async function imagenMes(c){const m=datosMes(P()),W=1080,H=1350;if(!c){c=document.createElement("canvas");c.width=W;c.height=H}const x=c.getContext("2d");const F=(w,s)=>{x.font=`${w} ${s}px "Plus Jakarta Sans",system-ui,sans-serif`};
+  const FU='"Plus Jakarta Sans"';let im=null;await Promise.all([cargarCerro().then(i=>{im=i}).catch(()=>{}),...[300,500,800].map(w=>document.fonts.load(`${w} 90px ${FU}`).catch(()=>{}))]);
+  const gl=(x0,y0,x1,y1,s)=>{const g=x.createLinearGradient(x0,y0,x1,y1);s.forEach(([a,k])=>g.addColorStop(a,k));return g};
+  x.textAlign="left";x.fillStyle=gl(0,0,0,H,[[0,"#1d1028"],[.42,"#5b2c58"],[.62,"#a8545c"],[1,"#140c1c"]]);x.fillRect(0,0,W,H);
+  const r=x.createRadialGradient(W/2,560,40,W/2,560,640);r.addColorStop(0,"rgba(255,164,134,.62)");r.addColorStop(1,"rgba(255,150,124,0)");x.fillStyle=r;x.fillRect(0,0,W,H);
+  x.fillStyle="#fff3ee";let ta=66;do F(500,ta--);while(x.measureText(m.tit).width>W-160);x.textAlign="center";x.fillText(m.tit,W/2,132);
+  F(300,600);x.letterSpacing="-30px";x.fillStyle=gl(0,190,0,690,[[0,"#ffffff"],[.55,"#ffe6dc"],[1,"#d98a80"]]);x.fillText(m.nums[0][0],W/2-12,640);x.letterSpacing="0px";
+  if(im){x.filter="brightness(1.12)";x.drawImage(im,-60,470,1200,1200*im.naturalHeight/im.naturalWidth);x.filter="none"}
+  x.fillStyle=gl(0,820,0,1090,[[0,"rgba(20,12,28,0)"],[1,"#140c1c"]]);x.fillRect(0,820,W,H-820);
+  // una varilla por día
+  const ds=m.ds,mx=Math.max(60,...ds),pa=(W-160)/ds.length;ds.forEach((v,i)=>{const X=80+pa*(i+.5),y0=1130,h=v?22+v/mx*150:0;x.strokeStyle=v?"rgba(255,190,165,.75)":"rgba(255,255,255,.22)";x.fillStyle=v?"#ffd3bf":"rgba(255,255,255,.28)";x.lineWidth=4;x.beginPath();if(v){x.moveTo(X,y0);x.lineTo(X,y0-h);x.stroke()}x.beginPath();x.arc(X,y0-h,v?9:4,0,7);x.fill()});
+  let px=80;x.textAlign="left";m.nums.forEach(([v,t])=>{F(500,34);x.fillStyle="rgba(255,243,238,.78)";x.fillText(t,px,1290);const a=x.measureText(t).width;F(500,74);x.fillStyle="#fff3ee";x.fillText(v,px,1246);px+=Math.max(a,x.measureText(v).width)+54});
+  F(800,46);x.textAlign="right";x.fillStyle="#ff9c86";x.fillText("Vital",W-80,1290);return c}
+function pintarMes(){const c=$("#tb-lam");if(c)imagenMes(c)}
 async function compartirMes(){const c=await imagenMes(),nom="vital-"+datosMes(P()).a.slice(0,7)+".png",tit=X3("Compartir","Compartir","Share");
   const no=()=>toast(X3("No pude compartir la imagen","No pude compartir la imagen","Couldn’t share the image"));const pl=nplug("VitalCompartir");
   if(pl)return pl.imagen({b64:c.toDataURL("image/png").split(",")[1],nombre:nom,titulo:tit}).catch(no);
@@ -280,11 +279,11 @@ input.tb-ran{-webkit-appearance:none;appearance:none;width:100%;height:48px;back
 .tb-ano{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:14px 0 12px;text-align:center;font-size:13px;font-weight:700}.tb-ano div{display:flex;flex-direction:column;gap:3px}.tb-ano button{aspect-ratio:1;width:100%;border:0;padding:0;border-radius:28% 36% 26% 38%}.tb-ano .v{background:none;border:1.5px solid #6d5272}.tb-ano .f{background:none;border:1.5px dotted #5a4260}.tb-ano [aria-pressed=true]{box-shadow:0 0 0 2px #140c1c,0 0 0 4px #fff}
 .tb-esc{display:flex;align-items:center;gap:8px;font-size:14px}.tb-esc i{flex:1;height:10px;border-radius:6px;background:linear-gradient(90deg,#6a62b0,#a0629f 25%,#dd7d88 50%,#f3a07c 75%,#ffd9c4)}
 .tb-rueda{width:100%;height:auto;display:block;font-weight:700}.tb-rueda g{cursor:pointer}
-.tb-post{border-radius:26px 20px 30px 18px;overflow:hidden;margin:12px 0;background:#ffd9c4;color:#2a1230}.tb-post .t{padding:20px 20px 0}.tb-post h3{margin:0;font-size:30px;line-height:1.05;letter-spacing:-.6px;font-weight:800}.tb-post dl{display:flex;margin:14px 0 0;gap:4px 16px;flex-wrap:wrap}.tb-post dt{font-size:14px;font-weight:600}.tb-post dd{margin:0;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-1px}.tb-post svg{display:block;width:100%;margin-top:-14px}
-.aco{position:relative;aspect-ratio:39/43;overflow:hidden;container-type:inline-size;isolation:isolate}.hoy .aco{-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}@media(min-width:560px){.hoy .aco{-webkit-mask:radial-gradient(56% 62% at 50% 52%,#000 62%,#0000);mask:radial-gradient(56% 62% at 50% 52%,#000 62%,#0000)}}.aco .cie{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 50%,rgba(255,150,124,calc(.12 + var(--e)*.62)),transparent),linear-gradient(#140c1c00,#4b2550 58%,#140c1c)}
-.aco .nu{position:absolute;left:0;right:0;top:3%;text-align:center;font-size:215px;font-size:58cqw;font-weight:300;line-height:.95;letter-spacing:-.06em;padding-right:.06em;font-variant-numeric:lining-nums;background:linear-gradient(#fff 35%,#d98a80);-webkit-background-clip:text;background-clip:text;color:transparent}.aco .tres{font-size:170px;font-size:47cqw;top:7%}
+.tb-lam{display:block;width:100%;height:auto;aspect-ratio:4/5;margin:14px 0 12px;border-radius:26px 20px 30px 18px}
+.aco{position:relative;aspect-ratio:39/43;overflow:hidden;container-type:inline-size;isolation:isolate}.hoy .aco{-webkit-mask:linear-gradient(#0000,#000 5%);mask:linear-gradient(#0000,#000 5%)}@media(min-width:560px){.hoy .aco{-webkit-mask:radial-gradient(58% 74% at 50% 42%,#000 66%,#0000);mask:radial-gradient(58% 74% at 50% 42%,#000 66%,#0000)}}.aco .cie{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 50%,rgba(255,150,124,calc(.12 + var(--e)*.62)),transparent),linear-gradient(#140c1c00,#4b2550 58%,#140c1c)}
+.aco .nu{position:absolute;left:0;right:0;top:0;text-align:center;font-size:215px;font-size:58cqw;font-weight:300;line-height:.95;letter-spacing:-.06em;padding-right:.06em;font-variant-numeric:lining-nums;background:linear-gradient(#fff 35%,#d98a80);-webkit-background-clip:text;background-clip:text;color:transparent}.aco .tres{font-size:170px;font-size:47cqw;top:7%}
 .aco img{position:absolute;left:-3%;width:106%;height:auto;bottom:-6%;filter:brightness(calc(.5 + var(--e)*.75)) saturate(calc(.65 + var(--e)*.5))}
-.tb.hoy{margin:-18px -16px 16px;border:0;border-radius:0;background:none;padding:20px;overflow:visible}.tb.hoy .tb-cielo{background:none}.tb-lema{font-size:21px;line-height:1.28;font-weight:400;margin:0;letter-spacing:-.2px}#ck-arte .aco{aspect-ratio:1/.9}#ck-arte .nu{font-size:170px;font-size:47cqw;top:4%}#ck-arte .tres{font-size:150px;font-size:42cqw}#ck-arte img{bottom:auto;top:27%}
+.tb.hoy{margin:-18px -16px 16px;border:0;border-radius:0;background:none;padding:20px;overflow:visible}.tb.hoy .tb-cielo{background:none}.hoy .aco{aspect-ratio:39/46;margin-top:-34px}.hoy .aco img{bottom:-9%}.tb-lema{font-size:21px;line-height:1.28;font-weight:400;margin:0;letter-spacing:-.2px}#ck-arte .aco{aspect-ratio:1/.9}#ck-arte .nu{font-size:170px;font-size:47cqw;top:0}#ck-arte .tres{font-size:150px;font-size:42cqw}#ck-arte img{bottom:auto;top:34%}
 .vari{display:block;width:100%;margin:18px 0 8px}
 .tb-fiesta .aco img{animation:acoluz 1.6s .2s ease-out both}@keyframes acoluz{0%{filter:brightness(.25) saturate(.6)}55%{filter:brightness(1.75) saturate(1.15)}}
 </style>`);

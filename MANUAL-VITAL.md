@@ -422,6 +422,13 @@ En la web, se copia el pedido y se pega la respuesta a mano. Vital guarda las ú
 - "¿Cómo reviso si hago bien un ejercicio?" → Entrá al ejercicio (botón i), tocá Revisar mi técnica, grabate de costado y mandale el video a tu IA. La respuesta vuelve a Vital con una nota.
 - "¿Qué es el puntaje de fuerza?" → Un número de 0 a 100 por músculo que sube cuando hacés variantes más difíciles o sumás repeticiones o kilos. Lo ves en Evolución.
 
+## Figura de los ejercicios, íconos y logros (enero 2027)
+- **Figura 3D:** cuerpo anatómico que muestra el movimiento y enciende en coral los músculos que trabajan. La usan los ejercicios con animación; el resto muestra su ícono. En modo liviano no aparece.
+- **Logros:** 13 medallas en relieve; las que faltan se ven apagadas.
+- **Íconos:** juego propio de dos tonos en lugar de los emojis del teléfono. El ícono de cada perfil sigue siendo el que eligió la persona.
+- **Imagen del mes:** el Aconcagua con los días activos detrás y una varilla por día.
+- Técnico: `public/muneco.js` y `public/img/cuerpo3d.bin` (malla de MakeHuman, CC0), `img/iconos.woff2` (Phosphor Icons, MIT), `img/logros.webp`. Se rehacen con los archivos de `herramientas/graficos/`.
+
 ## Mail de novedades (solo administrador)
 
 En **Perfil → Panel de administrador → 📣 Mail de novedades** Daniel ve la edición actual del mail (asunto y novedades con sus imágenes), a cuántos usuarios les llegó y el resultado del último pedido.

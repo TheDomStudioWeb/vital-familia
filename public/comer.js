@@ -228,7 +228,7 @@ function recetaPorId(id){return recetasTodas().find(r=>r.id===id)}
 function famRecetasListen(){if(typeof CLOUD==="undefined"||!CLOUD.on||!CLOUD.fid||!CLOUD.db)return;if(RECF.unsub)RECF.unsub();
   RECF.unsub=CLOUD.db.collection("families").doc(CLOUD.fid).collection("recipes").onSnapshot(s=>{RECF.list=s.docs.map(d=>({...d.data(),id:d.id,por:Number(d.data().por)||1}));if(current==="comer")render()},()=>{})}
 async function guardarReceta(r,compartir){const p=P();p.recipes=(p.recipes||[]).filter(x=>x.id!==r.id);
-  if(compartir&&CLOUD.on&&CLOUD.fid){try{await CLOUD.db.collection("families").doc(CLOUD.fid).collection("recipes").doc(r.id).set(JSON.parse(JSON.stringify({n:r.n,por:r.por,i:r.i,by:p.name,ts:Date.now()})));toast("Receta compartida con la familia 👨‍👩‍👧")}catch(e){toast("No se pudo compartir: "+(e.code||e.message));p.recipes.push(r)}}
+  if(compartir&&CLOUD.on&&CLOUD.fid){try{await CLOUD.db.collection("families").doc(CLOUD.fid).collection("recipes").doc(r.id).set(JSON.parse(JSON.stringify({n:r.n,por:r.por,i:r.i,by:p.name,ts:Date.now()})));toast("Receta compartida con la familia 👪")}catch(e){toast("No se pudo compartir: "+(e.code||e.message));p.recipes.push(r)}}
   else p.recipes.push(r);save()}
 
 /* ---------- Plan semanal ---------- */

@@ -19,7 +19,9 @@
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;min-height:100%}
+/* Íconos propios de dos tonos (Phosphor, MIT) en lugar de los emojis del sistema */
+@font-face{font-family:"Vital Iconos";src:url(img/iconos.woff2) format("woff2");font-display:block;unicode-range:U+200D,U+231A,U+23F1,U+23F3,U+23F8,U+2601,U+2605,U+262F,U+2640,U+2642,U+2665,U+2699,U+26A0,U+26A1,U+26BD,U+26D4,U+26F0,U+2705,U+270D,U+270E,U+2713,U+2715,U+2717,U+2728,U+2764,U+2B06,U+2B50,U+FE0F,U+1F300,U+1F301,U+1F309,U+1F30E,U+1F310,U+1F319,U+1F32C,U+1F331,U+1F333,U+1F33E,U+1F33F,U+1F34E,U+1F351,U+1F35E,U+1F37D,U+1F381,U+1F389,U+1F397,U+1F3A5,U+1F3AF,U+1F3BE,U+1F3C0,U+1F3C1,U+1F3C3,U+1F3C5,U+1F3C6,U+1F3C9,U+1F3CA,U+1F3CB,U+1F3D0,U+1F3D1,U+1F3E0,U+1F408,U+1F40E,U+1F415,U+1F41A,U+1F41F,U+1F449,U+1F44D,U+1F45F,U+1F463,U+1F46A,U+1F483,U+1F49A,U+1F4A1,U+1F4A5,U+1F4A7,U+1F4AA,U+1F4BE,U+1F4C5,U+1F4C8,U+1F4CB,U+1F4CD,U+1F4CF,U+1F4D0,U+1F4D8,U+1F4E3,U+1F4E7,U+1F4EC,U+1F4ED,U+1F4F1,U+1F4F2,U+1F4F7,U+1F4F8,U+1F504,U+1F513,U+1F525,U+1F527,U+1F53A,U+1F54A,U+1F552,U+1F57A,U+1F5D1,U+1F5E3,U+1F646,U+1F647,U+1F64B,U+1F64C,U+1F64F,U+1F6A3,U+1F6AA,U+1F6AB,U+1F6B2,U+1F6B4,U+1F6B6,U+1F6CF,U+1F6D2,U+1F6E0,U+1F6F6,U+1F91D,U+1F930,U+1F932,U+1F938,U+1F93E,U+1F94A,U+1F955,U+1F957,U+1F95B,U+1F969,U+1F96C,U+1F97E,U+1F9A9,U+1F9B5,U+1F9B6,U+1F9BF,U+1F9C0,U+1F9C2,U+1F9CD,U+1F9CE,U+1F9D7,U+1F9D8,U+1F9ED,U+1F9F1,U+1F9FB,U+1FA70,U+1FA78,U+1FA91,U+1FA9C,U+1FAB2,U+1FAC0,U+1FAC1,U+1FAD2}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vital Iconos","Plus Jakarta Sans",system-ui,sans-serif;min-height:100%}
 body{overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -182,10 +184,10 @@ details summary::-webkit-details-marker{display:none}
 .path .st.done i{background:rgba(255,156,134,.35);border-color:var(--mint);color:var(--ink)}
 .path .st.cur i{background:linear-gradient(135deg,var(--mint),var(--lav));color:#24101c;box-shadow:0 0 22px rgba(255,156,134,.7);transform:scale(1.15)}
 .path .st.cur{color:var(--ink);font-weight:700}
-.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.badge{text-align:center;font-size:10.5px;color:var(--faint)}
-.badge .b{width:54px;height:54px;margin:0 auto 5px;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.06);filter:grayscale(1);opacity:.45}
-.badge.on{color:var(--ink)}.badge.on .b{filter:none;opacity:1;background:linear-gradient(140deg,rgba(243,185,143,.35),rgba(196,181,253,.25));box-shadow:0 0 18px rgba(243,185,143,.25)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:14px}@media(min-width:560px){.badges{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.badge{text-align:center;font-size:12.5px;line-height:1.3;color:var(--mute);overflow-wrap:anywhere}
+.badge .b{width:88px;height:88px;margin:0 auto 6px;background:url(img/logros.webp) calc(var(--i)*-88px) 0/auto 88px;filter:grayscale(.85) brightness(.5);opacity:.65}
+.badge.on{color:var(--ink);font-weight:600}.badge.on .b{filter:drop-shadow(0 6px 12px rgba(10,2,16,.5));opacity:1}
 .bars{display:flex;align-items:flex-end;gap:6px;height:110px;position:relative}
 .bars .bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--faint);gap:4px}
 .bars .bc i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--mint),rgba(255,156,134,.25))}
@@ -193,7 +195,7 @@ details summary::-webkit-details-marker{display:none}
 .fb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:420px}
 .fb button{padding:14px 4px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:700;font-size:14px}
 .fb button span{display:block;font-size:26px}
-.mn{position:relative;width:100%;height:270px;border-radius:30px 26px 34px 24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,rgba(255,156,134,.18),rgba(91,44,131,.12) 60%,rgba(0,0,0,.15));border:1px solid var(--line);margin:4px 0 12px}
+.mn{position:relative;width:100%;height:330px;border-radius:30px 26px 34px 24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,rgba(255,156,134,.18),rgba(91,44,131,.12) 60%,rgba(0,0,0,.15));border:1px solid var(--line);margin:4px 0 12px}
 .mn .tag{position:absolute;left:12px;top:10px;font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.5px}
 .player .mn{width:min(340px,86vw);height:min(300px,38vh);margin:0}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;padding:8px}
@@ -323,10 +325,10 @@ const EX = [
 const EXM = Object.fromEntries(EX.map(e=>[e.id,e]));
 const ANIMADOS=new Set(["sentadilla","sentadilla-goblet","sentadilla-salto","sentarse-silla","sentadilla-pared","flexion","flexion-rodillas","plancha","plancha-rodillas","puente","zancada-atras","zancada-asistida","jumping","paso-lateral","circulos-brazos","bird-dog","talones","marcha","rodillas-arriba","caminata","nadador","una-pierna","dead-bug"]);
 let MUN=null;
-function ensureThree(){return (window.THREE?Promise.resolve():loadScript("vendor/three.min.js")).then(()=>window.VitalMuneco?null:loadScript("muneco.js"))}
+function ensureThree(){return (window.THREE?Promise.resolve():loadScript("vendor/three.min.js")).then(()=>window.VitalMuneco?null:loadScript("muneco.js")).then(()=>VitalMuneco.ready())}
 function munecoOn(id){return ANIMADOS.has(id)&&S.settings.muneco!==false&&!S.settings.lite}
 function mountMuneco(sel,id){const el=$(sel);if(!el)return;if(MUN&&MUN.ex===id&&MUN.canvas.isConnected===false){el.appendChild(MUN.canvas);return}
-  ensureThree().then(()=>{const el2=$(sel);if(!el2)return;killMuneco();const c=document.createElement("canvas");c.style.cssText="width:100%;height:100%;display:block";el2.appendChild(c);try{MUN={m:VitalMuneco.Mannequin(c),canvas:c,ex:id};MUN.m.play(id)}catch(e){el2.innerHTML='<div class="bigico" style="margin:40px auto">'+EXM[id].i+'</div>'}}).catch(()=>{const el3=$(sel);if(el3)el3.innerHTML='<div style="display:grid;place-items:center;height:100%;font-size:70px">'+EXM[id].i+'</div>'})}
+  ensureThree().then(D=>{const el2=$(sel);if(!el2)return;killMuneco();const c=document.createElement("canvas");c.style.cssText="width:100%;height:100%;display:block";el2.appendChild(c);try{MUN={m:VitalMuneco.Mannequin(c,D),canvas:c,ex:id};MUN.m.play(id,EXM[id].m)}catch(e){el2.innerHTML='<div class="bigico" style="margin:40px auto">'+EXM[id].i+'</div>'}}).catch(()=>{const el3=$(sel);if(el3)el3.innerHTML='<div style="display:grid;place-items:center;height:100%;font-size:70px">'+EXM[id].i+'</div>'})}
 function killMuneco(){if(MUN){try{MUN.m.dispose()}catch(e){}MUN=null}}
 const MUS = {piernas:"Piernas",gluteos:"Glúteos",pecho:"Pecho",espalda:"Espalda",hombros:"Hombros",brazos:"Brazos",core:"Abdomen"};
 const CAT = {cal:"Calentamiento",mov:"Movilidad",fuerza:"Fuerza",cardio:"Cardio",equi:"Equilibrio",estir:"Estiramiento"};
@@ -354,7 +356,7 @@ const STAGES=[
  {n:"En forma",min:30,days:4,week:200,lvl:3,d:"Intervalos y variantes avanzadas desbloqueadas."},
  {n:"Imparable",min:40,days:5,week:250,lvl:3,d:"Nivel alto: el desafío ahora es sostenerlo."}];
 function applyStage(p,n){p.stage=clamp(n,1,6);const s=STAGES[p.stage-1];p.minutes=s.min;p.weeklyGoal=s.week;p.level=s.lvl}
-const BADGES=[["primer","🌱","Primer paso"],["semana","📅","Semana cumplida"],["racha7","🔥","Racha de 7"],["oms","🫀","Meta semanal"],["diez","💪","10 entrenamientos"],["treinta","🏆","30 entrenamientos"],["checkin7","🧭","7 check-ins"],["pasos10k","👟","10.000 pasos"],["etapa","⛰️","Subiste de etapa"],["desbloqueo","🔓","Desbloqueo"],["test","📏","Primer chequeo"],["mejora","📈","Mejoraste"],["familia","👨‍👩‍👧","En familia"]];
+const BADGES=[["primer","🌱","Primer paso"],["semana","📅","Semana cumplida"],["racha7","🔥","Racha de 7"],["oms","🫀","Meta semanal"],["diez","💪","10 entrenamientos"],["treinta","🏆","30 entrenamientos"],["checkin7","🧭","7 check-ins"],["pasos10k","👟","10.000 pasos"],["etapa","⛰️","Subiste de etapa"],["desbloqueo","🔓","Desbloqueo"],["test","📏","Primer chequeo"],["mejora","📈","Mejoraste"],["familia","👪","En familia"]];
 const TESTS={
  silla:{n:"Sentarse y pararse en 30 s",u:"repeticiones",i:"🪑",mode:"count30",h:["Silla firme contra la pared, brazos cruzados sobre el pecho.","Al tocar «¡Ya!», parate del todo y volvé a sentarte tantas veces como puedas en 30 segundos.","Contá las veces que quedaste completamente de pie."],why:"Fuerza de piernas: la base para caminar, subir escaleras y no caerse."},
  plancha:{n:"Plancha máxima",u:"segundos",i:"📏",mode:"watch",avoid:["embarazo","hombro"],h:["Plancha sobre antebrazos, o con rodillas apoyadas si recién empezás (usá siempre la misma versión).","Arrancá el cronómetro y sostené con buena postura.","Pará cuando la cadera se hunda o aparezca molestia."],why:"Resistencia del abdomen, que protege la espalda."},
@@ -601,7 +603,7 @@ function vEntrenar(){
     <div class="grid2">
       <button class="stat" data-act="quick" data-v="oficina" style="text-align:left;border:1px solid var(--line)"><b>🪑 Pausa activa</b><span class="xs mute">8 min · cuello, espalda, cadera</span></button>
       <button class="stat" data-act="quick" data-v="equilibrio" style="text-align:left;border:1px solid var(--line)"><b>🦩 Equilibrio</b><span class="xs mute">10 min · prevención de caídas</span></button>
-      <button class="stat" data-act="quick" data-v="familia" style="text-align:left;border:1px solid var(--line)"><b>👨‍👩‍👧 En familia</b><span class="xs mute">15 min · sin impacto, para todos</span></button>
+      <button class="stat" data-act="quick" data-v="familia" style="text-align:left;border:1px solid var(--line)"><b>👪 En familia</b><span class="xs mute">15 min · sin impacto, para todos</span></button>
       <button class="stat" data-act="quick" data-v="dormir" style="text-align:left;border:1px solid var(--line)"><b>🌙 Antes de dormir</b><span class="xs mute">7 min · estirar y respirar</span></button>
       <button class="stat" data-act="quick" data-v="snack" style="text-align:left;border:1px solid var(--line);grid-column:1/-1"><b>⚡ Snack de movimiento</b><span class="xs mute">3 min · para cortar horas sentado: hacelo 2 o 3 veces por día</span></button>
     </div>
@@ -779,7 +781,7 @@ function vEvolucion(){const p=P();const M=ensureModel(p);const s=STAGES[p.stage-
     ${fav.length?`<p class="sm">❤️ Te van bien: ${fav.map(esc).join(", ")}.</p>`:""}
     ${avoid.length?`<p class="sm">↩︎ Aparecen menos: ${avoid.map(esc).join(", ")}.</p>`:""}
     ${Object.keys(M.unlock).length?`<p class="sm">🔓 Desbloqueados: ${Object.keys(M.unlock).map(id=>esc(EXM[id].n)).join(", ")}.</p>`:""}</section>
-  <section class="glass org2"><h2>Logros · ${Object.keys(M.badges).length}/${BADGES.length}</h2><div class="badges">${BADGES.map(([id,i,n])=>`<div class="badge ${M.badges[id]?"on":""}"><div class="b">${i}</div>${n}</div>`).join("")}</div></section>`}
+  <section class="glass org2"><h2>Logros · ${Object.keys(M.badges).length}/${BADGES.length}</h2><div class="badges">${BADGES.map(([id,,n],i)=>`<div class="badge ${M.badges[id]?"on":""}"><div class="b" style="--i:${i}"></div>${n}</div>`).join("")}</div></section>`}
 
 /* ---------- Chequeos ---------- */
 let TT=null;
