@@ -194,7 +194,7 @@ function datosMes(p){const h=TODAY(),f=new Date(+h.slice(0,4),+h.slice(5,7)-1-TB
 window.vTablero=function(camino){const p=P();
   const sel=`<div class="tb-dos" data-notr><button data-act="tb-ver" data-v="tab" aria-pressed="${TB.v==="tab"}">${X3("Mi tablero","Mi tablero","My board")}</button><button data-act="tb-ver" data-v="cam" aria-pressed="${TB.v==="cam"}">${X3("Mi camino","Mi camino","My path")}</button></div>`;
   if(TB.v==="cam")return sel+camino();
-  setTimeout(contarTB,0);return sel+["anio","semana","mapa","rueda","mes"].map(k=>TBC[k](p).replace("<section","<section data-notr")).join("")};
+  setTimeout(contarTB,0);return sel+["anio","semana","fuerza","edad","mapa","rueda","mes"].map(k=>TBC[k](p).replace("<section","<section data-notr")).join("")};
 // Cambia una sola tarjeta, sin repetir la entrada de toda la pantalla
 function refTB(k){const el=$("#tb-"+k);if(!el)return;const t=document.createElement("template");t.innerHTML=TBC[k](P());const n=t.content.firstElementChild;n.classList.add("ya");n.setAttribute("data-notr","");const foco=document.activeElement&&el.contains(document.activeElement)?document.activeElement.dataset:null;el.replaceWith(n);
   if(foco&&foco.act){const f=[...n.querySelectorAll(`[data-act="${foco.act}"]`)].find(x=>x.dataset.v===foco.v&&!x.disabled);if(f)f.focus({preventScroll:true})}}

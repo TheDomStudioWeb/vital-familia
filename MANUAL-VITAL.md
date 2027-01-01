@@ -74,10 +74,16 @@ Cada lunes revisa las dos semanas anteriores. Si cumplió los días dos semanas 
 - **Mapa del año:** un cuadrito por semana, con color según la energía promedio. Vacío = sin check-in.
 - **Rueda de equilibrio (últimos 7 días):** movimiento, alimentación, descanso, energía y calma. Salvo movimiento, cada pétalo necesita 3 días con datos; si no, dice «sin datos».
 - **Resumen del mes:** imagen para compartir con días activos, minutos y kilómetros. Nunca lleva energía, sueño, peso ni datos de salud.
+- **Tu fuerza en 8 semanas:** una línea por semana con la mejor marca. «General» promedia el cambio de todos los ejercicios; tocando un ejercicio se ve el suyo, y tocando una semana, el detalle. Sale de las rutinas de fuerza de Vital y de los kilos de «Tu rutina de gimnasio»; usa también lo registrado antes de esta versión. Hacen falta dos semanas con el mismo ejercicio. Junta peso y repeticiones con la fórmula de Epley; plancha y otros de segundos se ven aparte.
+- **Edad de tu estado físico:** estima la capacidad aeróbica con edad, sexo, peso, altura, pulso en reposo y actividad semanal, sin prueba de esfuerzo (fórmula de Jurca y otros, 2005), y la compara con la mediana de cada edad (registro FRIEND, Estados Unidos, 2015). Puede errar unos 10 años para cada lado: por eso muestra un rango y sirve más para ver la tendencia. No aparece en menores, embarazo ni lactancia. No da número antes de los 20, después de los 70, con problemas de corazón o con algún «sí» en el cuestionario de salud. Es un cálculo propio de Vital: no usar los nombres ni la calculadora de la universidad noruega NTNU.
+
+**Proteína del día** (Comer → Hoy, solo adultos): suma la proteína de las comidas anotadas, separada por comida, y dice cuánto falta, con ideas que respetan dieta y alergias. Meta: 1 g por kilo; 1,2 desde los 65 años; 1,4 para bajar de peso o resistencia; 1,6 para ganar fuerza o dieta alta en proteína. Con sobrepeso usa un peso de referencia menor. En «Mi meta» se puede cargar otra. En embarazo y lactancia no propone meta. Con enfermedad de riñón o hígado, la define el médico.
+
 **Privacidad:** todo queda en los datos privados de cada persona. La familia ve lo mismo que antes: solo actividad.
 
 **Preguntas frecuentes**
 - *¿Por qué con mucha energía no me deja «Para empujar»?* Porque hay un dolor, malestar o una condición de salud cargada. En la sugerencia figura el motivo.
+- *¿Por qué no me muestra la edad de mi estado físico?* Falta cargar el pulso en reposo, la actividad, el peso, la altura o el sexo, o no corresponde mostrarla (ver arriba).
 - *¿Por qué dice «sin datos»?* Faltan días cargados. Vital no completa ni estima lo que no sabe.
 - *¿Puedo cambiar la intensidad después?* Sí, en Hoy → «Cambiar la intensidad».
 
